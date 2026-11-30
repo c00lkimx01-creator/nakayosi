@@ -6862,6 +6862,109 @@ html body .game-card.gc-wide:hover .gc-btn{transform:none;opacity:1}
 &lt;script src="/minecraft-search.js"&gt;&lt;/script&gt;
 &lt;link rel="stylesheet" href="/touch-ripple.css"&gt;
 &lt;script src="/touch-ripple.js"&gt;&lt;/script&gt;
+&lt;style id="minecraft-hud"&gt;
+/* ===== Minecraft HUD: FPS + チャットログ ===== */
+@import url('https://fonts.cdnfonts.com/css/minecraft-4');
+.mch-font{font-family:'Minecraft','Minecraftia',monospace;-webkit-font-smoothing:none;font-smooth:never}
+#mch-fps{position:fixed;left:6px;top:6px;z-index:2147483000;pointer-events:none;font-size:12px;line-height:1;color:#fff;text-shadow:1px 1px 0 #3f3f3f;opacity:.55;letter-spacing:.5px;user-select:none}
+#mch-chat{--mch-chat-background:rgba(0,0,0,.42);position:fixed;left:8px;bottom:8px;z-index:2147483000;width:min(420px,calc(100vw - 16px));display:flex;flex-direction:column;gap:0;pointer-events:none;font-size:14px;line-height:1.35;overflow:hidden;border-radius:10px}
+#mch-chat:not(:empty){background:var(--mch-chat-background);backdrop-filter:blur(6px)}
+.mch-line{padding:3px 8px;color:#fff;text-shadow:1px 1px 0 #3f3f3f;word-break:break-all;animation:mch-in .32s cubic-bezier(.2,.8,.2,1) both}
+.mch-line.mch-out{animation:mch-out .3s ease-in both}
+.mch-tag{color:#55ff55}
+@keyframes mch-in{from{transform:translateX(-110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes mch-out{from{transform:none;opacity:1;max-height:3em}to{transform:translateX(-110%);opacity:0;max-height:0;padding-top:0;padding-bottom:0}}
+#mch-hist{position:fixed;left:8px;bottom:8px;z-index:2147483001;width:min(480px,calc(100vw - 16px));max-height:55vh;overflow-y:auto;display:none;flex-direction:column;gap:2px;padding:6px;font-size:14px;line-height:1.35;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border-radius:14px}
+#mch-hist.open{display:flex}
+#mch-hist .mch-line{animation:none;background:transparent;backdrop-filter:none}
+#mch-hist .mch-title{color:#aaa;font-size:12px;padding:0 8px 4px}
+body.mch-hist-open #mch-chat{visibility:hidden}
+&lt;/style&gt;
+&lt;script id="minecraft-hud-js"&gt;
+/* ===== Minecraft HUD: 左上FPS / 左下チャットログ (Tで履歴) ===== */
+(function(){
+  if(window.nkChat) return;
+  var MAX=5, history=[];
+  function el(id,cls){var e=document.createElement('div');e.id=id;e.className='mch-font'+(cls?' '+cls:'');return e}
+  var fps=el('mch-fps'), chat=el('mch-chat'), hist=el('mch-hist');
+  chat.setAttribute('aria-live','polite');
+  function mount(){document.body.appendChild(fps);document.body.appendChild(chat);document.body.appendChild(hist)}
+  if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
+
+  // FPS
+  var frames=0,last=performance.now();
+  (function loop(t){frames++;if(t-last&gt;=500){fps.textContent=Math.round(frames*1000/(t-last))+' fps';frames=0;last=t}requestAnimationFrame(loop)})(last);
+
+  function line(msg){var d=document.createElement('div');d.className='mch-line';var s=document.createElement('span');s.className='mch-tag';s.textContent='&lt;nakayosi&gt; ';d.appendChild(s);d.appendChild(document.createTextNode(msg));return d}
+  function removeOld(n){n.classList.add('mch-out');n.addEventListener('animationend',function(){n.remove()},{once:true});setTimeout(function(){n.remove()},400)}
+  // 約4秒で自動で消える（Tで履歴を開いている間は止まる）
+  var LIVE=4000, paused=false;
+  function due(d){d.__due=Date.now()+LIVE}
+  function tick(){
+    if(paused) return;
+    var now=Date.now(), live=chat.querySelectorAll('.mch-line:not(.mch-out)');
+    for(var i=0;i&lt;live.length;i++){ if(live[i].__due &amp;&amp; now&gt;=live[i].__due) removeOld(live[i]) }
+  }
+  setInterval(tick,200);
+  window.nkChat=function(msg){
+    msg=String(msg);history.push({t:new Date(),m:msg});if(history.length&gt;200)history.shift();
+    var d=line(msg);chat.appendChild(d);due(d);
+    var live=chat.querySelectorAll('.mch-line:not(.mch-out)');
+    for(var i=0;i&lt;live.length-MAX;i++) removeOld(live[i]);
+    if(hist.classList.contains('open')) renderHist();
+  };
+  function renderHist(){
+    hist.innerHTML='';var t=document.createElement('div');t.className='mch-title';t.textContent='チャット履歴 (T / Esc で閉じる)';hist.appendChild(t);
+    if(!history.length){hist.appendChild(line('ログはまだありません'))}
+    history.forEach(function(h){hist.appendChild(line('['+h.t.toLocaleTimeString('ja-JP')+'] '+h.m))});
+    hist.scrollTop=hist.scrollHeight;
+  }
+  function toggle(open){
+    hist.classList.toggle('open',open);document.body.classList.toggle('mch-hist-open',open);
+    var now=Date.now(), live=chat.querySelectorAll('.mch-line:not(.mch-out)'), i;
+    if(open){
+      paused=true;
+      for(i=0;i&lt;live.length;i++) live[i].__left=Math.max(0,(live[i].__due||now+LIVE)-now);
+      renderHist();
+    } else {
+      for(i=0;i&lt;live.length;i++){ if(live[i].__left!=null){ live[i].__due=now+live[i].__left; delete live[i].__left } else due(live[i]) }
+      paused=false;
+    }
+  }
+  document.addEventListener('keydown',function(e){
+    var a=document.activeElement,typing=a&amp;&amp;(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+    if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key==='t'||e.key==='T'){e.preventDefault();toggle(!hist.classList.contains('open'))}
+    else if(e.key==='Escape'&amp;&amp;hist.classList.contains('open')) toggle(false);
+  });
+
+  function nameOf(a,url){return (a&amp;&amp;(a.dataset.name||a.textContent||'').trim().replace(/\s+/g,' ').slice(0,40))||url}
+  // リンククリック
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&amp;&amp;e.target.closest('a[href]');if(!a)return;
+    var href=a.getAttribute('href');if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href))return;
+    nkChat('「'+nameOf(a,a.href)+'」のリンクを開きました');
+  },true);
+  // ページ切り替え
+  var PAGES={home:'ホーム',news:'お知らせ',weather:'天気',events:'イベント',links:'リンク集',ai:'AI',games:'ゲーム',settings:'設定',terms:'利用規約'};
+  function hookPage(){
+    var orig=window.showPage;if(typeof orig!=='function'||orig.__mch)return false;
+    var cur='home';
+    var w=function(id){var r=orig.apply(this,arguments);try{if(id!==cur){var n=PAGES[id]||id;nkChat(id==='home'?'ホームへ戻りました':n+'を開きました');cur=id}}catch(_){}return r};
+    w.__mch=1;window.showPage=w;return true;
+  }
+  if(!hookPage()) document.addEventListener('DOMContentLoaded',hookPage);
+  // window.open
+  var _open=window.open;
+  window.open=function(url){try{if(url)nkChat(String(url).slice(0,60)+' を開きました')}catch(_){}return _open.apply(window,arguments)};
+  // コピー
+  document.addEventListener('copy',function(){nkChat('クリップボードにコピーしました')});
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){var _w=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){return _w(t).then(function(r){nkChat('クリップボードにコピーしました');return r})}}
+  setTimeout(function(){nkChat('ようこそ！ T で履歴を表示できます')},600);
+})();
+&lt;/script&gt;
+&lt;link rel="stylesheet" href="/minecraft-hud.css"&gt;
+&lt;script src="/minecraft-hud.js"&gt;&lt;/script&gt;
 &lt;style id="winter-snow-season"&gt;
 /* ===== WINTER SNOW (11/25〜1/31) — テーマに依存せず動作 ===== */
 :root{--ws-grain-fill:#f4faff;--ws-grain-shadow:rgba(70,110,150,.22)}
