@@ -1819,6 +1819,28 @@ html body #ctxMenu .cx-sep{background:var(--mobile-rim)}
 html body #ctxMenu .cx-title{color:var(--mobile-muted)}
 html body #ctxMenu .cx-item kbd{background:var(--mobile-card);border-radius:6px;border:0}
 &lt;/style&gt;
+&lt;style id="nk-dbl-v1"&gt;
+#nk-double{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease}
+#nk-double.show{opacity:1}
+#nk-double .nd-box{width:min(520px,100%);max-height:calc(100dvh - 36px);overflow:auto;border-radius:22px;padding:22px 20px 18px;background:var(--mobile-glass,rgba(20,26,40,.92));border:1px solid var(--mobile-rim,rgba(255,255,255,.12));box-shadow:var(--mobile-shadow,0 24px 60px -20px rgba(0,0,0,.6));transform:translateY(18px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.1),opacity .35s ease}
+#nk-double.show .nd-box{transform:none;opacity:1}
+@keyframes ndPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes ndShine{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes ndSlide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+#nk-double .nd-title{text-align:center;font-size:1.45rem;font-weight:800;letter-spacing:.02em;background:linear-gradient(90deg,#79d7ff,#ffd86b,#79d7ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ndPop .6s cubic-bezier(.2,.9,.25,1.2) .1s both,ndShine 2.4s linear .7s 2}
+#nk-double .nd-sub{text-align:center;font-size:.85rem;opacity:.75;margin-top:4px}
+#nk-double .nd-list{display:grid;gap:12px;margin-top:16px}
+#nk-double .nd-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;cursor:pointer;background:var(--mobile-card,rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.08);animation:ndSlide .5s cubic-bezier(.2,.8,.2,1) both}
+#nk-double .nd-card:nth-child(2){animation-delay:.12s}
+#nk-double .nd-card:nth-child(3){animation-delay:.24s}
+#nk-double .nd-thumb{flex:0 0 96px;width:96px;height:54px;border-radius:10px;background-size:cover;background-position:center;background-color:rgba(255,255,255,.06)}
+#nk-double .nd-text{flex:1;min-width:0}
+#nk-double .nd-name{font-weight:800;font-size:1rem}
+#nk-double .nd-desc{font-size:.78rem;opacity:.8;line-height:1.5;margin-top:2px}
+#nk-double .nd-open{flex:0 0 auto;padding:8px 12px;border-radius:12px;border:0;background:#5b8f29;color:#fff;font-weight:700;cursor:pointer}
+#nk-double .nd-close{margin-top:14px;width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;cursor:pointer;font-weight:600}
+@media (prefers-reduced-motion:reduce){#nk-double .nd-title,#nk-double .nd-card{animation:none!important}}
+&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 
@@ -2709,10 +2731,10 @@ const NEWS = [
 
 // イベント一覧（status:"live"=開催中 / "ended"=終了）上から新しい順
 const EVENTS = [
-  { name:"TVer", icon:"📺", status:"live", type:"movie", kicker:"LIMITED TV EVENT",
-    desc:"TVerでドラマ・バラエティ・アニメを楽しもう！期間限定で開催中！",
+  { name:"ニコニコ動画", icon:"📺", status:"live", type:"movie", kicker:"LIMITED NICONICO EVENT",
+    desc:"ニコニコ動画で動画を楽しもう！期間限定で開催中！",
     meta:["無料で視聴","ブラウザで観られる","期間限定"],
-    img:"https://play-lh.googleusercontent.com/m3KvFV3q3-akXdEQgOUZTeSC7JKmM5fJURaA2x8W6Le2HAQ86K5MZbppcy3Gi7ph8jqnQCrigOskWslpGbhokA", url:"https://untitled-hello-1028608754151.us-west1.run.app/tver/" },
+    img:"https://res.sp.nicovideo.jp/images/top/ogp.png", url:"https://script.google.com/a/macros/city.higashiosaka-osk.ed.jp/s/AKfycbxc2nXSt3ezmhAz1g2QjaxHZn4yTwY-3TToQroCjomlsXUlJU0AF0heU5FVLgX9C10j/exec" },
   { name:"ABEMA", icon:"🎬", status:"live", hideHome:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
     desc:"ABEMAで映画・アニメ・ドラマを楽しもう！今回はゲームではなくムービーイベント。期間限定で開催中！",
     meta:["無料で視聴","ブラウザで観られる","期間限定"],
@@ -8883,6 +8905,53 @@ html body.christmas-mode .gnav{
     if(st&&home&&st.parentNode!==home) home.appendChild(st);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mv); else mv();
+})();
+&lt;/script&gt;
+&lt;script id="nk-double-event"&gt;
+(function(){
+  var ITEMS=[
+    {name:'ニコニコ動画', desc:'ニコニコ動画で動画を楽しもう！期間限定で開催中！', img:'https://res.sp.nicovideo.jp/images/top/ogp.png', url:'https://script.google.com/a/macros/city.higashiosaka-osk.ed.jp/s/AKfycbxc2nXSt3ezmhAz1g2QjaxHZn4yTwY-3TToQroCjomlsXUlJU0AF0heU5FVLgX9C10j/exec'},
+    {name:'ABEMA', desc:'ABEMAで映画・アニメ・ドラマを楽しもう！期間限定で開催中！', img:'https://www.highlights.jp/wp/wp-content/uploads/2020/06/main_abematv_branding.jpg', url:'https://abema-cc.f5.si'}
+  ];
+  var KEY='nk_double_seen_v1', seen=false;
+  try{ seen=!!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY,'1'); }catch(e){}
+  if(seen) return;
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function open(url){ window.open(url,'_blank','noopener'); }
+  function show(){
+    var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','ダブルイベント開催中');
+    var box=el('div','nd-box'); ov.appendChild(box);
+    box.appendChild(el('div','nd-title','ダブルイベント開催中'));
+    box.appendChild(el('div','nd-sub','ニコニコ動画 ・ ABEMA 期間限定'));
+    var list=el('div','nd-list');
+    ITEMS.forEach(function(it){
+      var card=el('div','nd-card');
+      var th=el('div','nd-thumb'); th.style.backgroundImage="url('"+it.img+"')";
+      var txt=el('div','nd-text');
+      txt.appendChild(el('div','nd-name',it.name)); txt.appendChild(el('div','nd-desc',it.desc));
+      var btn=el('button','nd-open','開く'); btn.type='button';
+      btn.addEventListener('click',function(e){ e.stopPropagation(); open(it.url); });
+      card.appendChild(th); card.appendChild(txt); card.appendChild(btn);
+      card.addEventListener('click',function(){ open(it.url); });
+      list.appendChild(card);
+    });
+    box.appendChild(list);
+    var close=el('button','nd-close','閉じる'); close.type='button';
+    function onKey(e){ if(e.key==='Escape') dismiss(); }
+    function dismiss(){
+      document.removeEventListener('keydown',onKey);
+      ov.classList.remove('show');
+      setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); },360);
+    }
+    close.addEventListener('click',dismiss);
+    ov.addEventListener('click',function(e){ if(e.target===ov) dismiss(); });
+    document.addEventListener('keydown',onKey);
+    box.appendChild(close);
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ ov.classList.add('show'); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(show,400); });
+  else setTimeout(show,400);
 })();
 &lt;/script&gt;
 &lt;/body&gt;
