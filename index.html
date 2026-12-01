@@ -2896,9 +2896,13 @@ const NEWS = [
 
 // イベント一覧（status:"live"=開催中 / "ended"=終了）上から新しい順
 const EVENTS = [
-  { name:"ニコニコ動画", icon:"📺", status:"live", type:"movie", kicker:"LIMITED NICONICO EVENT",
-    desc:"ニコニコ動画で動画を楽しもう！期間限定で開催中！",
-    meta:["無料で視聴","ブラウザで観られる","期間限定"],
+  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"live", type:"game", kicker:"LIMITED INTERROGATION EVENT",
+    desc:"浮気した夫を問い詰めて、全部吐かせよう！期間限定で開催中！",
+    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+    img:"https://i.ytimg.com/vi/fOp2RuUgwTM/maxresdefault.jpg", url:"https://yoshitakeapp.com/games/uwaki-jinmon/" },
+  { name:"ニコニコ動画", icon:"📺", status:"ended", type:"movie", kicker:"LIMITED NICONICO EVENT",
+    desc:"ニコニコ動画イベントは終了しました。ご参加ありがとうございました！",
+    meta:["無料で視聴","ブラウザで観られる","終了"],
     img:"https://res.sp.nicovideo.jp/images/top/ogp.png", url:"https://script.google.com/a/macros/city.higashiosaka-osk.ed.jp/s/AKfycbxc2nXSt3ezmhAz1g2QjaxHZn4yTwY-3TToQroCjomlsXUlJU0AF0heU5FVLgX9C10j/exec" },
   { name:"ABEMA", icon:"🎬", status:"live", hideHome:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
     desc:"ABEMAで映画・アニメ・ドラマを楽しもう！今回はゲームではなくムービーイベント。期間限定で開催中！",
@@ -9133,7 +9137,7 @@ html body.christmas-mode .gnav{
 &lt;script id="nk-double-event"&gt;
 (function(){
   var ITEMS=[
-    {name:'ニコニコ動画', desc:'ニコニコ動画で動画を楽しもう！期間限定で開催中！', img:'https://res.sp.nicovideo.jp/images/top/ogp.png', url:'https://script.google.com/a/macros/city.higashiosaka-osk.ed.jp/s/AKfycbxc2nXSt3ezmhAz1g2QjaxHZn4yTwY-3TToQroCjomlsXUlJU0AF0heU5FVLgX9C10j/exec'},
+    {name:'浮気した夫に全部吐かせる', desc:'浮気した夫を問い詰めて、全部吐かせよう！期間限定で開催中！', img:'https://i.ytimg.com/vi/fOp2RuUgwTM/maxresdefault.jpg', url:'https://yoshitakeapp.com/games/uwaki-jinmon/'},
     {name:'ABEMA', desc:'ABEMAで映画・アニメ・ドラマを楽しもう！期間限定で開催中！', img:'https://www.highlights.jp/wp/wp-content/uploads/2020/06/main_abematv_branding.jpg', url:'https://abema-cc.f5.si'}
   ];
   var KEY='nk_double_seen_v1', seen=false;
@@ -9145,7 +9149,7 @@ html body.christmas-mode .gnav{
     var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','ダブルイベント開催中');
     var box=el('div','nd-box'); ov.appendChild(box);
     box.appendChild(el('div','nd-title','ダブルイベント開催中'));
-    box.appendChild(el('div','nd-sub','ニコニコ動画 ・ ABEMA 期間限定'));
+    box.appendChild(el('div','nd-sub','浮気した夫に全部吐かせる ・ ABEMA 期間限定'));
     var list=el('div','nd-list');
     ITEMS.forEach(function(it){
       var card=el('div','nd-card');
