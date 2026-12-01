@@ -1944,11 +1944,14 @@ html body #nk-chat .nkc-send{box-shadow:0 4px 14px -6px rgba(255,255,255,.6)}
 &lt;/style&gt;
 &lt;style id="nk-chat-open-v12"&gt;
 /* 右上のチャットボタン：サイトのテーマ色（primary / accent）に合わせて変わる角丸タイル（アイコンのみ） */
-#nk-chat-open{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:8900;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:14px;border:1px solid var(--border,rgba(255,255,255,.4));background:linear-gradient(160deg,var(--primary,#4f8fe6),var(--primary-hover,var(--primary,#3d78c9)));color:var(--btn-primary-text,#fff);box-shadow:0 10px 22px -10px var(--glow-color,rgba(0,0,0,.45)),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;transition:transform .14s ease,filter .14s ease}
+#nk-chat-open{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;z-index:8900;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:14px;border:1px solid var(--border,rgba(255,255,255,.4));background:linear-gradient(160deg,var(--primary,#4f8fe6),var(--primary-hover,var(--primary,#3d78c9)));color:var(--btn-primary-text,#fff);box-shadow:0 10px 22px -10px var(--glow-color,rgba(0,0,0,.45)),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;transition:transform .14s ease,filter .14s ease}
 #nk-chat-open:hover{filter:brightness(1.08)}
 #nk-chat-open:active{transform:scale(.94)}
 #nk-chat-open span{display:none}
-#nk-chat-open svg{width:22px!important;height:22px!important;display:block;flex:0 0 auto}
+/* 右下：上へ戻るボタンの上。下部メニューが出ているときはその上に退避 */
+@media (min-width:881px){html body.nav-at-bottom #nk-chat-open{bottom:calc(152px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:880px){#nk-chat-open{bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
+#nk-chat-open svg{width:20px!important;height:20px!important;display:block;flex:0 0 auto}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
