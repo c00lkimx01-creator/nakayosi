@@ -1903,6 +1903,53 @@ html body #nk-chat .nkc-who{display:inline;width:auto;font-weight:800;color:#7fd
 html body #nk-chat .nkc-body{font-size:15px;color:#fff}
 html body #nk-chat .nkc-meta{font-size:11px;color:#c9c9c9;text-shadow:none;margin-top:1px}
 &lt;/style&gt;
+&lt;style id="nk-chat-polish-v10"&gt;
+html body #nk-chat{overflow:hidden;box-shadow:var(--mobile-shadow),inset 0 1px 0 rgba(255,255,255,.08)!important;padding:0!important;font-size:14px!important;width:min(580px,calc(100vw - 16px))!important}
+html body #nk-chat .nkc-head{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+html body #nk-chat .nkc-title{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em}
+html body #nk-chat .nkc-title::before{content:'';width:8px;height:8px;border-radius:50%;background:#5bdc6b;box-shadow:0 0 8px #5bdc6b}
+html body #nk-chat .nkc-status{flex:1;min-width:0;font-size:11px;color:#ffd27a;padding-left:4px}
+html body #nk-chat .nkc-x{width:28px;height:28px;border-radius:50%!important;background:rgba(255,255,255,.08)!important;color:#fff!important;font-size:15px}
+html body #nk-chat .nkc-x:hover{background:rgba(255,255,255,.18)!important}
+html body #nk-chat .nkc-list{padding:10px 8px 6px;gap:4px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+html body #nk-chat .nkc-list::-webkit-scrollbar{width:6px}
+html body #nk-chat .nkc-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:6px}
+html body #nk-chat .nkc-msg{padding:6px 10px!important;border-radius:12px!important;transition:background .15s ease}
+html body #nk-chat .nkc-msg:hover{background:rgba(255,255,255,.05)!important}
+html body #nk-chat .nkc-body{font-size:14px;line-height:1.55;color:#f2f5f9;text-shadow:none}
+html body #nk-chat .nkc-who{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:rgba(121,215,255,.16);color:#9fe6ff;font-size:12px;font-weight:700;text-shadow:none;vertical-align:baseline}
+html body #nk-chat .nkc-meta{display:flex;align-items:center;gap:8px;font-size:10px;color:rgba(255,255,255,.5);margin-top:2px}
+html body #nk-chat .nkc-del{margin-left:auto;padding:2px 8px;border-radius:999px;background:rgba(255,120,120,.12);color:#ffa0a0;font-size:10px}
+html body #nk-chat .nkc-del:hover{background:rgba(255,120,120,.25)}
+html body #nk-chat .nkc-img{border-radius:12px;max-height:200px;margin-top:6px}
+html body #nk-chat .nkc-empty{padding:28px 0;color:rgba(255,255,255,.5);text-align:center;font-size:13px}
+html body #nk-chat .nkc-form{padding:8px 10px 10px;margin:0;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.12);gap:8px}
+html body #nk-chat input{border-radius:999px!important;padding:8px 14px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;font-size:13px!important;font-family:inherit!important}
+html body #nk-chat input:focus{border-color:rgba(121,215,255,.6)!important;background:rgba(255,255,255,.1)!important}
+html body #nk-chat .nkc-name{width:86px}
+html body #nk-chat .nkc-btn{border-radius:999px!important;padding:8px 14px!important;background:rgba(255,255,255,.08)!important;color:#fff!important;font-size:12px;font-weight:600}
+html body #nk-chat .nkc-btn:hover{background:rgba(255,255,255,.16)!important}
+html body #nk-chat .nkc-send{background:#fff!important;color:#111!important;font-weight:800}
+html body #nk-chat .nkc-send:hover{background:#dff6ff!important}
+html body #nk-chat .nkc-send:disabled{opacity:.5}
+&lt;/style&gt;
+&lt;style id="nk-chat-svg-v11"&gt;
+html body #nk-chat svg{display:block;flex:0 0 auto}
+html body #nk-chat .nkc-btn{display:inline-flex;align-items:center;gap:6px}
+html body #nk-chat .nkc-btn svg{margin:0}
+html body #nk-chat .nkc-x{display:inline-flex;align-items:center;justify-content:center;padding:0}
+html body #nk-chat .nkc-del{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px}
+html body #nk-chat .nkc-del svg{width:13px;height:13px}
+html body #nk-chat .nkc-send{box-shadow:0 4px 14px -6px rgba(255,255,255,.6)}
+&lt;/style&gt;
+&lt;style id="nk-chat-open-v12"&gt;
+/* 右上のチャットボタン：サイトのテーマ色（primary / accent）に合わせて変わる角丸タイル（アイコンのみ） */
+#nk-chat-open{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:8900;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:14px;border:1px solid var(--border,rgba(255,255,255,.4));background:linear-gradient(160deg,var(--primary,#4f8fe6),var(--primary-hover,var(--primary,#3d78c9)));color:var(--btn-primary-text,#fff);box-shadow:0 10px 22px -10px var(--glow-color,rgba(0,0,0,.45)),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;transition:transform .14s ease,filter .14s ease}
+#nk-chat-open:hover{filter:brightness(1.08)}
+#nk-chat-open:active{transform:scale(.94)}
+#nk-chat-open span{display:none}
+#nk-chat-open svg{width:22px!important;height:22px!important;display:block;flex:0 0 auto}
+&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 
@@ -9029,6 +9076,21 @@ html body.christmas-mode .gnav{
   function tokens(){ return load(TOK_KEY,{}); }
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function url(p){ return CHAT_API_BASE+p; }
+  var SVG_NS='http://www.w3.org/2000/svg';
+  function svgIcon(paths){
+    var svg=document.createElementNS(SVG_NS,'svg');
+    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('width','16'); svg.setAttribute('height','16');
+    svg.setAttribute('fill','none'); svg.setAttribute('stroke','currentColor'); svg.setAttribute('stroke-width','2');
+    svg.setAttribute('stroke-linecap','round'); svg.setAttribute('stroke-linejoin','round'); svg.setAttribute('aria-hidden','true');
+    svg.style.width='16px'; svg.style.height='16px';
+    paths.forEach(function(d){ var p=document.createElementNS(SVG_NS,'path'); p.setAttribute('d',d); svg.appendChild(p); });
+    return svg;
+  }
+  var ICO_CLOSE=['M18 6 6 18','M6 6l12 12'];
+  var ICO_IMG=['M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z','M7 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0','m21 15-5-5L5 21'];
+  var ICO_SEND=['m22 2-7 20-4-9-9-4 20-7z','M22 2 11 13'];
+  var ICO_TRASH=['M3 6h18','M8 6V4h8v2','M6 6l1 14h10l1-14'];
+  function setPickLabel(t){ var l=pickBtn && pickBtn.querySelector('.nkc-lbl'); if(l) l.textContent=t; }
   function setStatus(t){ if(statusEl) statusEl.textContent=t||''; }
   function ensureBase(){ if(!CHAT_API_BASE){ setStatus('チャットAPIのURLが未設定です'); return false; } return true; }
 
@@ -9038,23 +9100,23 @@ html body.christmas-mode .gnav{
     head.appendChild(el('span','nkc-title','CHAT'));
     statusEl=el('span','nkc-status','');
     head.appendChild(statusEl);
-    var x=el('button','nkc-x','×'); x.type='button'; x.setAttribute('aria-label','閉じる'); x.addEventListener('click',function(){ toggle(false); });
+    var x=el('button','nkc-x'); x.appendChild(svgIcon(ICO_CLOSE)); x.type='button'; x.setAttribute('aria-label','閉じる'); x.addEventListener('click',function(){ toggle(false); });
     head.appendChild(x);
     listEl=el('div','nkc-list');
     var form=el('div','nkc-form');
     nameIn=el('input','nkc-name'); nameIn.type='text'; nameIn.maxLength=20; nameIn.placeholder='名前'; nameIn.value=load(NAME_KEY,'');
     textIn=el('input','nkc-text'); textIn.type='text'; textIn.maxLength=300; textIn.placeholder='メッセージ（Enterで送信）';
     fileIn=el('input',''); fileIn.type='file'; fileIn.accept='image/png,image/jpeg,image/gif,image/webp'; fileIn.style.display='none';
-    pickBtn=el('button','nkc-btn','画像'); pickBtn.type='button';
+    pickBtn=el('button','nkc-btn'); pickBtn.type='button'; pickBtn.appendChild(svgIcon(ICO_IMG)); pickBtn.appendChild(el('span','nkc-lbl','画像')); pickBtn.setAttribute('aria-label','画像を添付');
     pickBtn.addEventListener('click',function(){ fileIn.click(); });
-    sendBtn=el('button','nkc-btn nkc-send','送信'); sendBtn.type='button';
+    sendBtn=el('button','nkc-btn nkc-send'); sendBtn.type='button'; sendBtn.appendChild(svgIcon(ICO_SEND)); sendBtn.appendChild(el('span','nkc-lbl','送信')); sendBtn.setAttribute('aria-label','送信');
     sendBtn.addEventListener('click',send);
     textIn.addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); send(); } });
     nameIn.addEventListener('change',function(){ store(NAME_KEY,nameIn.value.trim()); });
     fileIn.addEventListener('change',function(){
       var f=fileIn.files && fileIn.files[0];
-      if(f && f.size>5*1024*1024){ setStatus('画像は5MBまでです'); fileIn.value=''; pending=null; pickBtn.textContent='画像'; return; }
-      pending=f||null; pickBtn.textContent=pending?'画像あり':'画像';
+      if(f && f.size>5*1024*1024){ setStatus('画像は5MBまでです'); fileIn.value=''; pending=null; setPickLabel('画像'); return; }
+      pending=f||null; setPickLabel(pending?'画像あり':'画像');
     });
     form.appendChild(nameIn); form.appendChild(textIn); form.appendChild(pickBtn); form.appendChild(sendBtn); form.appendChild(fileIn);
     panel.appendChild(head); panel.appendChild(listEl); panel.appendChild(form);
@@ -9090,7 +9152,7 @@ html body.christmas-mode .gnav{
       }
       var meta=el('div','nkc-meta', fmtTime(m.created_at || m.time || m.created));
       if(toks[content]){
-        var del=el('button','nkc-del','削除'); del.type='button';
+        var del=el('button','nkc-del'); del.type='button'; del.appendChild(svgIcon(ICO_TRASH)); del.setAttribute('aria-label','削除');
         del.addEventListener('click',function(){ removeMsg(content,toks[content]); });
         meta.appendChild(del);
       }
@@ -9136,7 +9198,7 @@ html body.christmas-mode .gnav{
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json().catch(function(){ return {}; }); })
       .then(function(j){
         if(j && j.delete_token){ var t=tokens(); t[content]=j.delete_token; store(TOK_KEY,t); }
-        textIn.value=''; pending=null; fileIn.value=''; pickBtn.textContent='画像';
+        textIn.value=''; pending=null; fileIn.value=''; setPickLabel('画像');
         forceBottom=true; justPosted=content;
         return refresh();
       })
@@ -9175,6 +9237,13 @@ html body.christmas-mode .gnav{
   window.nkChatToggle=function(force){ toggle(typeof force==='boolean'?force:undefined); };
   window.nkIsTyping=function(e){ var t=e.target; return !!t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || !!t.isContentEditable); };
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) toggle(false); });
+  document.addEventListener('pointerdown',function(e){ if(!isOpen()) return; if(panel.contains(e.target)) return; if(e.target && e.target.closest && e.target.closest('#nk-chat-open')) return; toggle(false); },true);
+  var openBtn=document.createElement('button');
+  openBtn.id='nk-chat-open'; openBtn.type='button'; openBtn.title='チャット (T)'; openBtn.setAttribute('aria-label','チャットを開く');
+  openBtn.appendChild(svgIcon(['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z']));
+  var openLbl=document.createElement('span'); openLbl.textContent='CHAT'; openBtn.appendChild(openLbl);
+  openBtn.addEventListener('click',function(){ toggle(); });
+  document.body.appendChild(openBtn);
 })();
 &lt;/script&gt;
 &lt;/body&gt;
