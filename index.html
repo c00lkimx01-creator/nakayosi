@@ -2006,6 +2006,149 @@ html body #games-page .gc-btn:active,html body #games-page .cg-hero-play:active{
 @keyframes lotSpark{from{transform:rotate(var(--a)) translateX(10px);opacity:1}to{transform:rotate(var(--a)) translateX(110px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lot-slip,.lot-spark{animation:none}}
 &lt;/style&gt;
+&lt;style id="ctx-v2"&gt;html body #ctxMenu{min-width:260px!important;max-width:300px!important;padding:10px!important;border:0!important;border-radius:22px!important;background:linear-gradient(160deg,rgba(30,41,59,.94),rgba(15,23,42,.96))!important;color:#e2e8f0!important;box-shadow:0 30px 60px -18px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08) inset!important;backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important}
+html body #ctxMenu.open{animation:ctxPop .22s cubic-bezier(.2,.9,.3,1.15) both!important}
+@keyframes ctxPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+html body #ctxMenu .cx-nav{display:flex!important;gap:6px!important;padding:6px!important;margin:0 0 8px!important;border:0!important;border-radius:16px;background:rgba(255,255,255,.06)}
+html body #ctxMenu .cx-nav button{flex:1;height:38px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important;color:#cbd5e1!important;transition:background .18s,color .18s,transform .18s}
+html body #ctxMenu .cx-nav button:hover{background:linear-gradient(135deg,#6366f1,#0ea5e9)!important;color:#fff!important;transform:translateY(-1px)}
+html body #ctxMenu .cx-item{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 10px!important;border-radius:14px!important;color:#e2e8f0!important;font-size:.9rem!important;font-weight:600!important;transition:background .18s,transform .18s}
+html body #ctxMenu .cx-item:hover,html body #ctxMenu .cx-item:focus-visible{background:rgba(99,102,241,.22)!important;color:#fff!important;transform:translateX(3px);outline:none}
+html body #ctxMenu .cx-item svg{width:30px!important;height:30px!important;flex:none;padding:7px;box-sizing:border-box;border-radius:10px;background:rgba(255,255,255,.08);color:#a5b4fc!important;transition:background .18s,color .18s}
+html body #ctxMenu .cx-item:hover svg{background:#6366f1;color:#fff!important}
+html body #ctxMenu .cx-item span{flex:1}
+html body #ctxMenu .cx-item kbd{margin-left:auto;padding:2px 7px!important;border:0!important;border-radius:6px!important;background:rgba(255,255,255,.08)!important;color:#94a3b8!important;font-family:inherit;font-size:.7rem!important}
+html body #ctxMenu .cx-sep{height:1px!important;margin:6px 8px!important;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)!important}
+html body #ctxMenu .cx-title{display:inline-block;margin:8px 8px 4px;padding:3px 10px;border-radius:999px;background:rgba(99,102,241,.22);color:#c7d2fe!important;font-size:.66rem!important;letter-spacing:.14em;font-weight:800}&lt;/style&gt;
+&lt;style id="chat-v3"&gt;html body #nk-chat{width:min(340px,calc(100vw - 16px))!important;max-height:min(56vh,420px)!important;padding:6px 6px 4px!important;background:linear-gradient(180deg,rgba(10,12,18,.12),rgba(10,12,18,.4))!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);font-family:'Minecraft','Minecraftia','Silkscreen',monospace!important;color:#fff!important}
+html body #nk-chat, html body #nk-chat *{font-family:'Minecraft','Minecraftia','Silkscreen',monospace!important;-webkit-font-smoothing:none}
+html body #nk-chat .nkc-head{padding:0 2px 2px;justify-content:flex-end;min-height:0}
+html body #nk-chat .nkc-title, html body #nk-chat .nkc-status{display:none!important}
+html body #nk-chat .nkc-x{width:22px!important;height:22px!important;border-radius:8px!important;font-size:14px!important;background:rgba(255,255,255,.08)!important}
+html body #nk-chat .nkc-list{gap:3px!important;padding:2px 0!important;min-height:0!important}
+html body #nk-chat .nkc-msg{position:relative;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.18) 80%,rgba(0,0,0,0))!important;border-radius:4px 10px 10px 4px!important;padding:3px 8px 3px 20px!important;font-size:13px;line-height:1.4;text-shadow:1px 1px 0 #3f3f3f}
+html body #nk-chat .nkc-msg::before{content:"\25B8";position:absolute;left:7px;top:3px;color:#ffaa00;text-shadow:1px 1px 0 #3f3f3f}
+html body #nk-chat .nkc-body{color:#fff!important;white-space:pre-wrap;word-break:break-word}
+html body #nk-chat .nkc-who{font-weight:400!important;background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #nk-chat .nkc-img{max-height:120px;border-radius:6px;margin-top:4px}
+html body #nk-chat .nkc-meta{font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;gap:6px}
+html body #nk-chat .nkc-empty{color:rgba(255,255,255,.7);padding:10px 0;text-align:left;font-size:13px;text-shadow:1px 1px 0 #3f3f3f}
+html body #nk-chat .nkc-form{display:flex;align-items:center;gap:4px;margin:6px 0 0!important;padding:6px 4px 2px!important;border-top:1px solid rgba(255,255,255,.2)!important}
+html body #nk-chat input{padding:3px 2px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.4)!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-family:inherit!important;font-size:13px!important;outline:none}
+html body #nk-chat input:focus{border-bottom-color:#ffaa00!important}
+html body #nk-chat .nkc-name{width:72px!important;max-width:72px;color:#ffff55!important}
+html body #nk-chat .nkc-sep{color:#fff;font-size:13px;text-shadow:1px 1px 0 #3f3f3f;flex:none}
+html body #nk-chat .nkc-text{flex:1!important;min-width:0!important}
+html body #nk-chat .nkc-send{display:none!important}
+html body #nk-chat .nkc-lbl{display:none!important}
+html body #nk-chat .nkc-pick{flex:none;width:24px!important;height:24px!important;padding:4px!important;border-radius:7px!important;background:rgba(255,255,255,.1)!important;display:grid!important;place-items:center;color:#fff!important}
+html body #nk-chat .nkc-pick svg{width:14px!important;height:14px!important}
+html body #nk-chat .nkc-pick:hover{background:rgba(255,170,0,.35)!important}
+@keyframes nkcSlideIn{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:translateX(0)}}
+html body #nk-chat .nkc-msg.nkc-new{animation:nkcSlideIn .42s cubic-bezier(.2,.9,.3,1) both}&lt;/style&gt;
+&lt;style id="chat-above-v1"&gt;html body #nk-chat-open{z-index:100002!important}
+html body #nk-chat{z-index:100002!important}
+&lt;/style&gt;
+&lt;style id="chat-v4"&gt;html body #nk-chat{width:auto!important;min-width:0!important;max-width:min(380px,calc(100vw - 16px))!important;max-height:min(50vh,380px)!important;padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:0!important;overflow:visible!important;align-items:flex-start!important}
+html body #nk-chat, html body #nk-chat *{font-family:'Minecraft','Minecraftia','Silkscreen',monospace!important;-webkit-font-smoothing:none}
+html body #nk-chat .nkc-head{display:flex!important;justify-content:flex-end;padding:0!important;margin:0 0 2px!important;min-height:0!important;background:none!important;border:0!important}
+html body #nk-chat .nkc-title, html body #nk-chat .nkc-status{display:none!important}
+html body #nk-chat .nkc-x{width:auto!important;height:auto!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:rgba(255,255,255,.75)!important;font-size:12px!important;line-height:1!important}
+html body #nk-chat .nkc-list{width:max-content;max-width:100%;flex:0 1 auto;min-height:0!important;gap:0!important;padding:4px 6px!important;background:rgba(0,0,0,.42)!important;overflow-y:auto;overflow-x:hidden}
+html body #nk-chat .nkc-msg{position:relative;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:12px;line-height:14px;color:#e6e6e6;text-shadow:1px 1px 0 #3f3f3f;white-space:normal}
+html body #nk-chat .nkc-msg::before{content:"\25B8";color:#ffff55;margin-right:4px;text-shadow:1px 1px 0 #3f3f3f}
+html body #nk-chat .nkc-body{color:#e6e6e6!important;white-space:pre-wrap;word-break:break-word}
+html body #nk-chat .nkc-who{font-weight:400!important;background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #nk-chat .nkc-img{max-height:100px;border-radius:0;margin-top:2px}
+html body #nk-chat .nkc-meta{display:none!important;margin:0}
+html body #nk-chat .nkc-msg:hover .nkc-meta{display:inline-flex!important;font-size:9px;color:rgba(255,255,255,.6)}
+html body #nk-chat .nkc-empty{color:rgba(255,255,255,.75);text-align:left;padding:0;font-size:12px;line-height:14px;text-shadow:1px 1px 0 #3f3f3f}
+html body #nk-chat .nkc-form{display:flex!important;align-items:center;gap:4px;width:max-content;max-width:100%;margin:0!important;padding:3px 6px!important;border:0!important;background:rgba(0,0,0,.42)!important;border-radius:0!important}
+html body #nk-chat input{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-family:inherit!important;font-size:12px!important;line-height:14px!important;outline:none;box-shadow:none!important}
+html body #nk-chat input::placeholder{color:rgba(255,255,255,.45)}
+html body #nk-chat .nkc-name{width:64px!important;max-width:64px;color:#ffff55!important}
+html body #nk-chat .nkc-sep{color:#fff;font-size:12px;line-height:14px;text-shadow:1px 1px 0 #3f3f3f;flex:none}
+html body #nk-chat .nkc-text{width:190px!important;min-width:0!important;flex:none!important}
+html body #nk-chat .nkc-send{display:none!important}
+html body #nk-chat .nkc-lbl{display:none!important}
+html body #nk-chat .nkc-pick{flex:none;width:16px!important;height:16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;display:grid!important;place-items:center;color:rgba(255,255,255,.8)!important;cursor:pointer}
+html body #nk-chat .nkc-pick svg{width:12px!important;height:12px!important}
+html body #nk-chat .nkc-pick:hover{color:#ffff55!important;background:transparent!important}
+html body #nk-chat .nkc-msg.nkc-new{animation:nkcSlideIn .42s cubic-bezier(.2,.9,.3,1) both}&lt;/style&gt;
+&lt;style id="chat-v4b"&gt;html body #nk-chat .nkc-head{display:none!important}
+html body #nk-chat .nkc-msg::before{position:static!important;left:auto!important;top:auto!important;display:inline-block;margin-right:4px;color:#ffff55}
+html body #nk-chat .nkc-msg{font-size:11px;line-height:13px}
+html body #nk-chat .nkc-list{padding:3px 5px!important}
+html body #nk-chat .nkc-form{font-size:11px;padding:2px 5px!important}
+html body #nk-chat input{font-size:11px!important;line-height:13px!important}&lt;/style&gt;
+&lt;style id="chat-v4c"&gt;html body #nk-chat .nkc-body{display:inline}
+html body #nk-chat .nkc-msg{display:block}
+&lt;/style&gt;
+&lt;style id="chat-v5"&gt;html body #nk-chat .nkc-list{gap:0!important;padding:2px 4px!important;background:rgba(0,0,0,.42)!important;width:max-content!important;max-width:100%!important}
+html body #nk-chat .nkc-msg{font-size:10px!important;line-height:10px!important;color:#e6e6e6!important}
+html body #nk-chat .nkc-msg::before{font-size:8px!important;line-height:10px!important;margin-right:3px!important;vertical-align:top}
+html body #nk-chat .nkc-form{background:rgba(0,0,0,.42)!important;padding:1px 4px 2px!important;margin:0!important;gap:3px!important;width:max-content!important;border-top:0!important}
+html body #nk-chat input{font-size:10px!important;line-height:10px!important;height:11px!important}
+html body #nk-chat .nkc-name{width:52px!important;max-width:52px!important}
+html body #nk-chat .nkc-text{width:150px!important}
+html body #nk-chat .nkc-sep{font-size:10px!important;line-height:10px!important}
+html body #nk-chat .nkc-pick{width:11px!important;height:11px!important}
+html body #nk-chat .nkc-pick svg{width:9px!important;height:9px!important}&lt;/style&gt;
+&lt;style id="chat-v6"&gt;html body #nk-chat .nkc-list{padding:2px 5px!important;background:rgba(38,38,38,.5)!important;border-radius:0!important;gap:0!important;width:max-content!important;max-width:100%!important}
+html body #nk-chat .nkc-msg{font-size:9px!important;line-height:9px!important;color:#e8e8e8!important}
+html body #nk-chat .nkc-msg::before{font-size:7px!important;line-height:9px!important;margin-right:3px!important;color:#ffff55!important}
+html body #nk-chat .nkc-form{display:none!important;background:rgba(38,38,38,.5)!important;border-radius:0!important;padding:2px 5px!important;margin:0!important;width:max-content!important;max-width:100%!important;gap:3px!important}
+html body #nk-chat:hover .nkc-form, html body #nk-chat:focus-within .nkc-form{display:flex!important}
+html body #nk-chat input{font-size:9px!important;line-height:9px!important;height:10px!important}
+html body #nk-chat .nkc-name{width:44px!important;max-width:44px!important}
+html body #nk-chat .nkc-text{width:120px!important}
+html body #nk-chat .nkc-sep{font-size:9px!important;line-height:9px!important}
+html body #nk-chat .nkc-pick{width:10px!important;height:10px!important}
+html body #nk-chat .nkc-pick svg{width:8px!important;height:8px!important}&lt;/style&gt;
+&lt;style id="chat-v7"&gt;html body #nk-chat .nkc-list{padding:5px 9px!important;background:rgba(28,28,30,.78)!important;border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)!important;width:max-content!important;max-width:100%!important}
+html body #nk-chat .nkc-msg{font-size:13px!important;line-height:15px!important;color:#f2f2f2!important}
+html body #nk-chat .nkc-msg::before{font-size:10px!important;line-height:15px!important;margin-right:5px!important;color:#ffff55!important;vertical-align:top}
+html body #nk-chat .nkc-form{background:rgba(28,28,30,.78)!important;border-radius:10px!important;padding:4px 9px!important;margin-top:4px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)!important}
+html body #nk-chat input{font-size:13px!important;line-height:15px!important;height:17px!important}
+html body #nk-chat .nkc-name{width:70px!important;max-width:70px!important}
+html body #nk-chat .nkc-text{width:170px!important}
+html body #nk-chat .nkc-sep{font-size:13px!important;line-height:15px!important}
+html body #nk-chat .nkc-pick{width:15px!important;height:15px!important;border-radius:4px!important}
+html body #nk-chat .nkc-pick svg{width:12px!important;height:12px!important}&lt;/style&gt;
+&lt;style id="chat-v8"&gt;html body #nk-chat{width:380px!important;max-width:calc(100vw - 16px)!important}
+html body #nk-chat .nkc-list{width:380px!important;max-width:100%!important;box-sizing:border-box!important;padding:6px 10px!important;border-radius:8px!important;background:linear-gradient(180deg,rgba(20,20,22,.28) 0%,rgba(20,20,22,.6) 55%,rgba(20,20,22,.82) 100%)!important;box-shadow:none!important}
+html body #nk-chat .nkc-msg{font-size:15px!important;line-height:17px!important;color:#f2f2f2!important;white-space:normal!important;word-break:break-word!important}
+html body #nk-chat .nkc-msg::before{font-size:11px!important;line-height:17px!important;margin-right:6px!important;color:#ffff55!important}
+html body #nk-chat .nkc-form{width:380px!important;max-width:100%!important;box-sizing:border-box!important;border-radius:8px!important;padding:5px 10px!important;background:linear-gradient(180deg,rgba(20,20,22,.6) 0%,rgba(20,20,22,.82) 100%)!important;margin-top:4px!important}
+html body #nk-chat input{font-size:15px!important;line-height:17px!important;height:19px!important}
+html body #nk-chat .nkc-name{width:82px!important;max-width:82px!important}
+html body #nk-chat .nkc-text{width:220px!important}
+html body #nk-chat .nkc-sep{font-size:15px!important;line-height:17px!important}
+html body #nk-chat .nkc-pick{width:18px!important;height:18px!important;border-radius:5px!important}
+html body #nk-chat .nkc-pick svg{width:14px!important;height:14px!important}&lt;/style&gt;
+&lt;style id="chat-v9"&gt;html body #nk-chat .nkc-list{background:rgba(20,20,22,.9)!important}
+html body #nk-chat .nkc-form{background:rgba(20,20,22,.9)!important}&lt;/style&gt;
+&lt;style id="chat-v10"&gt;html body #nk-chat .nkc-form{display:flex!important}
+html body #nk-chat:hover .nkc-form, html body #nk-chat:focus-within .nkc-form{display:flex!important}&lt;/style&gt;
+&lt;style id="chat-v11"&gt;html body #nk-chat .nkc-list{-webkit-mask-image:none!important;mask-image:none!important}&lt;/style&gt;
+&lt;style id="chat-v12"&gt;html body #nk-chat, html body #nk-chat *{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif!important;-webkit-font-smoothing:antialiased!important;letter-spacing:0!important}
+html body #nk-chat{width:440px!important;max-width:calc(100vw - 16px)!important;box-shadow:none!important;background:none!important;border:0!important}
+html body #nk-chat .nkc-list{width:440px!important;max-width:100%!important;box-sizing:border-box!important;padding:8px 12px!important;border-radius:14px!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;transition:background .25s ease!important}
+html body #nk-chat .nkc-form{width:440px!important;max-width:100%!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:6px!important;padding:6px 12px!important;margin:4px 0 0!important;border-radius:14px!important;overflow:hidden!important;background:transparent!important;border:0!important;transition:background .25s ease!important}
+html body #nk-chat:hover .nkc-list, html body #nk-chat:hover .nkc-form, html body #nk-chat:focus-within .nkc-list, html body #nk-chat:focus-within .nkc-form{background:rgba(20,20,22,.9)!important}
+html body #nk-chat .nkc-msg{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:17px!important;line-height:22px!important;color:#fff!important;text-shadow:1px 1px 2px rgba(0,0,0,.85)!important}
+html body #nk-chat .nkc-msg::before{font-size:13px!important;line-height:22px!important;margin-right:6px!important;color:#ffff55!important;text-shadow:1px 1px 2px rgba(0,0,0,.85)!important}
+html body #nk-chat .nkc-body{color:#fff!important;text-shadow:1px 1px 2px rgba(0,0,0,.85)!important}
+html body #nk-chat .nkc-who{text-shadow:1px 1px 2px rgba(0,0,0,.85)!important}
+html body #nk-chat input{font-size:17px!important;line-height:22px!important;height:26px!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#fff!important;text-shadow:1px 1px 2px rgba(0,0,0,.85)!important;box-shadow:none!important;outline:none!important}
+html body #nk-chat input::placeholder{color:rgba(255,255,255,.6)!important}
+html body #nk-chat .nkc-name{width:100px!important;max-width:100px!important;color:#ffff55!important;flex:none!important}
+html body #nk-chat .nkc-text{flex:1 1 auto!important;width:auto!important;min-width:0!important}
+html body #nk-chat .nkc-sep{font-size:17px!important;line-height:22px!important;color:#fff!important;text-shadow:1px 1px 2px rgba(0,0,0,.85)!important;flex:none!important}
+html body #nk-chat .nkc-pick{flex:none!important;width:22px!important;height:22px!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;display:grid!important;place-items:center!important;color:#fff!important}
+html body #nk-chat .nkc-pick svg{width:16px!important;height:16px!important}
+html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&lt;/style&gt;
+&lt;style id="chat-v12b"&gt;html body #nk-chat .nkc-msg:hover, html body #nk-chat .nkc-msg:focus-within, html body #nk-chat .nkc-msg:hover .nkc-body{background:none!important;box-shadow:none!important;border-color:transparent!important;outline:none!important}&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 
@@ -2107,6 +2250,7 @@ html body #games-page .gc-btn:active,html body #games-page .cg-hero-play:active{
             &lt;a href="javascript:void(0)" onclick="showPage('weather')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="8.5" cy="8" r="3.2"/&gt;&lt;path d="M17 19H8a4 4 0 0 1 0-8 5.2 5.2 0 0 1 9.9 1.4A3.4 3.4 0 0 1 17 19Z"/&gt;&lt;/svg&gt;天気&lt;/a&gt;
             &lt;a href="javascript:void(0)" onclick="showPage('links')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
             &lt;a href="javascript:void(0)" onclick="showPage('games')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
+            &lt;a href="javascript:void(0)" onclick="showPage('ai')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/&gt;&lt;path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/&gt;&lt;/svg&gt;AI&lt;/a&gt;
             
           &lt;/div&gt;
         &lt;/div&gt;
@@ -2529,7 +2673,96 @@ html body #games-page .gc-btn:active,html body #games-page .cg-hero-play:active{
 
   &lt;!-- ───── サイドバー ───── --&gt;
   &lt;aside class="aside"&gt;
-    &lt;div class="widget"&gt;
+    &lt;style id="mc-status-v2"&gt;html body .mc-status{position:relative;margin:0 0 14px!important;padding:12px 0 14px!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 50%,rgba(255,255,255,.06)),rgba(14,16,22,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.08),0 16px 32px -16px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);overflow:hidden}
+html body .mc-status::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%);pointer-events:none;z-index:0}
+html body .mc-status &gt; *{position:relative;z-index:1}
+html body .mc-status, html body .mc-status *{font-family:'Minecraft','Minecraftia','Silkscreen',monospace!important;-webkit-font-smoothing:none}
+html body .mc-status .mcs-head{text-align:center;color:#f7f7f7;font-size:15px;line-height:16px;padding:0 14px;text-shadow:1px 1px 0 rgba(0,0,0,.7)}
+html body .mc-status .mcs-head::after{content:"";display:block;margin:6px 16px 0;height:2px;border-radius:2px;background:#a3d4cb;box-shadow:0 0 6px rgba(163,212,203,.55)}
+html body .mc-status .mcs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 18px;height:16px;margin-top:9px;font-size:14px;line-height:16px;color:#f7f7f7;text-shadow:1px 1px 0 rgba(0,0,0,.7);white-space:nowrap}
+html body .mc-status .mcs-row span{color:#f7f7f7}
+html body .mc-status .mcs-row b{font-weight:400;color:#f7f7f7;text-align:right;display:inline-block;height:16px;overflow:hidden;vertical-align:top}
+html body .mc-status .mcs-d{display:inline-block;height:16px;font-style:normal}
+@keyframes mcsRoll{from{transform:translateY(70%);opacity:0}to{transform:translateY(0);opacity:1}}
+html body .mc-status .mcs-roll{animation:mcsRoll .4s cubic-bezier(.2,.9,.3,1.1) both}&lt;/style&gt;&lt;style id="mc-status-v3"&gt;html body .mc-status .mcs-head{text-transform:uppercase}
+html body .mc-status .mcs-row > span:first-child{text-transform:uppercase}
+html body .mc-status .mcs-slot{position:relative;display:inline-block;height:16px;width:1ch;overflow:hidden;contain:paint;vertical-align:top;text-align:center}
+html body .mc-status .mcs-col{position:absolute;left:0;top:0;width:100%;display:block;transition:transform .45s cubic-bezier(.2,.9,.3,1.1);will-change:transform}
+html body .mc-status .mcs-col span{display:block;height:16px;line-height:16px;font-style:normal;text-align:center}
+html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;vertical-align:top}&lt;/style&gt;
+&lt;div class="mc-status" id="mcStatus"&gt;
+  &lt;div class="mcs-head"&gt;Status&lt;/div&gt;
+  &lt;div class="mcs-row"&gt;&lt;span&gt;Play Time&lt;/span&gt;&lt;b id="mcsPlay"&gt;0h00m00s&lt;/b&gt;&lt;/div&gt;
+  &lt;div class="mcs-row"&gt;&lt;span&gt;Games&lt;/span&gt;&lt;b data-info-source="gameStat"&gt;—&lt;/b&gt;&lt;/div&gt;
+  &lt;div class="mcs-row"&gt;&lt;span&gt;Link&lt;/span&gt;&lt;b data-info-source="linkCount"&gt;—&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;(function () {
+  var KEY = 'mcsTotalSec';
+  var el = document.getElementById('mcsPlay');
+  if (!el) return;
+  var total = 0;
+  try { total = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+  var mask = '', slots = [], ticks = 0;
+  function pad(v) { return (v &lt; 10 ? '0' : '') + v; }
+  function fmt(sec) {
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h + 'h' + pad(m) + 'm' + pad(s) + 's';
+  }
+  function save() { try { localStorage.setItem(KEY, String(total)); } catch (e) {} }
+  /* 各桁を0〜9の縦一列にして、値が変わった桁だけ縦方向にスクロールさせる */
+  function build(str) {
+    el.textContent = '';
+    slots = [];
+    mask = '';
+    for (var i = 0; i &lt; str.length; i++) {
+      var c = str.charAt(i);
+      if (/[0-9]/.test(c)) {
+        var wrap = document.createElement('span');
+        wrap.className = 'mcs-slot';
+        var col = document.createElement('span');
+        col.className = 'mcs-col';
+        for (var d = 0; d &lt; 10; d++) {
+          var n = document.createElement('span');
+          n.textContent = String(d);
+          col.appendChild(n);
+        }
+        wrap.appendChild(col);
+        el.appendChild(wrap);
+        slots.push({ col: col, val: -1 });
+        mask += '0';
+      } else {
+        var u = document.createElement('span');
+        u.className = 'mcs-u';
+        u.textContent = c;
+        el.appendChild(u);
+        mask += c;
+      }
+    }
+  }
+  function set(str) {
+    if (str.replace(/[0-9]/g, '0') !== mask) build(str);
+    var k = 0;
+    for (var i = 0; i &lt; str.length; i++) {
+      if (/[0-9]/.test(str.charAt(i))) {
+        var sl = slots[k++], v = parseInt(str.charAt(i), 10);
+        if (sl.val !== v) {
+          sl.val = v;
+          sl.col.style.transform = 'translateY(' + (-v * 16) + 'px)';
+        }
+      }
+    }
+  }
+  function tick() {
+    if (document.visibilityState === 'visible') total += 1;
+    set(fmt(total));
+    ticks += 1;
+    if (ticks % 10 === 0) save();
+  }
+  set(fmt(total));
+  setInterval(tick, 1000);
+  window.addEventListener('pagehide', save);
+})();&lt;/script&gt;
+&lt;div class="widget"&gt;
       &lt;div class="widget-head"&gt;&lt;svg class="nk-ico " viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/&gt;&lt;/svg&gt;サイト情報&lt;/div&gt;
       &lt;div class="widget-body"&gt;
         &lt;div class="site-today" id="siteToday"&gt;今日の日付を読み込み中…&lt;/div&gt;
@@ -3464,8 +3697,8 @@ function renderEvents(){
   const live = EVENTS.filter(e=&gt;e.status==='live'), past = EVENTS.filter(e=&gt;e.status!=='live');
   const more = `&lt;a class="more ev-more" href="javascript:void(0)" onclick="showPage('events')"&gt;終了したイベントも見る（${past.length}件） ›&lt;/a&gt;`;
   const homeLive = live.filter(e=&gt;!e.hideHome); const top = homeLive[0] ? eventBannerHtml(homeLive[0]) : '';
-  ['eventBannerHome','eventBannerLinks'].forEach(id=&gt;{ const el=document.getElementById(id); if(el) el.innerHTML = top + lotteryHtml() + more; });
-  const l=document.getElementById('eventsLive'); if(l) l.innerHTML = lotteryHtml() + live.map(eventBannerHtml).join('') || '&lt;div class="muted" style="padding:16px"&gt;現在開催中のイベントはありません&lt;/div&gt;';
+  ['eventBannerHome','eventBannerLinks'].forEach(id=&gt;{ const el=document.getElementById(id); if(el) el.innerHTML = top + more; });
+  const l=document.getElementById('eventsLive'); if(l) l.innerHTML = live.map(eventBannerHtml).join('') || '&lt;div class="muted" style="padding:16px"&gt;現在開催中のイベントはありません&lt;/div&gt;';
   const p=document.getElementById('eventsPast'); if(p) p.innerHTML = past.map(eventBannerHtml).join('') || '&lt;div class="muted" style="padding:16px"&gt;終了したイベントはまだありません&lt;/div&gt;';
   // イベントはページ内バナーのみ。自動ポップアップは表示しない。
 }
@@ -9222,10 +9455,10 @@ html body.christmas-mode .gnav{
     head.appendChild(x);
     listEl=el('div','nkc-list');
     var form=el('div','nkc-form');
-    nameIn=el('input','nkc-name'); nameIn.type='text'; nameIn.maxLength=20; nameIn.placeholder='名前'; nameIn.value=load(NAME_KEY,'');
-    textIn=el('input','nkc-text'); textIn.type='text'; textIn.maxLength=300; textIn.placeholder='メッセージ（Enterで送信）';
+    nameIn=el('input','nkc-name'); nameIn.type='text'; nameIn.maxLength=20; nameIn.placeholder='NAME'; nameIn.value=load(NAME_KEY,'');
+    textIn=el('input','nkc-text'); textIn.type='text'; textIn.maxLength=300; textIn.placeholder='内容'; textIn.title='Enterで投稿';
     fileIn=el('input',''); fileIn.type='file'; fileIn.accept='image/png,image/jpeg,image/gif,image/webp'; fileIn.style.display='none';
-    pickBtn=el('button','nkc-btn'); pickBtn.type='button'; pickBtn.appendChild(svgIcon(ICO_IMG)); pickBtn.appendChild(el('span','nkc-lbl','画像')); pickBtn.setAttribute('aria-label','画像を添付');
+    pickBtn=el('button','nkc-btn nkc-pick'); pickBtn.type='button'; pickBtn.appendChild(svgIcon(ICO_IMG)); pickBtn.appendChild(el('span','nkc-lbl','画像')); pickBtn.setAttribute('aria-label','画像を添付');
     pickBtn.addEventListener('click',function(){ fileIn.click(); });
     sendBtn=el('button','nkc-btn nkc-send'); sendBtn.type='button'; sendBtn.appendChild(svgIcon(ICO_SEND)); sendBtn.appendChild(el('span','nkc-lbl','送信')); sendBtn.setAttribute('aria-label','送信');
     sendBtn.addEventListener('click',send);
@@ -9236,17 +9469,19 @@ html body.christmas-mode .gnav{
       if(f && f.size>5*1024*1024){ setStatus('画像は5MBまでです'); fileIn.value=''; pending=null; setPickLabel('画像'); return; }
       pending=f||null; setPickLabel(pending?'画像あり':'画像');
     });
-    form.appendChild(nameIn); form.appendChild(textIn); form.appendChild(pickBtn); form.appendChild(sendBtn); form.appendChild(fileIn);
+    var sep=el('span','nkc-sep',':'); form.appendChild(nameIn); form.appendChild(sep); form.appendChild(textIn); form.appendChild(pickBtn); form.appendChild(sendBtn); form.appendChild(fileIn);
     panel.appendChild(head); panel.appendChild(listEl); panel.appendChild(form);
     document.body.appendChild(panel);
   }
 
+  function mcColor(str){var pal=['#ffff55','#ffaa00','#55ffff','#55ff55','#ff5555','#ff55ff','#ffffff'];var h=0;for(var i=0;i&lt;str.length;i++){h=(h*31+str.charCodeAt(i))|0;}return pal[Math.abs(h)%pal.length];}
   function fmtTime(v){
     if(!v) return '';
     var d = (typeof v==='number') ? new Date(v) : new Date(String(v).replace(/\.(\d{3})\d+/,'.$1'));
     if(isNaN(d.getTime())) return '';
     return d.toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
   }
+  var seenMsgs={}, seededChat=false;
   function render(list){
     var stick = forceBottom || (listEl.scrollTop + listEl.clientHeight >= listEl.scrollHeight - 40);
     forceBottom=false;
@@ -9260,9 +9495,10 @@ html body.christmas-mode .gnav{
       var who = mm ? (mm[1]||mm[2]||'') : '';
       var text = mm ? mm[3] : String(content);
       var row=el('div','nkc-msg');
-      if(justPosted && content===justPosted) row.classList.add('nkc-new');
+      if((seededChat && !seenMsgs[content]) || (justPosted && content===justPosted)) row.classList.add('nkc-new');
+      seenMsgs[content]=1;
       var body=el('div','nkc-body');
-      if(who){ body.appendChild(el('span','nkc-who',who)); body.appendChild(document.createTextNode(' ')); }
+      if(who){ var wsp=el('span','nkc-who',who); wsp.style.color=mcColor(who); body.appendChild(wsp); body.appendChild(document.createTextNode(' ')); }
       body.appendChild(document.createTextNode(text));
       row.appendChild(body);
       if(typeof img==='string' && /^https?:/.test(img)){
@@ -9278,6 +9514,7 @@ html body.christmas-mode .gnav{
       listEl.appendChild(row);
     });
     justPosted=null;
+    seededChat=true;
     if(stick) listEl.scrollTop=listEl.scrollHeight;
   }
 
@@ -9346,6 +9583,7 @@ html body.christmas-mode .gnav{
       setTimeout(function(){ textIn.focus(); },60);
     } else {
       panel.classList.add('closing');
+      if(panel.contains(document.activeElement)){ document.activeElement.blur(); }
       panel.__ct=setTimeout(function(){ panel.classList.remove('open','closing'); },240);
       document.body.classList.remove('mch-hist-open');
       clearInterval(timer); timer=null;
@@ -9385,5 +9623,14 @@ html body.christmas-mode .gnav{
 
 &lt;/html&gt;
 </template>
+
+<script>
+/* Chromebook向け：タッチパッド/タッチ画面どちらでも操作しやすいように */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'html.chromeos{-webkit-tap-highlight-color:transparent}html.chromeos body{overscroll-behavior-y:contain}';
+  document.head.appendChild(st);
+})();
+</script>
 </body>
 </html>
