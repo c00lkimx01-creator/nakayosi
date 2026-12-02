@@ -391,7 +391,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','settings','terms','call'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call'];
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -2263,7 +2263,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;h2 id="homeInfoTitle"&gt;今日の情報&lt;/h2&gt;
         &lt;div class="home-info-grid"&gt;
           &lt;article class="home-info-item"&gt;
-            &lt;h3&gt;<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="8" r="3"/><path d="M8.4 2.6v1.6M3 8H1.6M4.6 4.2 3.5 3.1M12.2 4.2l1.1-1.1"/><path d="M9 19.5h8.4a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9-.9A3.6 3.6 0 0 0 9 19.5z"/></svg> 天気・日時&lt;/h3&gt;
+            &lt;h3&gt;&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="8.4" cy="8" r="3"/&gt;&lt;path d="M8.4 2.6v1.6M3 8H1.6M4.6 4.2 3.5 3.1M12.2 4.2l1.1-1.1"/&gt;&lt;path d="M9 19.5h8.4a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9-.9A3.6 3.6 0 0 0 9 19.5z"/&gt;&lt;/svg&gt; 天気・日時&lt;/h3&gt;
             &lt;div data-info-source="siteToday"&gt;日付を読み込み中…&lt;/div&gt;
             &lt;div class="info-clock" data-info-source="siteClock"&gt;&lt;/div&gt;
             &lt;a class="info-weather" href="javascript:void(0)" onclick="showPage('weather')" data-info-source="siteWx"&gt;天気を読み込み中…&lt;/a&gt;
@@ -2360,8 +2360,8 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
 
-      &lt;div class="home-grid-2" style="grid-template-columns:1fr"&gt;
-        &lt;div class="section"&gt;
+      &lt;div class="home-grid-2 no-snow" style="grid-template-columns:1fr"&gt;
+        &lt;div class="section no-snow"&gt;
           &lt;div class="section-head"&gt;
             &lt;h2&gt;📢 新着のお知らせ&lt;/h2&gt;
             &lt;a class="more" href="javascript:void(0)" onclick="showPage('news')"&gt;一覧 ›&lt;/a&gt;
@@ -2372,7 +2372,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
 
-      &lt;div class="section"&gt;
+      &lt;div class="section no-snow"&gt;
         &lt;div class="section-head"&gt;&lt;h2&gt;🎮 注目のゲーム&lt;/h2&gt;&lt;a class="more" href="javascript:void(0)" onclick="showPage('games')"&gt;すべて見る ›&lt;/a&gt;&lt;/div&gt;
         &lt;div class="section-body"&gt;
           &lt;div class="game-grid" id="gameGridHome"&gt;&lt;/div&gt;
@@ -2388,6 +2388,18 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 
     &lt;section id="news-page" class="page"&gt;
       &lt;div class="section"&gt;
+        &lt;div class="news-major" aria-label="大幅アップデート"&gt;
+          &lt;div class="nm-badge"&gt;BIG UPDATE&lt;/div&gt;
+          &lt;h2&gt;🎉 大幅アップデートを実装しました！&lt;/h2&gt;
+          &lt;p class="nm-date"&gt;2026/12/02&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;⚙️ 設定がページ移動せず、その場でポップアップ表示されるようになりました&lt;/li&gt;
+            &lt;li&gt;🔗 リンク集の上部に搭載リンクの数を表示&lt;/li&gt;
+            &lt;li&gt;🕒 Status に TIME（24時間表示）を追加&lt;/li&gt;
+            &lt;li&gt;❄️ ホームの「新着のお知らせ」「注目のゲーム」に雪が積もらないように&lt;/li&gt;
+            &lt;li&gt;🧹 統計・リアルタイム稼働状況を削除してスッキリ&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
         &lt;div class="section-head"&gt;&lt;h2&gt;📢 お知らせ一覧&lt;/h2&gt;&lt;/div&gt;
         &lt;div class="section-body"&gt;&lt;ul class="news-list" id="newsListAll"&gt;&lt;/ul&gt;&lt;/div&gt;
       &lt;/div&gt;
@@ -2416,6 +2428,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;p class="links-eyebrow"&gt;NAKAYOSI DIRECTORY&lt;/p&gt;
             &lt;h1&gt;リンク集&lt;/h1&gt;
             &lt;p&gt;動画、ゲーム、チャットなど、いつものサイトをすばやく見つけられます。&lt;/p&gt;
+            &lt;div class="links-hero-count" aria-label="搭載リンク数"&gt;&lt;strong id="linksHeroCount"&gt;—&lt;/strong&gt;&lt;span&gt;搭載リンク数&lt;/span&gt;&lt;/div&gt;
           &lt;/div&gt;
           &lt;div class="link-toolbar"&gt;
             &lt;label class="link-search-box" aria-label="リンクを検索"&gt;
@@ -2454,14 +2467,14 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- 天気（気象庁公式データ） --&gt;
     &lt;section id="weather-page" class="page"&gt;
       &lt;div class="section"&gt;
-        &lt;div class="section-head"&gt;&lt;h2&gt;<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="8" r="3"/><path d="M8.4 2.6v1.6M3 8H1.6M4.6 4.2 3.5 3.1M12.2 4.2l1.1-1.1"/><path d="M9 19.5h8.4a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9-.9A3.6 3.6 0 0 0 9 19.5z"/></svg> 天気予報&lt;/h2&gt;&lt;span class="muted" style="font-size:.8rem"&gt;提供: 気象庁 / Yahoo!天気&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="section-head"&gt;&lt;h2&gt;&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="8.4" cy="8" r="3"/&gt;&lt;path d="M8.4 2.6v1.6M3 8H1.6M4.6 4.2 3.5 3.1M12.2 4.2l1.1-1.1"/&gt;&lt;path d="M9 19.5h8.4a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9-.9A3.6 3.6 0 0 0 9 19.5z"/&gt;&lt;/svg&gt; 天気予報&lt;/h2&gt;&lt;span class="muted" style="font-size:.8rem"&gt;提供: 気象庁 / Yahoo!天気&lt;/span&gt;&lt;/div&gt;
         &lt;div class="section-body"&gt;
           &lt;div class="wx-head"&gt;
             &lt;div class="wx-loc" id="wxLoc"&gt;読み込み中…&lt;/div&gt;
             &lt;div class="wx-actions"&gt;
-              &lt;button onclick="showPage('settings');setTimeout(()=&gt;document.getElementById('wxPref')?.focus(),100)"&gt;<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg> 地域を変更&lt;/button&gt;
+              &lt;button onclick="showPage('settings');setTimeout(()=&gt;document.getElementById('wxPref')?.focus(),100)"&gt;&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/&gt;&lt;circle cx="12" cy="10" r="2.4"/&gt;&lt;/svg&gt; 地域を変更&lt;/button&gt;
               &lt;a id="wxYahooLink" href="https://weather.yahoo.co.jp/weather/" target="_blank" rel="noopener"&gt;Yahoo!天気で開く ↗&lt;/a&gt;
-              &lt;button onclick="fetchWeather(true)"&gt;<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg> 更新&lt;/button&gt;
+              &lt;button onclick="fetchWeather(true)"&gt;&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M20 11a8 8 0 1 0-2.3 5.7"/&gt;&lt;path d="M20 4v7h-7"/&gt;&lt;/svg&gt; 更新&lt;/button&gt;
             &lt;/div&gt;
           &lt;/div&gt;
           &lt;div id="wxAlert"&gt;&lt;/div&gt;
@@ -2476,6 +2489,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 
     
     &lt;section id="settings-page" class="page"&gt;
+      &lt;div class="settings-modal-box" role="dialog" aria-modal="true" aria-label="設定"&gt;&lt;button type="button" class="settings-modal-close" onclick="closeSettingsModal()" aria-label="設定を閉じる"&gt;×&lt;/button&gt;&lt;div class="settings-modal-scroll"&gt;
       &lt;div class="settings-hero"&gt;&lt;p class="settings-eyebrow"&gt;SETTINGS&lt;/p&gt;&lt;h1&gt;設定&lt;/h1&gt;&lt;p&gt;変更はすぐに反映され、このブラウザに保存されます。&lt;/p&gt;&lt;div class="settings-search"&gt;&lt;svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="8"/&gt;&lt;path d="m21 21-4.3-4.3"/&gt;&lt;/svg&gt;&lt;input type="search" id="settingsSearch" placeholder="設定を検索（例：フォント、背景）" aria-label="設定を検索" autocomplete="off"&gt;&lt;kbd&gt;/&lt;/kbd&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;div class="settings-layout"&gt;
         &lt;nav class="settings-nav" aria-label="設定の項目"&gt;
@@ -2668,6 +2682,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;div class="section settings-group" id="set-keys"&gt;&lt;div class="settings-group-head"&gt;&lt;span class="settings-group-ic"&gt;&lt;svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="2" y="6" width="20" height="12" rx="2"/&gt;&lt;path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;div&gt;&lt;h2&gt;ショートカット&lt;/h2&gt;&lt;p&gt;キーボードと右クリックメニューで素早く操作&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="section-body"&gt;&lt;ul class="key-list"&gt;&lt;li&gt;&lt;span&gt;専用メニューを開く&lt;/span&gt;&lt;kbd&gt;右クリック&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;ホームへ&lt;/span&gt;&lt;kbd&gt;Alt + H&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;リンクへ&lt;/span&gt;&lt;kbd&gt;Alt + L&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;カレンダーへ&lt;/span&gt;&lt;kbd&gt;Alt + C&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;お知らせへ&lt;/span&gt;&lt;kbd&gt;Alt + N&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;設定へ&lt;/span&gt;&lt;kbd&gt;Alt + S&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;表示モードを切り替える&lt;/span&gt;&lt;kbd&gt;Alt + D&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;ページの一番上へ&lt;/span&gt;&lt;kbd&gt;Alt + T&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;設定ページで検索欄にフォーカス&lt;/span&gt;&lt;kbd&gt;/&lt;/kbd&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;メニューを閉じる&lt;/span&gt;&lt;kbd&gt;Esc&lt;/kbd&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
       &lt;/div&gt;
+      &lt;/div&gt;&lt;/div&gt;
     &lt;/section&gt;
 
 
@@ -2687,17 +2702,19 @@ html body .mc-status .mcs-row b{font-weight:400;color:#f7f7f7;text-align:right;d
 html body .mc-status .mcs-d{display:inline-block;height:16px;font-style:normal}
 @keyframes mcsRoll{from{transform:translateY(70%);opacity:0}to{transform:translateY(0);opacity:1}}
 html body .mc-status .mcs-roll{animation:mcsRoll .4s cubic-bezier(.2,.9,.3,1.1) both}&lt;/style&gt;&lt;style id="mc-status-v3"&gt;html body .mc-status .mcs-head{text-transform:uppercase}
-html body .mc-status .mcs-row > span:first-child{text-transform:uppercase}
+html body .mc-status .mcs-row &gt; span:first-child{text-transform:uppercase}
 html body .mc-status .mcs-slot{position:relative;display:inline-block;height:16px;width:1ch;overflow:hidden;contain:paint;vertical-align:top;text-align:center}
 html body .mc-status .mcs-col{position:absolute;left:0;top:0;width:100%;display:block;transition:transform .45s cubic-bezier(.2,.9,.3,1.1);will-change:transform}
 html body .mc-status .mcs-col span{display:block;height:16px;line-height:16px;font-style:normal;text-align:center}
 html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;vertical-align:top}&lt;/style&gt;
 &lt;div class="mc-status" id="mcStatus"&gt;
   &lt;div class="mcs-head"&gt;Status&lt;/div&gt;
+  &lt;div class="mcs-row"&gt;&lt;span&gt;Time&lt;/span&gt;&lt;b id="mcsTime"&gt;--:--:--&lt;/b&gt;&lt;/div&gt;
   &lt;div class="mcs-row"&gt;&lt;span&gt;Play Time&lt;/span&gt;&lt;b id="mcsPlay"&gt;0h00m00&lt;/b&gt;&lt;/div&gt;
   &lt;div class="mcs-row"&gt;&lt;span&gt;Games&lt;/span&gt;&lt;b data-info-source="gameStat"&gt;—&lt;/b&gt;&lt;/div&gt;
   &lt;div class="mcs-row"&gt;&lt;span&gt;Link&lt;/span&gt;&lt;b data-info-source="linkCount"&gt;—&lt;/b&gt;&lt;/div&gt;
 &lt;/div&gt;
+&lt;script&gt;(function(){var t=document.getElementById('mcsTime');if(!t)return;function p(v){return(v&lt;10?'0':'')+v;}function u(){var d=new Date();t.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}u();setInterval(u,1000);})();&lt;/script&gt;
 &lt;script&gt;(function () {
   var KEY = 'mcsTotalSec';
   var el = document.getElementById('mcsPlay');
@@ -2793,7 +2810,7 @@ html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;v
   &lt;section class="footer-info-band" aria-label="日時とサイト情報"&gt;
     &lt;div&gt;&lt;span data-info-source="siteToday"&gt;日付を読み込み中…&lt;/span&gt;&lt;span class="info-clock" data-info-source="siteClock"&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div class="footer-info-stats"&gt;&lt;span&gt;登録リンク数 &lt;strong data-info-source="linkCount"&gt;—&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;登録ゲーム数 &lt;strong data-info-source="gameStat"&gt;—&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;
-    &lt;a href="javascript:void(0)" onclick="showPage('weather')"&gt;<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="8" r="3"/><path d="M8.4 2.6v1.6M3 8H1.6M4.6 4.2 3.5 3.1M12.2 4.2l1.1-1.1"/><path d="M9 19.5h8.4a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9-.9A3.6 3.6 0 0 0 9 19.5z"/></svg> 天気を見る ↗&lt;/a&gt;
+    &lt;a href="javascript:void(0)" onclick="showPage('weather')"&gt;&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="8.4" cy="8" r="3"/&gt;&lt;path d="M8.4 2.6v1.6M3 8H1.6M4.6 4.2 3.5 3.1M12.2 4.2l1.1-1.1"/&gt;&lt;path d="M9 19.5h8.4a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9-.9A3.6 3.6 0 0 0 9 19.5z"/&gt;&lt;/svg&gt; 天気を見る ↗&lt;/a&gt;
   &lt;/section&gt;
 
   &lt;div class="footer-inner"&gt;
@@ -2817,264 +2834,6 @@ html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;v
       &lt;li&gt;&lt;a href="https://sites.google.com/view/nakayosi-instance/" target="_blank"&gt;公式サイト ↗&lt;/a&gt;&lt;/li&gt;
     &lt;/ul&gt;&lt;/div&gt;
   &lt;/div&gt;
-  &lt;section class="nk-stats" id="nk-stats" aria-label="統計・リアルタイム稼働状況"&gt;
-    &lt;style&gt;
-      #nk-stats{max-width:1180px;margin:0 auto;padding:24px 20px 20px;border-bottom:1px solid var(--border);color:var(--text);font-size:.85rem;box-sizing:border-box}
-      #nk-stats *{box-sizing:border-box}
-      #nk-stats .nk-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
-      #nk-stats .nk-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;margin:0}
-      #nk-stats .nk-title svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-      #nk-stats .nk-note{font-size:.72rem;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap}
-      #nk-stats .nk-range{margin-left:auto;display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px}
-      #nk-stats .nk-range button{border:0;background:transparent;color:var(--text-muted);padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
-      #nk-stats .nk-range button[aria-pressed="true"]{background:color-mix(in oklab,var(--primary) 22%,transparent);color:var(--primary)}
-      #nk-stats .nk-range button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-      #nk-stats .nk-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
-      #nk-stats .nk-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 12px 10px;min-width:0}
-      #nk-stats .nk-k{display:block;font-size:.72rem;color:var(--text-muted);font-weight:700;padding-right:44px}
-      #nk-stats .nk-tag{position:absolute;top:10px;right:10px;font-size:.58rem;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:4px;border:1px solid var(--border);color:var(--text-muted)}
-      #nk-stats .nk-card.is-live .nk-tag{color:#22c55e;border-color:#22c55e88}
-      #nk-stats .nk-card strong{display:block;font-size:1.4rem;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.2}
-      #nk-stats .nk-card small{display:block;font-size:.68rem;color:var(--text-muted);margin-top:3px}
-      #nk-stats .nk-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-      #nk-stats .nk-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
-      #nk-stats .nk-box-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;font-weight:700;margin-bottom:8px}
-      #nk-stats .nk-box-head span:last-child{font-weight:500;color:var(--text-muted);font-size:.72rem;white-space:nowrap}
-      #nk-stats .nk-svg{width:100%;height:150px;display:block;overflow:visible}
-      #nk-stats .nk-grid{stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
-      #nk-stats .nk-line{fill:none;stroke:#22c55e;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-      #nk-stats .nk-area{fill:#22c55e26;stroke:none}
-      #nk-stats .nk-bar{fill:var(--primary);opacity:.85}
-      #nk-stats .nk-axis{display:flex;justify-content:space-between;font-size:.66rem;color:var(--text-muted);font-variant-numeric:tabular-nums;margin-top:4px}
-      #nk-stats .nk-bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
-      #nk-stats ol,#nk-stats ul{list-style:none;margin:0;padding:0}
-      #nk-stats .nk-rank li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
-      #nk-stats .nk-rank .nk-rk{font-size:.7rem;font-weight:800;color:var(--text-muted);text-align:center;background:var(--surface-2);border-radius:4px;padding:1px 0}
-      #nk-stats .nk-nm{min-width:0}
-      #nk-stats .nk-nm&gt;span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-      #nk-stats .nk-nm i{display:block;height:4px;border-radius:2px;background:color-mix(in oklab,var(--primary) 70%,transparent);margin-top:5px}
-      #nk-stats .nk-ct{font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-      #nk-stats .nk-hist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--border);align-items:center}
-      #nk-stats .nk-hist li&gt;span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      #nk-stats .nk-time{font-size:.74rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
-      #nk-stats .nk-empty{color:var(--text-muted);padding:10px 0;font-size:.8rem;display:block!important}
-      #nk-stats .nk-foot{margin:12px 0 0;font-size:.7rem;color:var(--text-muted);line-height:1.6}
-      @media(max-width:900px){#nk-stats .nk-cards{grid-template-columns:repeat(3,minmax(0,1fr))}#nk-stats .nk-charts,#nk-stats .nk-bottom{grid-template-columns:1fr}}
-      @media(max-width:520px){#nk-stats .nk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#nk-stats .nk-range{margin-left:0;width:100%}#nk-stats .nk-range button{flex:1;padding:6px 4px}}
-    &lt;/style&gt;
-    &lt;div class="nk-head"&gt;
-      &lt;h3 class="nk-title"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M2 12h4l2-6 4 12 3-9 2 3h5"/&gt;&lt;/svg&gt;統計・リアルタイム稼働状況&lt;/h3&gt;
-      &lt;span class="nk-note"&gt;この端末で計測した値&lt;/span&gt;
-      &lt;div class="nk-range" role="group" aria-label="集計期間"&gt;
-        &lt;button type="button" data-range="60" aria-pressed="true"&gt;60分（1分単位）&lt;/button&gt;
-        &lt;button type="button" data-range="1440" aria-pressed="false"&gt;24時間（30分単位）&lt;/button&gt;
-        &lt;button type="button" data-range="month" aria-pressed="false"&gt;30日（日単位）&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="nk-cards"&gt;
-      &lt;div class="nk-card is-live"&gt;&lt;span class="nk-k"&gt;現在の同時接続数&lt;/span&gt;&lt;span class="nk-tag"&gt;LIVE&lt;/span&gt;&lt;strong id="nkLive"&gt;—&lt;/strong&gt;&lt;small&gt;この端末で開いているタブ&lt;/small&gt;&lt;/div&gt;
-      &lt;div class="nk-card"&gt;&lt;span class="nk-k"&gt;本日の最大同時接続&lt;/span&gt;&lt;span class="nk-tag"&gt;PEAK&lt;/span&gt;&lt;strong id="nkPeak"&gt;—&lt;/strong&gt;&lt;small&gt;今日（JST）の最大値&lt;/small&gt;&lt;/div&gt;
-      &lt;div class="nk-card"&gt;&lt;span class="nk-k"&gt;本日の訪問者数&lt;/span&gt;&lt;span class="nk-tag"&gt;TODAY&lt;/span&gt;&lt;strong id="nkToday"&gt;—&lt;/strong&gt;&lt;small&gt;JST 00:00 以降&lt;/small&gt;&lt;/div&gt;
-      &lt;div class="nk-card"&gt;&lt;span class="nk-k"&gt;累計訪問者数&lt;/span&gt;&lt;span class="nk-tag"&gt;TOTAL&lt;/span&gt;&lt;strong id="nkTotal"&gt;—&lt;/strong&gt;&lt;small&gt;この端末の累計&lt;/small&gt;&lt;/div&gt;
-      &lt;div class="nk-card"&gt;&lt;span class="nk-k"&gt;累計PV数&lt;/span&gt;&lt;span class="nk-tag"&gt;PV&lt;/span&gt;&lt;strong id="nkPv"&gt;—&lt;/strong&gt;&lt;small&gt;総ページビュー数&lt;/small&gt;&lt;/div&gt;
-      &lt;div class="nk-card"&gt;&lt;span class="nk-k"&gt;通信サービス&lt;/span&gt;&lt;span class="nk-tag"&gt;ACTIVE&lt;/span&gt;&lt;strong id="nkActive"&gt;—&lt;/strong&gt;&lt;small&gt;リンクを開いた件数&lt;/small&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="nk-charts"&gt;
-      &lt;div class="nk-box"&gt;
-        &lt;div class="nk-box-head"&gt;&lt;span&gt;同時接続数の推移&lt;/span&gt;&lt;span id="nkLiveNote"&gt;&lt;/span&gt;&lt;/div&gt;
-        &lt;svg id="nkLineSvg" class="nk-svg" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="同時接続数の推移"&gt;&lt;/svg&gt;
-        &lt;div class="nk-axis" id="nkAxisA"&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class="nk-box"&gt;
-        &lt;div class="nk-box-head"&gt;&lt;span&gt;訪問者数の推移&lt;/span&gt;&lt;span id="nkVisNote"&gt;&lt;/span&gt;&lt;/div&gt;
-        &lt;svg id="nkBarSvg" class="nk-svg" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="訪問者数の推移"&gt;&lt;/svg&gt;
-        &lt;div class="nk-axis" id="nkAxisB"&gt;&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="nk-bottom"&gt;
-      &lt;div class="nk-box"&gt;
-        &lt;div class="nk-box-head"&gt;&lt;span&gt;通信ランキング（サービス別）&lt;/span&gt;&lt;span&gt;リンクを開いた回数&lt;/span&gt;&lt;/div&gt;
-        &lt;ol class="nk-rank" id="nkRank"&gt;&lt;/ol&gt;
-      &lt;/div&gt;
-      &lt;div class="nk-box"&gt;
-        &lt;div class="nk-box-head"&gt;&lt;span&gt;最新通信・訪問履歴&lt;/span&gt;&lt;span&gt;直近8件&lt;/span&gt;&lt;/div&gt;
-        &lt;ul class="nk-hist" id="nkHist"&gt;&lt;/ul&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;p class="nk-foot"&gt;※ 数値はこのブラウザ内で計測したものです。サイト全体の同時接続数や累計を表示するには、集計用のサーバー（外部DB）との連携が必要です。&lt;/p&gt;
-  &lt;/section&gt;
-  &lt;script&gt;
-  (function(){
-    var root=document.getElementById('nk-stats');
-    if(!root||root.dataset.ready)return;root.dataset.ready='1';
-    var KEY='nk_stats_v1',SKEY='nk_stats_session_v1',MIN=60000,DAY=86400000;
-    var st=null;
-    try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
-    if(!st||typeof st!=='object')st={};
-    st.totals=st.totals||{v:0,pv:0};
-    st.daily=st.daily||{};
-    st.samples=Array.isArray(st.samples)?st.samples:[];
-    st.links=st.links||{};
-    st.events=Array.isArray(st.events)?st.events:[];
-    var range='60';
-
-    function save(){
-      var keys=Object.keys(st.daily).sort();
-      while(keys.length&gt;62)delete st.daily[keys.shift()];
-      try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
-    }
-    function jstDay(t){return new Date(t+9*3600000).toISOString().slice(0,10);}
-    function minuteOf(t){return Math.floor(t/MIN);}
-    function day(k){return st.daily[k]||(st.daily[k]={v:0,pv:0,peak:0});}
-    function sampleAt(m){
-      var arr=st.samples,last=arr[arr.length-1];
-      if(last&amp;&amp;last.m===m)return last;
-      var s={m:m,c:0,v:0};arr.push(s);
-      var cut=m-1500;while(arr.length&amp;&amp;arr[0].m&lt;cut)arr.shift();
-      return s;
-    }
-    function esc(s){return String(s).replace(/[&amp;&lt;&gt;"']/g,function(c){return{'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'}[c];});}
-    function fmt(n){return Number(n||0).toLocaleString('ja-JP');}
-    function hm(t,sec){return new Date(t).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:sec?'2-digit':undefined,hour12:false});}
-    function setText(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
-
-    /* 同一端末の他タブを BroadcastChannel で数えて同時接続とみなす */
-    var tabId=Math.random().toString(36).slice(2),peers={},bc=null;
-    if(typeof BroadcastChannel!=='undefined'){
-      try{bc=new BroadcastChannel('nk_presence_v1');bc.onmessage=function(e){if(e.data&amp;&amp;e.data.id){if(e.data.gone)delete peers[e.data.id];else peers[e.data.id]=Date.now();}};}catch(e){bc=null;}
-    }
-    function liveCount(){
-      var t=Date.now(),n=0;
-      peers[tabId]=t;
-      Object.keys(peers).forEach(function(k){if(t-peers[k]&lt;45000)n++;else delete peers[k];});
-      return Math.max(1,n);
-    }
-
-    /* 訪問は「タブ単位の初回読み込み」で1件とし、PVは毎回加算 */
-    var counted=false;
-    try{if(!sessionStorage.getItem(SKEY)){sessionStorage.setItem(SKEY,'1');counted=true;}}catch(e){counted=true;}
-    (function(){
-      var t=Date.now(),d=day(jstDay(t));
-      st.totals.pv++;d.pv++;
-      if(counted){st.totals.v++;d.v++;sampleAt(minuteOf(t)).v++;}
-      save();
-    })();
-
-    /* 外部リンクのクリックを通信として記録 */
-    document.addEventListener('click',function(e){
-      var a=e.target&amp;&amp;e.target.closest?e.target.closest('a[href]'):null;
-      if(!a)return;
-      var h=a.getAttribute('href')||'';
-      if(!/^https?:\/\//.test(h))return;
-      var name=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
-      if(!name){try{name=new URL(h).hostname;}catch(_){name='外部リンク';}}
-      st.links[name]=(st.links[name]||0)+1;
-      st.events.unshift({t:Date.now(),n:name});
-      st.events=st.events.slice(0,8);
-      save();renderAll(liveCount());
-    },true);
-
-    function series(){
-      var t=Date.now(),nowM=minuteOf(t),map={},out=[],i,j;
-      st.samples.forEach(function(s){map[s.m]=s;});
-      if(range==='60'){
-        for(i=59;i&gt;=0;i--){var m=nowM-i,s=map[m]||{c:0,v:0};out.push({c:s.c,v:s.v,l:hm(m*MIN,false)});}
-      }else if(range==='1440'){
-        for(i=47;i&gt;=0;i--){
-          var start=nowM-(i+1)*30+1,c=0,v=0;
-          for(j=0;j&lt;30;j++){var q=map[start+j];if(q){c=Math.max(c,q.c);v+=q.v;}}
-          out.push({c:c,v:v,l:hm((start+29)*MIN,false)});
-        }
-      }else{
-        for(i=29;i&gt;=0;i--){
-          var k=jstDay(t-i*DAY),d=st.daily[k]||{v:0,peak:0};
-          out.push({c:d.peak||0,v:d.v||0,l:k.slice(5).replace('-','/')});
-        }
-      }
-      return out;
-    }
-
-    function drawGrid(W,H,P){var g='';for(var i=1;i&lt;4;i++){var y=(P+i*(H-2*P)/4).toFixed(1);g+='&lt;line class="nk-grid" x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'"/&gt;';}return g;}
-    function drawLine(id,data){
-      var svg=document.getElementById(id);if(!svg)return;
-      var W=600,H=150,P=6,n=data.length,max=4,i;
-      for(i=0;i&lt;n;i++)max=Math.max(max,data[i].c);
-      max=Math.ceil(max*1.15);
-      function X(k){return n&lt;=1?W/2:P+k*(W-2*P)/(n-1);}
-      function Y(v){return H-P-(v/max)*(H-2*P);}
-      var pts=[];for(i=0;i&lt;n;i++)pts.push(X(i).toFixed(1)+','+Y(data[i].c).toFixed(1));
-      var line='M'+pts.join(' L');
-      var area=n?line+' L'+X(n-1).toFixed(1)+','+(H-P)+' L'+X(0).toFixed(1)+','+(H-P)+' Z':'';
-      svg.innerHTML=drawGrid(W,H,P)+'&lt;path class="nk-area" d="'+area+'"/&gt;&lt;path class="nk-line" d="'+line+'"/&gt;';
-    }
-    function drawBars(id,data){
-      var svg=document.getElementById(id);if(!svg)return;
-      var W=600,H=150,P=6,n=data.length,max=1,i;
-      for(i=0;i&lt;n;i++)max=Math.max(max,data[i].v);
-      var bw=(W-2*P)/Math.max(n,1),html='';
-      for(i=0;i&lt;n;i++){
-        var v=data[i].v;if(!v)continue;
-        var h=Math.max(2,(v/max)*(H-2*P));
-        html+='&lt;rect class="nk-bar" x="'+(P+i*bw+bw*0.2).toFixed(1)+'" y="'+(H-P-h).toFixed(1)+'" width="'+(bw*0.6).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1.5"/&gt;';
-      }
-      svg.innerHTML=drawGrid(W,H,P)+html;
-    }
-    function axis(id,data){
-      var el=document.getElementById(id);if(!el)return;
-      var n=data.length;if(!n){el.innerHTML='';return;}
-      var idx=[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1];
-      el.innerHTML=idx.map(function(i){return '&lt;span&gt;'+esc(data[i].l)+'&lt;/span&gt;';}).join('');
-    }
-    function renderRank(){
-      var el=document.getElementById('nkRank');if(!el)return;
-      var arr=Object.keys(st.links).map(function(k){return{n:k,c:st.links[k]};})
-        .sort(function(a,b){return b.c-a.c;}).slice(0,11);
-      if(!arr.length){el.innerHTML='&lt;li class="nk-empty"&gt;まだ通信がありません（リンクを開くと集計されます）&lt;/li&gt;';return;}
-      var max=arr[0].c;
-      el.innerHTML=arr.map(function(r,i){
-        return '&lt;li&gt;&lt;span class="nk-rk"&gt;'+(i+1)+'&lt;/span&gt;&lt;span class="nk-nm"&gt;&lt;span&gt;'+esc(r.n)+'&lt;/span&gt;&lt;i style="width:'+(r.c/max*100).toFixed(1)+'%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="nk-ct"&gt;通信 '+fmt(r.c)+'回&lt;/span&gt;&lt;/li&gt;';
-      }).join('');
-    }
-    function renderHist(){
-      var el=document.getElementById('nkHist');if(!el)return;
-      if(!st.events.length){el.innerHTML='&lt;li class="nk-empty"&gt;まだ履歴がありません&lt;/li&gt;';return;}
-      el.innerHTML=st.events.map(function(e){return '&lt;li&gt;&lt;span class="nk-time"&gt;'+hm(e.t,true)+'&lt;/span&gt;&lt;span&gt;'+esc(e.n)+'&lt;/span&gt;&lt;/li&gt;';}).join('');
-    }
-    function renderAll(live){
-      var data=series(),maxC=0,sumV=0,i,today=day(jstDay(Date.now()));
-      for(i=0;i&lt;data.length;i++){maxC=Math.max(maxC,data[i].c);sumV+=data[i].v;}
-      setText('nkLive',fmt(live)+'人');
-      setText('nkPeak',fmt(Math.max(today.peak||0,live))+'人');
-      setText('nkToday',fmt(today.v)+'人');
-      setText('nkTotal',fmt(st.totals.v)+'人');
-      setText('nkPv',fmt(st.totals.pv));
-      setText('nkActive',fmt(Object.keys(st.links).length)+'件');
-      setText('nkLiveNote','現在 '+fmt(live)+'人 / 最大 '+fmt(maxC)+'人');
-      setText('nkVisNote','期間 '+fmt(sumV)+'人 / 累計 '+fmt(st.totals.v)+'人');
-      drawLine('nkLineSvg',data);drawBars('nkBarSvg',data);
-      axis('nkAxisA',data);axis('nkAxisB',data);
-      renderRank();renderHist();
-    }
-    function tick(){
-      var t=Date.now(),live=liveCount();
-      if(bc){try{bc.postMessage({id:tabId});}catch(e){}}
-      var s=sampleAt(minuteOf(t));s.c=Math.max(s.c,live);
-      var d=day(jstDay(t));d.peak=Math.max(d.peak||0,live);
-      save();renderAll(live);
-    }
-
-    root.querySelectorAll('.nk-range button').forEach(function(b){
-      b.addEventListener('click',function(){
-        range=b.getAttribute('data-range');
-        root.querySelectorAll('.nk-range button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-        renderAll(liveCount());
-      });
-    });
-    tick();
-    setInterval(tick,15000);
-    window.addEventListener('pagehide',function(){if(bc){try{bc.postMessage({id:tabId,gone:true});}catch(e){}}});
-  })();
-  &lt;/script&gt;
   &lt;div class="footer-copy"&gt;© 2026 2a_exe. All Rights Reserved.&lt;/div&gt;
 &lt;/footer&gt;
 
@@ -3114,6 +2873,7 @@ html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;v
 
 // お知らせ（新しいものを上に）
 const NEWS = [
+  { date:"2026/12/02", cat:"お知らせ", title:"🎉 大幅アップデートを実装しました!! 設定がポップアップに、リンク集に搭載リンク数、StatusにTIMEを追加！" },
   { date:"2026/11/20", cat:"お知らせ", title:"サイトアップデート!!" },
   { date:"2026/11/19", cat:"更新",     title:"カレンダーと設定の見た目を変更いたしました" },
   { date:"2026/11/17", cat:"更新",     title:"クリスマス→年明けカウントダウンを追加！お知らせのデザインも新しくなりました" },
@@ -3487,6 +3247,7 @@ function renderLinks(){
   const cats = document.getElementById('linkCats');
   if(cats) cats.innerHTML = LINK_CATEGORIES.map((cat,index)=&gt;`&lt;section class="link-cat" data-cat="${safeText(cat.title)}"&gt;&lt;div class="link-cat-head"&gt;&lt;span class="link-cat-mark"&gt;${LINK_CATEGORY_ICONS[index%LINK_CATEGORY_ICONS.length]}&lt;/span&gt;&lt;div class="link-cat-title"&gt;&lt;h2&gt;${safeText(cat.title)}&lt;/h2&gt;&lt;div class="link-cat-sub"&gt;${cat.items.length} links&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;ul&gt;${cat.items.map(i=&gt;`&lt;li&gt;&lt;button type="button" class="link-favorite" data-url="${safeText(i.url)}" data-name="${safeText(i.name)}" aria-pressed="false" aria-label="${safeText(i.name)}をお気に入りに追加"&gt;☆&lt;/button&gt;&lt;a href="${safeText(i.url)}" target="_blank" rel="noopener noreferrer" data-name="${safeText(i.name)}" data-tag="${safeText([].concat(i.tag||[]).join('|'))}"${[].concat(i.tag||[]).includes('R18')?' data-r18="1"':''} data-url="${safeText(i.url)}" data-initial="${safeText(linkInitial(i.name))}"&gt;&lt;span class="link-info"&gt;&lt;span class="lk-name"&gt;${safeText(i.name)}&lt;/span&gt;&lt;span class="lk-domain"&gt;${safeText(linkDomain(i.url))}&lt;/span&gt;&lt;/span&gt;&lt;span class="link-trailing"&gt;${[].concat(i.tag||[]).map(t=&gt;`&lt;span class="lk-tag ${linkTagTone(t)}"&gt;${safeText(t)}&lt;/span&gt;`).join('')}&lt;svg class="link-open-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 5h5v5M19 5l-8 8"/&gt;&lt;path d="M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;`).join('')}&lt;/ul&gt;&lt;/section&gt;`).join('');
   const count = document.getElementById('linkCount'); if(count) count.textContent = total;
+  const heroCount = document.getElementById('linksHeroCount'); if(heroCount) heroCount.textContent = total.toLocaleString('ja-JP');
   syncLinkFavoriteButtons();
   applyLinkFilters();
 }
@@ -3785,6 +3546,7 @@ function exportCalendarIcs(){
 
 // ページ切替
 function showPage(id){
+  if(id==='settings'){ openSettingsModal(); return; }
   if(id==='search') id='home';
   if(parent !== window &amp;&amp; typeof parent.updatePageTitle === 'function') parent.updatePageTitle(id);
   document.body.classList.toggle('chats-active', id === 'chats');
@@ -4196,7 +3958,7 @@ async function fetchWeather(force){
   if(typeof fetchWxWarnings === 'function') fetchWxWarnings();
   if(!WX_PREF){
     if(locEl) locEl.innerHTML = '地域が未設定です &lt;small&gt;「設定」から都道府県を選んでください&lt;/small&gt;';
-    if(todayEl) todayEl.innerHTML = '&lt;div class="wx-empty"&gt;「設定」ページの「<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>天気の地域」で都道府県を選ぶと、ここに天気が表示されます。&lt;/div&gt;';
+    if(todayEl) todayEl.innerHTML = '&lt;div class="wx-empty"&gt;「設定」ページの「&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/&gt;&lt;circle cx="12" cy="10" r="2.4"/&gt;&lt;/svg&gt;天気の地域」で都道府県を選ぶと、ここに天気が表示されます。&lt;/div&gt;';
     if(weekEl) weekEl.innerHTML = '';
     if(yahoo) yahoo.href = 'https://weather.yahoo.co.jp/weather/';
     return;
@@ -4305,7 +4067,7 @@ async function fetchWeather(force){
             ${wMax[i]?`&lt;span class="hi"&gt;${wMax[i]}°&lt;/span&gt;`:''}
             ${wMin[i]?`&lt;span class="lo"&gt;${wMin[i]}°&lt;/span&gt;`:''}
           &lt;/div&gt;
-          ${wPops[i]?`&lt;div class="p"&gt;<svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2 2 0 0 1-4 0"/></svg> ${wPops[i]}%&lt;/div&gt;`:''}
+          ${wPops[i]?`&lt;div class="p"&gt;&lt;svg class="ui-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 0 1 18 0z"/&gt;&lt;path d="M12 12v7a2 2 0 0 1-4 0"/&gt;&lt;/svg&gt; ${wPops[i]}%&lt;/div&gt;`:''}
         &lt;/div&gt;`;
       }).join('');
     }
@@ -7454,7 +7216,7 @@ html body .game-card.gc-wide:hover .gc-btn{transform:none;opacity:1}
 &lt;style id="minecraft-hud"&gt;
 /* ===== Minecraft HUD: FPS + チャットログ ===== */
 @import url('https://fonts.cdnfonts.com/css/minecraft-4');
-@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap');
 .mch-font{font-family:'Minecraft','Minecraftia','Silkscreen',monospace;-webkit-font-smoothing:none;font-smooth:never}
 #mch-fps{position:fixed;left:6px;top:6px;z-index:2147483000;pointer-events:none;font-size:12px;line-height:1;color:#fff;text-shadow:1px 1px 0 #3f3f3f;opacity:.55;letter-spacing:.5px;user-select:none}
 #mch-chat{--mch-chat-background:rgba(0,0,0,.42);position:fixed;left:8px;bottom:8px;z-index:2147483000;width:min(420px,calc(100vw - 16px));display:flex;flex-direction:column;gap:0;pointer-events:none;font-size:14px;line-height:1.35;overflow:hidden;border-radius:10px}
@@ -7488,7 +7250,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
   var frames=0,last=performance.now();
   (function loop(t){frames++;if(t-last&gt;=500){fps.textContent=Math.round(frames*1000/(t-last))+' fps';frames=0;last=t}requestAnimationFrame(loop)})(last);
 
-  function line(msg){var d=document.createElement('div');d.className='mch-line';var s=document.createElement('span');s.className='mch-tag';s.textContent='>>> ';d.appendChild(s);d.appendChild(document.createTextNode(msg));return d}
+  function line(msg){var d=document.createElement('div');d.className='mch-line';var s=document.createElement('span');s.className='mch-tag';s.textContent='&gt;&gt;&gt; ';d.appendChild(s);d.appendChild(document.createTextNode(msg));return d}
   function removeOld(n){n.classList.add('mch-out');n.addEventListener('animationend',function(){n.remove()},{once:true});setTimeout(function(){n.remove()},400)}
   // 約4秒で自動で消える（Tで履歴を開いている間は止まる）
   var LIVE=4000, paused=false;
@@ -7528,7 +7290,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
   document.addEventListener('keydown',function(e){
     var a=document.activeElement,typing=a&amp;&amp;(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
     if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
-    if(e.key==='t'||e.key==='T'){if(window.nkIsTyping&&window.nkIsTyping(e)) return;e.preventDefault();if(window.nkChatToggle) window.nkChatToggle();}
+    if(e.key==='t'||e.key==='T'){if(window.nkIsTyping&amp;&amp;window.nkIsTyping(e)) return;e.preventDefault();if(window.nkChatToggle) window.nkChatToggle();}
     else if(e.key==='Escape'&amp;&amp;hist.classList.contains('open')) toggle(false);
   });
 
@@ -7693,7 +7455,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
 
   /* ---------- 積もる面：ページ上の要素の上端 ---------- */
   function scan(){
-    var now = performance.now(), refreshStyles = now - lastStyleScan >= 250;
+    var now = performance.now(), refreshStyles = now - lastStyleScan &gt;= 250;
     if(refreshStyles){
       surfaceCandidates = document.querySelectorAll(SURF_SEL);
       lastStyleScan = now;
@@ -7703,7 +7465,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
       var el = els[i];
       if(el.closest &amp;&amp; el.closest('#ws-toast,#ws-surf,#ws-reindeer,#ws-plow,.ws-ball,.season-corner-img,.miku-corner-gif,[class*="corner"]')) continue;
       if(el.classList &amp;&amp; el.classList.contains('gnav') &amp;&amp; document.body.classList.contains('nav-at-bottom')){ var oldS = surfMap.get(el); if(oldS) departSurface(oldS, true); continue; }
-      if(el.closest &amp;&amp; el.closest('#settings-page,#games-page,#news-page,#home-page .home-info-item')){ var setOld = surfMap.get(el); if(setOld) departSurface(setOld, true); continue; }
+      if(el.closest &amp;&amp; el.closest('#settings-page,#games-page,#news-page,#home-page .home-info-item,.no-snow')){ var setOld = surfMap.get(el); if(setOld) departSurface(setOld, true); continue; }
       var r = el.getBoundingClientRect();
       if(r.width &lt; 40 || r.height &lt; 10 || r.bottom &lt; 0 || r.top &gt; H) continue;
       var s = surfMap.get(el);
@@ -9284,11 +9046,11 @@ html body.christmas-mode .gnav{
     ticking=false;
     var n=document.querySelector('nav.gnav'); if(!n) return;
     var y=window.pageYOffset||document.documentElement.scrollTop||0;
-    var want=!!(mq&&mq.matches)&&y&gt;160;
+    var want=!!(mq&amp;&amp;mq.matches)&amp;&amp;y&gt;160;
     if(want===on) return;
     on=want;
     if(on){
-      if(sp&&sp.parentNode) sp.parentNode.removeChild(sp);
+      if(sp&amp;&amp;sp.parentNode) sp.parentNode.removeChild(sp);
       sp=document.createElement('div'); sp.id='gnav-spacer'; sp.style.height=n.offsetHeight+'px';
       n.parentNode.insertBefore(sp,n);
       document.body.classList.add('nav-at-bottom');
@@ -9305,26 +9067,26 @@ html body.christmas-mode .gnav{
         n.removeEventListener('animationend',done);
         document.body.classList.remove('nav-at-bottom');
         n.classList.remove('nk-dock-exit');
-        if(sp&&sp.parentNode) sp.parentNode.removeChild(sp);
+        if(sp&amp;&amp;sp.parentNode) sp.parentNode.removeChild(sp);
         sp=null;
       };
       n.addEventListener('animationend',done);
     }
   }
   window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(apply)} },{passive:true});
-  if(mq&&mq.addEventListener) mq.addEventListener('change',apply);
+  if(mq&amp;&amp;mq.addEventListener) mq.addEventListener('change',apply);
 
   // ゲーム画面：操作ヒント・別タブボタン・キー操作
   function init(){
     var m=document.getElementById('game-modal'); if(!m) return;
     var shell=m.querySelector('.gm-shell')||m;
     var actions=m.querySelector('.gm-actions');
-    if(actions && !document.getElementById('gm-newtab')){
+    if(actions &amp;&amp; !document.getElementById('gm-newtab')){
       var b=document.createElement('button');
       b.id='gm-newtab'; b.className='gm-btn'; b.type='button'; b.title='新しいタブで開く'; b.setAttribute('aria-label','新しいタブで開く');
       b.textContent='↗ 別タブ';
       b.style.fontSize='.8rem'; b.style.padding='0 12px'; b.style.width='auto';
-      b.onclick=function(){ var f=document.getElementById('game-frame'); if(f&&f.src) window.open(f.src,'_blank','noopener'); };
+      b.onclick=function(){ var f=document.getElementById('game-frame'); if(f&amp;&amp;f.src) window.open(f.src,'_blank','noopener'); };
       actions.insertBefore(b, actions.firstChild);
     }
     var hint=document.createElement('div'); hint.id='gm-hint';
@@ -9345,7 +9107,7 @@ html body.christmas-mode .gnav{
       var k=e.key;
       if(k==='f'||k==='F'){ e.preventDefault(); if(typeof toggleFullScreen==='function') toggleFullScreen(); }
       else if(k==='r'||k==='R'){ e.preventDefault(); if(typeof reloadGame==='function') reloadGame(); }
-      else if(k==='o'||k==='O'){ e.preventDefault(); var f=document.getElementById('game-frame'); if(f&&f.src) window.open(f.src,'_blank','noopener'); }
+      else if(k==='o'||k==='O'){ e.preventDefault(); var f=document.getElementById('game-frame'); if(f&amp;&amp;f.src) window.open(f.src,'_blank','noopener'); }
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
@@ -9355,15 +9117,6 @@ html body.christmas-mode .gnav{
 (function(){
   var links=document.querySelectorAll('.gnav a.nav-link');
   for(var i=0;i&lt;links.length;i++){ links[i].setAttribute('data-label', (links[i].textContent||'').replace(/\s+/g,' ').trim()); }
-})();
-&lt;/script&gt;
-&lt;script id="nk-stats-home"&gt;
-(function(){
-  function mv(){
-    var st=document.getElementById('nk-stats'), home=document.getElementById('home-page');
-    if(st&&home&&st.parentNode!==home) home.appendChild(st);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mv); else mv();
 })();
 &lt;/script&gt;
 &lt;script id="nk-double-event"&gt;
@@ -9497,7 +9250,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
   var ICO_SEND=['m22 2-7 20-4-9-9-4 20-7z','M22 2 11 13'];
   var ICO_TRASH=['M3 6h18','M8 6V4h8v2','M6 6l1 14h10l1-14'];
   var ICO_VIDEO=['M23 7l-7 5 7 5V7z','M1 5h15v14H1z'];
-  function setPickLabel(t){ var l=pickBtn && pickBtn.querySelector('.nkc-lbl'); if(l) l.textContent=t; if(pickBtn) pickBtn.classList.toggle('nkc-on', t!=='画像'); }
+  function setPickLabel(t){ var l=pickBtn &amp;&amp; pickBtn.querySelector('.nkc-lbl'); if(l) l.textContent=t; if(pickBtn) pickBtn.classList.toggle('nkc-on', t!=='画像'); }
   function setStatus(t){ if(statusEl) statusEl.textContent=t||CAP; }
   function ensureBase(){ if(!CHAT_API_BASE){ setStatus('チャットAPIのURLが未設定です'); return false; } return true; }
 
@@ -9533,12 +9286,12 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
     videoBtn.setAttribute('aria-label','動画投稿（準備中）'); videoBtn.title='動画投稿は準備中です';
     textIn=el('input','nkc-text'); textIn.type='text'; textIn.maxLength=200; textIn.placeholder='メッセージを入力... (送るボタンで投稿)'; textIn.title='Enterで投稿';
     textIn.addEventListener('input',updCnt);
-    textIn.addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); send(); } });
+    textIn.addEventListener('keydown',function(e){ if(e.key==='Enter' &amp;&amp; !e.isComposing){ e.preventDefault(); send(); } });
     sendBtn=el('button','nkc-btn nkc-send','送信'); sendBtn.type='button'; sendBtn.setAttribute('aria-label','送信');
     sendBtn.addEventListener('click',send);
     fileIn.addEventListener('change',function(){
-      var f=fileIn.files && fileIn.files[0];
-      if(f && f.size&gt;5*1024*1024){ setStatus('画像は5MBまでです'); fileIn.value=''; pending=null; setPickLabel('画像'); return; }
+      var f=fileIn.files &amp;&amp; fileIn.files[0];
+      if(f &amp;&amp; f.size&gt;5*1024*1024){ setStatus('画像は5MBまでです'); fileIn.value=''; pending=null; setPickLabel('画像'); return; }
       pending=f||null; setPickLabel(pending?'画像あり':'画像');
     });
     row.appendChild(pickBtn); row.appendChild(videoBtn); row.appendChild(textIn); row.appendChild(sendBtn);
@@ -9555,7 +9308,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
   }
 
   function syncName(){
-    var n=(nameIn && nameIn.value||'').trim();
+    var n=(nameIn &amp;&amp; nameIn.value||'').trim();
     if(namePill) namePill.textContent=n||'ゲスト';
     if(loginTxt) loginTxt.textContent = n ? 'ログイン中: '+n+' (メッセージ・画像投稿OK)' : '未ログイン（ゲスト投稿）';
     if(loginBtn) loginBtn.textContent = n ? 'ログアウト' : 'ログイン';
@@ -9575,7 +9328,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
     if(panel) panel.style.setProperty('--nkc-zoom', String(zoomPct/100));
     if(zoomLbl) zoomLbl.textContent=zoomPct+'%';
   }
-  function updCnt(){ if(textCnt && textIn) textCnt.textContent=(textIn.value||'').length+'/200'; }
+  function updCnt(){ if(textCnt &amp;&amp; textIn) textCnt.textContent=(textIn.value||'').length+'/200'; }
   function linkify(parent,text){
     var re=/https?:\/\/[^\s&lt;&gt;"]+/g, last=0, m;
     while((m=re.exec(text))){
@@ -9614,7 +9367,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
       var who = mm ? (mm[1]||mm[2]||'') : '';
       var text = mm ? mm[3] : String(content);
       var row=el('div','nkc-msg');
-      if((seededChat && !seenMsgs[content]) || (justPosted && content===justPosted)) row.classList.add('nkc-new');
+      if((seededChat &amp;&amp; !seenMsgs[content]) || (justPosted &amp;&amp; content===justPosted)) row.classList.add('nkc-new');
       seenMsgs[content]=1;
       var hd=el('div','nkc-hd');
       hd.appendChild(el('span','nkc-num', String(idx+1)));
@@ -9632,7 +9385,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
       var body=el('div','nkc-body');
       linkify(body,text);
       row.appendChild(body);
-      if(typeof img==='string' && /^https?:/.test(img)){
+      if(typeof img==='string' &amp;&amp; /^https?:/.test(img)){
         var im=document.createElement('img'); im.className='nkc-img'; im.loading='lazy'; im.alt=''; im.src=img; row.appendChild(im);
       }
       listEl.appendChild(row);
@@ -9646,7 +9399,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
     if(!ensureBase()) return Promise.resolve();
     return fetch(url('/api/s/'),{cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(j){ render(Array.isArray(j)?j:((j && j.items)||[])); setStatus(''); })
+      .then(function(j){ render(Array.isArray(j)?j:((j &amp;&amp; j.items)||[])); setStatus(''); })
       .catch(function(e){ setStatus('読み込みに失敗しました（'+e.message+'）'); });
   }
 
@@ -9668,7 +9421,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
         .then(function(){ sendBtn.disabled=false; });
       return;
     }
-    if(!msg && !pending) return;
+    if(!msg &amp;&amp; !pending) return;
     var content='【'+name+'】 '+msg;
     var opts={method:'GET'};
     if(pending){ opts.method='POST'; var fd=new FormData(); fd.append('image',pending,pending.name); opts.body=fd; }
@@ -9676,7 +9429,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
     fetch(url('/api/new/'+encodeURIComponent(content)),opts)
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json().catch(function(){ return {}; }); })
       .then(function(j){
-        if(j && j.delete_token){ var t=tokens(); t[content]=j.delete_token; store(TOK_KEY,t); }
+        if(j &amp;&amp; j.delete_token){ var t=tokens(); t[content]=j.delete_token; store(TOK_KEY,t); }
         textIn.value=''; updCnt(); pending=null; fileIn.value=''; setPickLabel('画像');
         forceBottom=true; justPosted=content;
         return refresh();
@@ -9692,7 +9445,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
       .catch(function(e){ setStatus('削除に失敗しました（'+e.message+'）'); });
   }
 
-  function isOpen(){ return !!panel && panel.classList.contains('open') && !panel.classList.contains('closing'); }
+  function isOpen(){ return !!panel &amp;&amp; panel.classList.contains('open') &amp;&amp; !panel.classList.contains('closing'); }
   function toggle(force){
     var want = (typeof force==='boolean') ? force : !isOpen();
     if(!panel) build();
@@ -9703,7 +9456,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
       forceBottom=true;
       refresh();
       clearInterval(timer);
-      timer=setInterval(function(){ if(!document.hidden && isOpen()) refresh(); },12000);
+      timer=setInterval(function(){ if(!document.hidden &amp;&amp; isOpen()) refresh(); },12000);
       setTimeout(function(){ textIn.focus(); },60);
     } else {
       panel.classList.add('closing');
@@ -9715,9 +9468,9 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
   }
 
   window.nkChatToggle=function(force){ toggle(typeof force==='boolean'?force:undefined); };
-  window.nkIsTyping=function(e){ var t=e.target; return !!t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || !!t.isContentEditable); };
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) toggle(false); });
-  document.addEventListener('pointerdown',function(e){ if(!isOpen()) return; if(panel.contains(e.target)) return; if(e.target && e.target.closest && e.target.closest('#nk-chat-open')) return; toggle(false); },true);
+  window.nkIsTyping=function(e){ var t=e.target; return !!t &amp;&amp; (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || !!t.isContentEditable); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' &amp;&amp; isOpen()) toggle(false); });
+  document.addEventListener('pointerdown',function(e){ if(!isOpen()) return; if(panel.contains(e.target)) return; if(e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest('#nk-chat-open')) return; toggle(false); },true);
   var openBtn=document.createElement('button');
   openBtn.id='nk-chat-open'; openBtn.type='button'; openBtn.title='チャット (T)'; openBtn.setAttribute('aria-label','チャットを開く');
   openBtn.appendChild(svgIcon(['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z']));
@@ -9732,7 +9485,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
       var nv=document.querySelector('nav.gnav');
       if(nv){ lift=Math.max(lift, window.innerHeight - nv.getBoundingClientRect().top + 12); }
     }
-    openBtn.style.bottom=(lift>14?Math.round(lift):14)+'px';
+    openBtn.style.bottom=(lift&gt;14?Math.round(lift):14)+'px';
   }
   var placeTicking=false;
   function schedulePlace(){ if(placeTicking) return; placeTicking=true; requestAnimationFrame(function(){ placeTicking=false; placeChatBtn(); }); }
@@ -9743,6 +9496,40 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
 })();
 &lt;/script&gt;
 
+
+&lt;style id="nk-dec-update"&gt;
+#links-page .links-hero-count{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);color:#fff;text-align:center}
+#links-page .links-hero-count strong{font-size:2.2rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+#links-page .links-hero-count span{margin-top:4px;font-size:.72rem;font-weight:700;letter-spacing:.06em;opacity:.9}
+@media(max-width:700px){#links-page .links-hero-count{position:relative;right:auto;top:auto;transform:none;margin-top:14px;flex-direction:row;gap:8px;min-width:0;display:inline-flex;padding:8px 14px}#links-page .links-hero-count strong{font-size:1.4rem}#links-page .links-hero-count span{margin-top:0}}
+body.settings-open{overflow:hidden}
+body.settings-open #settings-page{display:flex!important;position:fixed;inset:0;z-index:9500;align-items:center;justify-content:center;padding:24px;background:rgba(8,12,20,.6);backdrop-filter:blur(3px);animation:nkSetFade .18s ease}
+#settings-page .settings-modal-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:var(--bg,var(--surface));border:1px solid var(--border);border-radius:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden}
+#settings-page .settings-modal-scroll{overflow-y:auto;padding:22px;overscroll-behavior:contain}
+#settings-page .settings-modal-close{position:absolute;top:12px;right:12px;z-index:10;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
+#settings-page .settings-modal-close:hover{border-color:var(--primary);color:var(--primary)}
+#settings-page .settings-nav{top:0}
+@keyframes nkSetFade{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){body.settings-open #settings-page{padding:8px}#settings-page .settings-modal-box{max-height:calc(100vh - 16px)}#settings-page .settings-modal-scroll{padding:12px}}
+.news-major{position:relative;margin:0 0 16px;padding:22px 24px;border-radius:18px;color:#fff;background:linear-gradient(130deg,var(--primary),color-mix(in oklab,var(--primary) 55%,#ff6aa2));box-shadow:0 18px 40px -26px color-mix(in oklab,var(--primary) 80%,transparent)}
+.news-major .nm-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-size:.7rem;font-weight:800;letter-spacing:.12em}
+.news-major h2{margin:8px 0 2px;font-size:1.3rem;color:#fff}
+.news-major .nm-date{margin:0 0 10px;font-size:.78rem;color:#fff!important;opacity:.9}
+.news-major ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.news-major li{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.14);font-size:.86rem}
+&lt;/style&gt;
+&lt;script id="nk-settings-modal"&gt;
+function openSettingsModal(){
+  var p=document.getElementById('settings-page'); if(!p) return;
+  document.body.classList.add('settings-open');
+  var sc=p.querySelector('.settings-modal-scroll'); if(sc) sc.scrollTop=0;
+  try{ var g=document.getElementById('gnav'); if(g) g.classList.remove('open'); }catch(e){}
+  var c=p.querySelector('.settings-modal-close'); if(c) setTimeout(function(){c.focus();},30);
+}
+function closeSettingsModal(){ document.body.classList.remove('settings-open'); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape' &amp;&amp; document.body.classList.contains('settings-open')) closeSettingsModal(); });
+document.addEventListener('click',function(e){ if(e.target &amp;&amp; e.target.id==='settings-page' &amp;&amp; document.body.classList.contains('settings-open')) closeSettingsModal(); });
+&lt;/script&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
