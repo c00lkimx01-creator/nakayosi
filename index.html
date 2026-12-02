@@ -2891,9 +2891,13 @@ const NEWS = [
 
 // イベント一覧（status:"live"=開催中 / "ended"=終了）上から新しい順
 const EVENTS = [
-  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"live", type:"game", kicker:"LIMITED INTERROGATION EVENT",
-    desc:"浮気した夫を問い詰めて、全部吐かせよう！期間限定で開催中！",
+  { name:"Level Devil", icon:"😈", status:"live", type:"game", kicker:"LIMITED LEVEL DEVIL EVENT",
+    desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilの期間限定イベント開催中！",
     meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+    img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1mW6GN7qtf9sRH6lE2IitpWDTO5kJAQAyqOZ5KBzTTqR591TZeqBO4ES&amp;s=10", url:"https://1v1-lolunblocked.gitlab.io/source/class-356/" },
+  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"ended", type:"game", kicker:"LIMITED INTERROGATION EVENT",
+    desc:"浮気した夫に全部吐かせるイベントは終了しました。ご参加ありがとうございました！",
+    meta:["無料で遊べる","ブラウザで遊べる","終了"],
     img:"https://i.ytimg.com/vi/fOp2RuUgwTM/maxresdefault.jpg", url:"https://yoshitakeapp.com/games/uwaki-jinmon/" },
   { name:"ニコニコ動画", icon:"📺", status:"ended", type:"movie", kicker:"LIMITED NICONICO EVENT",
     desc:"ニコニコ動画イベントは終了しました。ご参加ありがとうございました！",
@@ -9122,10 +9126,10 @@ html body.christmas-mode .gnav{
 &lt;script id="nk-double-event"&gt;
 (function(){
   var ITEMS=[
-    {name:'浮気した夫に全部吐かせる', desc:'浮気した夫を問い詰めて、全部吐かせよう！期間限定で開催中！', img:'https://i.ytimg.com/vi/fOp2RuUgwTM/maxresdefault.jpg', url:'https://yoshitakeapp.com/games/uwaki-jinmon/'},
+    {name:'Level Devil', desc:'予想外の罠を乗り越えてゴールを目指そう！期間限定で開催中！', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1mW6GN7qtf9sRH6lE2IitpWDTO5kJAQAyqOZ5KBzTTqR591TZeqBO4ES&amp;s=10', url:'https://1v1-lolunblocked.gitlab.io/source/class-356/'},
     {name:'ABEMA', desc:'ABEMAで映画・アニメ・ドラマを楽しもう！期間限定で開催中！', img:'https://www.highlights.jp/wp/wp-content/uploads/2020/06/main_abematv_branding.jpg', url:'https://abema-cc.f5.si'}
   ];
-  var KEY='nk_double_seen_v1', seen=false;
+  var KEY='nk_double_seen_level_devil_v1', seen=false;
   try{ seen=!!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY,'1'); }catch(e){}
   if(seen) return;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
@@ -9134,7 +9138,7 @@ html body.christmas-mode .gnav{
     var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','ダブルイベント開催中');
     var box=el('div','nd-box'); ov.appendChild(box);
     box.appendChild(el('div','nd-title','ダブルイベント開催中'));
-    box.appendChild(el('div','nd-sub','浮気した夫に全部吐かせる ・ ABEMA 期間限定'));
+    box.appendChild(el('div','nd-sub','Level Devil ・ ABEMA 期間限定'));
     var list=el('div','nd-list');
     ITEMS.forEach(function(it){
       var card=el('div','nd-card');
