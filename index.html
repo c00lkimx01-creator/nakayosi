@@ -392,7 +392,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari'];
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -417,12 +417,12 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約', call:'通話'
     };
     function pageTitle(id){ return (PAGE_TITLES[id] || PAGE_TITLES.home) + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル'; }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', id === 'youtube-bata');
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2469,11 +2469,40 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;/section&gt;
 
     &lt;!-- youtube bata (full screen embed) --&gt;
-    &lt;section id="youtube-bata-page" class="page"&gt;
-      &lt;iframe id="tlBataFrame" class="tl-bata-frame" title="youtube bata" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"&gt;&lt;/iframe&gt;
+    &lt;section id="youtube-bata-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="youtube bata" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
     &lt;/section&gt;
 
+    &lt;!-- オセロ (full screen embed) --&gt;
+    &lt;section id="osero-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="オセロ" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Minecraft (full screen embed) --&gt;
+    &lt;section id="incari-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="Minecraft" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
     &lt;!-- ゲーム (CrazyGames風) --&gt;
     &lt;section id="games-page" class="page"&gt;
       &lt;div class="cg-wrap"&gt;
@@ -9577,7 +9606,7 @@ document.addEventListener('click',function(e){ if(e.target &amp;&amp; e.target.i
 body.tools-active &gt; .wrap{grid-template-columns:minmax(0,1fr) !important;max-width:1280px}
 body.tools-active &gt; .wrap &gt; .aside{display:none !important}
 body.tools-active #nk-double{display:none !important}
-#tools-page,#youtube-bata-page{color:#e8eaf0}
+#tools-page{color:#e8eaf0}
 .tl-panel{background:#16181d;border:1px solid #2a2d35;border-radius:14px;padding:14px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .tl-search{display:flex;align-items:center;gap:10px;background:#1d2026;border:1px solid #33373f;border-radius:10px;padding:0 12px;height:44px;cursor:text}
 .tl-search:focus-within{border-color:#4a8cff;box-shadow:0 0 0 3px rgba(74,140,255,.18)}
@@ -9611,19 +9640,38 @@ body.tools-active #nk-double{display:none !important}
 .tl-star:hover{color:#c9ced8}
 .tl-star.on{color:#f5c542}
 .tl-empty{color:#8b909a;text-align:center;padding:30px 0;margin:0}
-#youtube-bata-page.active{position:fixed;inset:0;z-index:2147483000;margin:0;background:#000;animation:none}
+
+/* full-screen embed pages */
+.tl-embed.active{position:fixed;inset:0;z-index:100000;margin:0;background:#000;animation:none}
 .tl-bata-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-.tl-hub{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:2147483001;border:0;border-radius:999px;padding:11px 18px;background:#2f6fe0;color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+.tl-load{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#000;transition:opacity .4s}
+.tl-load[hidden]{display:none}
+.tl-load.done{opacity:0;pointer-events:none}
+.tl-ring{position:relative;width:132px;height:132px}
+.tl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tl-ring-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:8}
+.tl-ring-fg{fill:none;stroke:#4ea3ff;stroke-width:8;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .15s linear}
+.tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:1.6rem;font-weight:800;color:#fff!important;text-shadow:none!important;-webkit-font-smoothing:auto;font-variant-numeric:tabular-nums}
+.tl-hub{position:fixed;right:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:100001;border:0;border-radius:999px;padding:11px 18px;background:#2f6fe0;color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
 .tl-hub:hover{filter:brightness(1.08)}
 &lt;/style&gt;
 &lt;script id="tools-script"&gt;
-/* ===== ツール (/tools) と youtube bata (/youtube-bata/) ===== */
+/* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
 const TL_KEY = 'nakayosi_tools_v1';
+const TL_TABS = [['all','すべて'], ['game','ゲーム'], ['social','動画・SNS'], ['pinned','固定']];
 const TL_TOOLS = [
-  { id:'youtube-bata', path:'/youtube-bata/', name:'youtube bata', category:'動画・SNS',
+  { id:'youtube-bata', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS',
     desc:'YouTube bata をサイト内で表示', color:'#1e5fbf',
     src:'https://you.t.ubebata.google.com.plgsync.com/',
-    icon:'&lt;rect x="3" y="6" width="18" height="13" rx="3"/&gt;&lt;path d="m10 9.5 4.5 2.5-4.5 2.5z"/&gt;' }
+    icon:'&lt;rect x="3" y="6" width="18" height="13" rx="3"/&gt;&lt;path d="m10 9.5 4.5 2.5-4.5 2.5z"/&gt;' },
+  { id:'osero', path:'/osero', name:'オセロ', category:'ゲーム',
+    desc:'2人で遊べるオセロ', color:'#1f7a4d',
+    src:'https://nk3-osero.onrender.com/game/othello/two-player/',
+    icon:'&lt;circle cx="12" cy="12" r="8"/&gt;&lt;path d="M12 4v16"/&gt;' },
+  { id:'incari', path:'/incari', name:'Minecraft', category:'ゲーム',
+    desc:'Minecraft（インカリ）をサイト内で表示', color:'#4a7a2f',
+    src:'https://mfmikakann-site-vyslo-mix-11-11-1028.onrender.com/incari-game/play/?build=fast&amp;wakeups=channel',
+    icon:'&lt;path d="M12 3 4 7v10l8 4 8-4V7z"/&gt;&lt;path d="m4 7 8 4 8-4M12 11v10"/&gt;' }
 ];
 let tlTab = 'all';
 function tlState(){
@@ -9632,9 +9680,10 @@ function tlState(){
 }
 function tlSave(s){ try { localStorage.setItem(TL_KEY, JSON.stringify(s)); } catch(e) {} }
 function tlEsc(s){ return String(s).replace(/[&amp;&lt;&gt;"']/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'})[c]); }
-function tlInTab(t, s){
-  if (tlTab === 'social') return t.category === '動画・SNS';
-  if (tlTab === 'pinned') return s.fav.includes(t.path);
+function tlInTab(t, s, key){
+  if (key === 'game') return t.category === 'ゲーム';
+  if (key === 'social') return t.category === '動画・SNS';
+  if (key === 'pinned') return s.fav.includes(t.path);
   return true;
 }
 function tlMatch(t, q){
@@ -9644,19 +9693,15 @@ function tlMatch(t, q){
 function renderTools(){
   const s = tlState();
   const q = (document.getElementById('tlSearch').value || '').trim().toLowerCase();
-  const tabs = [
-    ['all', 'すべて', TL_TOOLS.length],
-    ['social', '動画・SNS', TL_TOOLS.filter(t =&gt; t.category === '動画・SNS').length],
-    ['pinned', '固定', TL_TOOLS.filter(t =&gt; s.fav.includes(t.path)).length]
-  ];
-  document.getElementById('tlTabs').innerHTML = tabs.map(([k, l, n]) =&gt;
-    '&lt;button type="button" class="tl-tab' + (tlTab === k ? ' on' : '') + '" data-tab="' + k + '"&gt;' + l + ' (' + n + ')&lt;/button&gt;'
+  document.getElementById('tlTabs').innerHTML = TL_TABS.map(([k, l]) =&gt;
+    '&lt;button type="button" class="tl-tab' + (tlTab === k ? ' on' : '') + '" data-tab="' + k + '"&gt;' + l + ' (' +
+    TL_TOOLS.filter(t =&gt; tlInTab(t, s, k)).length + ')&lt;/button&gt;'
   ).join('');
   const rec = s.recent.map(p =&gt; TL_TOOLS.find(t =&gt; t.path === p)).filter(Boolean).slice(0, 5);
   document.getElementById('tlRecent').innerHTML = rec.length
     ? rec.map(t =&gt; '&lt;button type="button" class="tl-chip" data-open="' + t.id + '"&gt;' + tlEsc(t.name) + '&lt;/button&gt;').join('')
     : '&lt;span&gt;まだありません&lt;/span&gt;';
-  const list = TL_TOOLS.filter(t =&gt; tlInTab(t, s) &amp;&amp; tlMatch(t, q));
+  const list = TL_TOOLS.filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q));
   document.getElementById('tlGrid').innerHTML = list.map(t =&gt; {
     const fav = s.fav.includes(t.path), n = s.uses[t.path] || 0;
     const label = fav ? '固定を解除' : '固定する';
@@ -9665,7 +9710,7 @@ function renderTools(){
       '&lt;a class="tl-open" href="javascript:void(0)" data-open="' + t.id + '"&gt;' +
         '&lt;div class="tl-head"&gt;&lt;span class="tl-ico" style="background:' + t.color + '"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' +
         '&lt;div class="tl-titles"&gt;&lt;h3&gt;' + tlEsc(t.name) + '&lt;/h3&gt;&lt;span class="tl-cat"&gt;' + tlEsc(t.category) + '&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;' +
-        '&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '&lt;/span&gt;' +
+        '&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '/&lt;/span&gt;' +
         '&lt;p class="tl-desc"&gt;' + tlEsc(t.desc) + '&lt;/p&gt;' +
         '&lt;div class="tl-stats"&gt;&lt;span&gt;利用 ' + n + '回&lt;/span&gt;&lt;/div&gt;' +
       '&lt;/a&gt;&lt;/article&gt;';
@@ -9681,17 +9726,34 @@ function tlOpen(id){
   tlSave(s);
   showPage(t.id);
 }
-function tlLoadBata(){
-  const f = document.getElementById('tlBataFrame');
-  const t = TL_TOOLS.find(x =&gt; x.id === 'youtube-bata');
-  if (f &amp;&amp; t &amp;&amp; !f.getAttribute('src')) f.src = t.src;
+/* 読み込みゲージ: iframeのloadイベントで100%、それまでは緩やかに進む */
+function tlLoadEmbed(t){
+  const page = document.getElementById(t.id + '-page');
+  if (!page) return;
+  const f = page.querySelector('iframe'), ov = page.querySelector('.tl-load');
+  if (f.getAttribute('src')) return;
+  const fg = page.querySelector('.tl-ring-fg'), pct = page.querySelector('.tl-pct');
+  let p = 0, timer = null;
+  const set = v =&gt; {
+    p = v;
+    fg.style.strokeDashoffset = (326.73 * (1 - v / 100)).toFixed(2);
+    pct.textContent = Math.round(v) + '%';
+  };
+  ov.hidden = false; ov.classList.remove('done'); set(0);
+  timer = setInterval(() =&gt; set(p + (92 - p) * 0.035), 120);
+  f.addEventListener('load', () =&gt; {
+    clearInterval(timer); set(100);
+    setTimeout(() =&gt; ov.classList.add('done'), 350);
+  }, { once: true });
+  f.src = t.src;
 }
 const _tlShowPage = showPage;
 showPage = function(id){
   _tlShowPage(id);
-  document.body.classList.toggle('tools-active', id === 'tools' || id === 'youtube-bata');
+  const embed = TL_TOOLS.find(t =&gt; t.id === id);
+  document.body.classList.toggle('tools-active', id === 'tools' || !!embed);
   if (id === 'tools') renderTools();
-  if (id === 'youtube-bata') tlLoadBata();
+  if (embed) tlLoadEmbed(embed);
 };
 document.getElementById('tools-page').addEventListener('click', e =&gt; {
   const star = e.target.closest('[data-star]');
