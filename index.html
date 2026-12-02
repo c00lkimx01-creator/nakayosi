@@ -392,7 +392,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia'];
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -417,12 +417,12 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約', call:'通話'
     };
     function pageTitle(id){ return (PAGE_TITLES[id] || PAGE_TITLES.home) + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル'; }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari'].indexOf(id) > -1);
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2501,6 +2501,66 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Minecraft" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- わかめTube Plus (full screen embed) --&gt;
+    &lt;section id="wakame-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="わかめTube Plus" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- TikTok (full screen embed) --&gt;
+    &lt;section id="tiktok-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="TikTok" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Twitch (full screen embed) --&gt;
+    &lt;section id="twitch-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="Twitch" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Instagram (full screen embed) --&gt;
+    &lt;section id="instagram-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="Instagram" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Utopia (Proxy) (full screen embed) --&gt;
+    &lt;section id="utopia-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-ring"&gt;
+          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
+          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="Utopia (Proxy)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
     &lt;/section&gt;
     &lt;!-- ゲーム (CrazyGames風) --&gt;
@@ -9641,6 +9701,9 @@ body.tools-active #nk-double{display:none !important}
 .tl-star.on{color:#f5c542}
 .tl-empty{color:#8b909a;text-align:center;padding:30px 0;margin:0}
 
+/* ツールアプリ中はチャットボタンを右上に */
+body.tools-app #nk-chat-open{top:14px!important;bottom:auto!important;left:auto!important;right:14px!important}
+body.tools-app #nk-chat{top:64px!important;bottom:auto!important;left:auto!important;right:14px!important}
 /* full-screen embed pages */
 .tl-embed.active{position:fixed;inset:0;z-index:100000;margin:0;background:#000;animation:none}
 .tl-bata-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
@@ -9652,13 +9715,13 @@ body.tools-active #nk-double{display:none !important}
 .tl-ring-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:8}
 .tl-ring-fg{fill:none;stroke:#4ea3ff;stroke-width:8;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .15s linear}
 .tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:1.6rem;font-weight:800;color:#fff!important;text-shadow:none!important;-webkit-font-smoothing:auto;font-variant-numeric:tabular-nums}
-.tl-hub{position:fixed;right:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:100001;border:0;border-radius:999px;padding:11px 18px;background:#2f6fe0;color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+.tl-hub{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:100001;border:0;border-radius:999px;padding:11px 18px;background:#2f6fe0;color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
 .tl-hub:hover{filter:brightness(1.08)}
 &lt;/style&gt;
 &lt;script id="tools-script"&gt;
 /* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
 const TL_KEY = 'nakayosi_tools_v1';
-const TL_TABS = [['all','すべて'], ['game','ゲーム'], ['social','動画・SNS'], ['pinned','固定']];
+const TL_TABS = [['all','すべて'], ['game','ゲーム'], ['social','動画・SNS'], ['browser','ブラウザ'], ['pinned','固定']];
 const TL_TOOLS = [
   { id:'youtube-bata', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS',
     desc:'YouTube bata をサイト内で表示', color:'#1e5fbf',
@@ -9671,7 +9734,27 @@ const TL_TOOLS = [
   { id:'incari', path:'/incari', name:'Minecraft', category:'ゲーム',
     desc:'Minecraft（インカリ）をサイト内で表示', color:'#4a7a2f',
     src:'https://mfmikakann-site-vyslo-mix-11-11-1028.onrender.com/incari-game/play/?build=fast&amp;wakeups=channel',
-    icon:'&lt;path d="M12 3 4 7v10l8 4 8-4V7z"/&gt;&lt;path d="m4 7 8 4 8-4M12 11v10"/&gt;' }
+    icon:'&lt;path d="M12 3 4 7v10l8 4 8-4V7z"/&gt;&lt;path d="m4 7 8 4 8-4M12 11v10"/&gt;' },
+  { id:'wakame', path:'/wakame', name:'わかめTube Plus', category:'動画・SNS',
+    desc:'わかめTube Plus をサイト内で表示', color:'#2b7fb8',
+    src:'https://wkt-textbook.f5.si/wkt',
+    icon:'&lt;rect x="3" y="5" width="18" height="14" rx="2"/&gt;&lt;path d="m10 9 5 3-5 3z"/&gt;' },
+  { id:'tiktok', path:'/tiktok', name:'TikTok', category:'動画・SNS',
+    desc:'TikTok をサイト内で表示', color:'#161823',
+    src:'https://untitled-hello-y2quwmhn7q-uw.a.run.app/tiktok/',
+    icon:'&lt;path d="M9 18V6l10-2v12"/&gt;&lt;circle cx="6" cy="18" r="3"/&gt;&lt;circle cx="16" cy="16" r="3"/&gt;' },
+  { id:'twitch', path:'/twitch', name:'Twitch', category:'動画・SNS',
+    desc:'Twitch をサイト内で表示', color:'#6441a5',
+    src:'https://untitled-hello-y2quwmhn7q-uw.a.run.app/twitch',
+    icon:'&lt;rect x="4" y="4" width="16" height="13" rx="2"/&gt;&lt;path d="M10 8v4M14 8v4M8 17v3l3-3"/&gt;' },
+  { id:'instagram', path:'/instagram', name:'Instagram', category:'動画・SNS',
+    desc:'Instagram をサイト内で表示', color:'#c13584',
+    src:'https://untitled-hello-y2quwmhn7q-uw.a.run.app/instagram/',
+    icon:'&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.2" cy="6.8" r=".6"/&gt;' },
+  { id:'utopia', path:'/utopia', name:'Utopia (Proxy)', category:'ブラウザ',
+    desc:'Webプロキシ（Utopia）をサイト内で表示', color:'#2a6b4f',
+    src:'https://zygote.ai.studio/utopia/',
+    icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
 ];
 let tlTab = 'all';
 function tlState(){
@@ -9683,6 +9766,7 @@ function tlEsc(s){ return String(s).replace(/[&amp;&lt;&gt;"']/g, c =&gt; ({'&am
 function tlInTab(t, s, key){
   if (key === 'game') return t.category === 'ゲーム';
   if (key === 'social') return t.category === '動画・SNS';
+  if (key === 'browser') return t.category === 'ブラウザ';
   if (key === 'pinned') return s.fav.includes(t.path);
   return true;
 }
@@ -9701,7 +9785,9 @@ function renderTools(){
   document.getElementById('tlRecent').innerHTML = rec.length
     ? rec.map(t =&gt; '&lt;button type="button" class="tl-chip" data-open="' + t.id + '"&gt;' + tlEsc(t.name) + '&lt;/button&gt;').join('')
     : '&lt;span&gt;まだありません&lt;/span&gt;';
-  const list = TL_TOOLS.filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q));
+  const list = TL_TOOLS
+    .filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q))
+    .sort((a, b) =&gt; (s.fav.includes(b.path) ? 1 : 0) - (s.fav.includes(a.path) ? 1 : 0));
   document.getElementById('tlGrid').innerHTML = list.map(t =&gt; {
     const fav = s.fav.includes(t.path), n = s.uses[t.path] || 0;
     const label = fav ? '固定を解除' : '固定する';
@@ -9747,13 +9833,22 @@ function tlLoadEmbed(t){
   }, { once: true });
   f.src = t.src;
 }
+/* 別のページへ移るときは埋め込みを解放して、裏で読み込み・動作させない */
+let tlCurrent = null;
+function tlUnload(t){
+  const page = document.getElementById(t.id + '-page');
+  const f = page &amp;&amp; page.querySelector('iframe');
+  if (f &amp;&amp; f.getAttribute('src')) { f.src = 'about:blank'; f.removeAttribute('src'); }
+}
 const _tlShowPage = showPage;
 showPage = function(id){
-  _tlShowPage(id);
   const embed = TL_TOOLS.find(t =&gt; t.id === id);
+  if (tlCurrent &amp;&amp; tlCurrent.id !== id) { tlUnload(tlCurrent); tlCurrent = null; }
+  _tlShowPage(id);
   document.body.classList.toggle('tools-active', id === 'tools' || !!embed);
+  document.body.classList.toggle('tools-app', !!embed);
   if (id === 'tools') renderTools();
-  if (embed) tlLoadEmbed(embed);
+  if (embed) { tlCurrent = embed; tlLoadEmbed(embed); }
 };
 document.getElementById('tools-page').addEventListener('click', e =&gt; {
   const star = e.target.closest('[data-star]');
