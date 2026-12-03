@@ -2451,11 +2451,14 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- ツール --&gt;
     &lt;section id="tools-page" class="page"&gt;
       &lt;div class="tl-panel"&gt;
-        &lt;label class="tl-search" aria-label="ツールを検索"&gt;
-          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-3.5-3.5"/&gt;&lt;/svg&gt;
-          &lt;input id="tlSearch" type="search" placeholder="ツール名・パス・URLで検索" autocomplete="off"&gt;
-          &lt;kbd&gt;/&lt;/kbd&gt;
-        &lt;/label&gt;
+        &lt;div class="tl-searchrow"&gt;
+          &lt;label class="tl-search" aria-label="ツールを検索"&gt;
+            &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-3.5-3.5"/&gt;&lt;/svg&gt;
+            &lt;input id="tlSearch" type="search" placeholder="ツール名・パス・URLで検索" autocomplete="off"&gt;
+            &lt;kbd&gt;/&lt;/kbd&gt;
+          &lt;/label&gt;
+          &lt;div class="tl-quick" id="tlQuick"&gt;&lt;/div&gt;
+        &lt;/div&gt;
         &lt;div class="tl-bar"&gt;
           &lt;div class="tl-tabs" id="tlTabs"&gt;&lt;/div&gt;
           &lt;div class="tl-recent"&gt;
@@ -2471,9 +2474,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- youtube bata (full screen embed) --&gt;
     &lt;section id="youtube-bata-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-youtube-bata" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-youtube-bata)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="youtube bata" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2483,9 +2499,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- オセロ (full screen embed) --&gt;
     &lt;section id="osero-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-osero" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-osero)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="オセロ" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2495,9 +2524,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- Minecraft (full screen embed) --&gt;
     &lt;section id="incari-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-incari" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-incari)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Minecraft" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2507,9 +2549,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- わかめTube Plus (full screen embed) --&gt;
     &lt;section id="wakame-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-wakame" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-wakame)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="わかめTube Plus" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2519,9 +2574,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- TikTok (full screen embed) --&gt;
     &lt;section id="tiktok-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-tiktok" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-tiktok)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="TikTok" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2531,9 +2599,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- Twitch (full screen embed) --&gt;
     &lt;section id="twitch-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-twitch" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-twitch)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Twitch" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2543,9 +2624,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- Instagram (full screen embed) --&gt;
     &lt;section id="instagram-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-instagram" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-instagram)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Instagram" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2555,9 +2649,22 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;!-- Utopia (Proxy) (full screen embed) --&gt;
     &lt;section id="utopia-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-ring"&gt;
-          &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;&lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;&lt;/svg&gt;
-          &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;defs&gt;
+                &lt;linearGradient id="grad-utopia" x1="0" y1="0" x2="1" y2="1"&gt;
+                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
+                &lt;/linearGradient&gt;
+              &lt;/defs&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-utopia)"/&gt;
+              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Utopia (Proxy)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -3009,19 +3116,23 @@ const NEWS = [
 
 // イベント一覧（status:"live"=開催中 / "ended"=終了）上から新しい順
 const EVENTS = [
-  { name:"Level Devil", icon:"😈", status:"live", type:"game", kicker:"LIMITED LEVEL DEVIL EVENT",
-    desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilの期間限定イベント開催中！",
-    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
-    img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1mW6GN7qtf9sRH6lE2IitpWDTO5kJAQAyqOZ5KBzTTqR591TZeqBO4ES&amp;s=10", url:"https://1v1-lolunblocked.gitlab.io/source/class-356/" },
-  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"ended", type:"game", kicker:"LIMITED INTERROGATION EVENT",
-    desc:"浮気した夫に全部吐かせるイベントは終了しました。ご参加ありがとうございました！",
+  { name:"Level Devil", icon:"😈", status:"ended", type:"game", kicker:"LIMITED LEVEL DEVIL EVENT",
+    desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilイベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で遊べる","ブラウザで遊べる","終了"],
+    img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1mW6GN7qtf9sRH6lE2IitpWDTO5kJAQAyqOZ5KBzTTqR591TZeqBO4ES&amp;s=10", url:"https://1v1-lolunblocked.gitlab.io/source/class-356/" },
+  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"live", hideHome:true, eventsOnly:true, type:"game", kicker:"LIMITED INTERROGATION EVENT",
+    desc:"浮気した夫に全部吐かせるイベントを再開催！期間限定で開催中です。",
+    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
     img:"https://i.ytimg.com/vi/fOp2RuUgwTM/maxresdefault.jpg", url:"https://yoshitakeapp.com/games/uwaki-jinmon/" },
   { name:"ニコニコ動画", icon:"📺", status:"ended", type:"movie", kicker:"LIMITED NICONICO EVENT",
     desc:"ニコニコ動画イベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で視聴","ブラウザで観られる","終了"],
     img:"https://res.sp.nicovideo.jp/images/top/ogp.png", url:"https://script.google.com/a/macros/city.higashiosaka-osk.ed.jp/s/AKfycbxc2nXSt3ezmhAz1g2QjaxHZn4yTwY-3TToQroCjomlsXUlJU0AF0heU5FVLgX9C10j/exec" },
-  { name:"ABEMA", icon:"🎬", status:"live", hideHome:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
+  { name:"夫の髭を剃る", icon:"🪒", status:"live", type:"game", kicker:"LIMITED BEARD EVENT",
+    desc:"夫の髭をきれいに剃ろう！期間限定で開催中！",
+    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+    img:"https://freegames.anosaka.com/games/hige-sori.png", url:"https://yoshitakeapp.com/games/hige-sori/" },
+  { name:"ABEMA", icon:"🎬", status:"live", hideHome:true, eventsOnly:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
     desc:"ABEMAで映画・アニメ・ドラマを楽しもう！今回はゲームではなくムービーイベント。期間限定で開催中！",
     meta:["無料で視聴","ブラウザで観られる","期間限定"],
     img:"https://www.highlights.jp/wp/wp-content/uploads/2020/06/main_abematv_branding.jpg", url:"https://abema-cc.f5.si" },
@@ -3049,7 +3160,7 @@ const EVENTS = [
 
 // リンク集（カテゴリごと）
 const LINK_CATEGORIES = [
-  { title:"イベント集", items: EVENTS.map(e =&gt; ({ name:e.name+(e.status==='live'?' 【開催中】':' 【終了】'), tag:"EVENT", url:e.url })) },
+  { title:"イベント集", items: EVENTS.filter(e=&gt;!e.eventsOnly).map(e =&gt; ({ name:e.name+(e.status==='live'?' 【開催中】':' 【終了】'), tag:"EVENT", url:e.url })) },
   { title:"Youtube集", items:[
     { name:"なかよしTube Pro",          tag:"ようつべ",   url:"https://nk3.nkys.pro.gooogle.com.plgsync.com/" },
     { name:"Youtube Bata",             tag:"ようつべ",   url:"https://you.t.ubebata.google.com.plgsync.com/" },
@@ -9252,22 +9363,31 @@ html body.christmas-mode .gnav{
 &lt;/script&gt;
 &lt;script id="nk-double-event"&gt;
 (function(){
-  var ITEMS=[
-    {name:'Level Devil', desc:'予想外の罠を乗り越えてゴールを目指そう！期間限定で開催中！', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1mW6GN7qtf9sRH6lE2IitpWDTO5kJAQAyqOZ5KBzTTqR591TZeqBO4ES&amp;s=10', url:'https://1v1-lolunblocked.gitlab.io/source/class-356/'},
-    {name:'ABEMA', desc:'ABEMAで映画・アニメ・ドラマを楽しもう！期間限定で開催中！', img:'https://www.highlights.jp/wp/wp-content/uploads/2020/06/main_abematv_branding.jpg', url:'https://abema-cc.f5.si'}
-  ];
-  var KEY='nk_double_seen_level_devil_v1', seen=false;
+  /* トリプルイベント: /events では3件、それ以外のページでは「夫の髭を剃る」だけを表示 */
+  /* 開催中（status:"live"）のイベントをEVENTSから自動で並べる。
+     eventsOnly のイベントは /events でのみ表示する */
+  var KEY='nk_triple_seen_v1', seen=false;
   try{ seen=!!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY,'1'); }catch(e){}
   if(seen) return;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function open(url){ window.open(url,'_blank','noopener'); }
+  function onEventsPage(){
+    try{ return /events/.test((parent.location.pathname||'')+(parent.location.search||'')); }catch(e){ return false; }
+  }
+  function liveItems(onEvents){
+    var src=(typeof EVENTS!=='undefined' &amp;&amp; Array.isArray(EVENTS)) ? EVENTS : [];
+    return src.filter(function(e){ return e.status==='live' &amp;&amp; (!e.eventsOnly || onEvents); })
+              .map(function(e){ return {name:e.name, desc:e.desc, img:e.img, url:e.url}; });
+  }
   function show(){
-    var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','ダブルイベント開催中');
+    var events=onEventsPage();
+    var items=liveItems(events);
+    var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','トリプルイベント開催中');
     var box=el('div','nd-box'); ov.appendChild(box);
-    box.appendChild(el('div','nd-title','ダブルイベント開催中'));
-    box.appendChild(el('div','nd-sub','Level Devil ・ ABEMA 期間限定'));
+    box.appendChild(el('div','nd-title','トリプルイベント開催中'));
+    box.appendChild(el('div','nd-sub', items.length ? items.length + '件のイベントが期間限定で開催中！' : '現在開催中のイベントはありません'));
     var list=el('div','nd-list');
-    ITEMS.forEach(function(it){
+    items.forEach(function(it){
       var card=el('div','nd-card');
       var th=el('div','nd-thumb'); th.style.backgroundImage="url('"+it.img+"')";
       var txt=el('div','nd-text');
@@ -9717,13 +9837,147 @@ body.tools-app #nk-chat{top:64px!important;bottom:auto!important;left:auto!impor
 .tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:1.6rem;font-weight:800;color:#fff!important;text-shadow:none!important;-webkit-font-smoothing:auto;font-variant-numeric:tabular-nums}
 .tl-hub{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:100001;border:0;border-radius:999px;padding:11px 18px;background:#2f6fe0;color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
 .tl-hub:hover{filter:brightness(1.08)}
+/* ===== アニメーション・ぼかし（レイアウトは変えない） ===== */
+@keyframes tlRise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tlFade{from{opacity:0}to{opacity:1}}
+@keyframes tlPanelIn{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tlPop{0%{transform:scale(.6)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes tlGlow{0%,100%{box-shadow:0 0 0 3px rgba(74,140,255,.16)}50%{box-shadow:0 0 0 6px rgba(74,140,255,.06)}}
+@keyframes tlAura{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes tlRingGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(78,163,255,.35))}50%{filter:drop-shadow(0 0 14px rgba(78,163,255,.85))}}
+@keyframes tlHubIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes tlPulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+/* 背景のぼかし（ガラス調） */
+#tools-page .tl-panel{background:rgba(22,24,29,.74);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+#tools-page .tl-card{background:rgba(29,32,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s ease,transform .2s ease,box-shadow .25s ease}
+#tools-page .tl-card:hover{box-shadow:0 12px 30px -14px rgba(74,140,255,.55)}
+#tools-page .tl-ico{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#tools-page .tl-card:hover .tl-ico{transform:scale(1.08) rotate(-4deg)}
+#tools-page .tl-tab,#tools-page .tl-chip{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+#tools-page .tl-tab:active,#tools-page .tl-chip:active{transform:scale(.96)}
+#tools-page .tl-search{transition:border-color .2s ease,box-shadow .2s ease}
+#tools-page .tl-search:focus-within{animation:tlGlow 1.8s ease-in-out infinite}
+#tools-page .tl-star{transition:color .2s ease,transform .15s ease}
+#tools-page .tl-star:active{transform:scale(.85)}
+#tools-page .tl-star.tl-pop{animation:tlPop .4s cubic-bezier(.3,1.5,.5,1)}
+
+/* 出現アニメーション */
+#tools-page.active .tl-panel{animation:tlPanelIn .5s cubic-bezier(.2,.8,.2,1) both}
+.tl-grid.tl-intro .tl-card{animation:tlRise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+
+/* 埋め込みページ */
+.tl-embed.active .tl-bata-frame{animation:tlFade .6s ease both}
+.tl-embed.active .tl-hub{animation:tlHubIn .5s cubic-bezier(.2,.8,.2,1) both .25s}
+.tl-hub{transition:transform .15s ease,filter .15s ease}
+.tl-hub:active{transform:scale(.96)}
+.tl-hub:hover{transform:translateY(-2px)}
+.tl-load{background:radial-gradient(circle at 50% 50%,#1d2a66 0%,#080a14 55%,#000 100%);background-size:200% 200%;animation:tlAura 9s ease-in-out infinite alternate}
+.tl-ring{animation:tlRingGlow 2.4s ease-in-out infinite}
+.tl-pct{animation:tlPulse 2s ease-in-out infinite}
+.tl-ring-fg{transition:stroke-dashoffset .2s linear,stroke .4s ease}
+
+@media (prefers-reduced-motion: reduce){
+  #tools-page *,.tl-embed *,.tl-hub,.tl-load{animation:none!important;transition:none!important}
+}
+/* ===== ライトテーマ（サイトの表示切替 body:not(.dark-mode) に連動） ===== */
+body:not(.dark-mode) #tools-page{color:#1d2330}
+body:not(.dark-mode) #tools-page .tl-panel{background:rgba(255,255,255,.82);border-color:#dde2ea;box-shadow:0 10px 30px rgba(31,45,74,.10)}
+body:not(.dark-mode) #tools-page .tl-search{background:#f3f5f8;border-color:#d5dbe4}
+body:not(.dark-mode) #tools-page .tl-search input{color:#1d2330}
+body:not(.dark-mode) #tools-page .tl-search input::placeholder{color:#8a93a3}
+body:not(.dark-mode) #tools-page .tl-search svg{stroke:#6b7585}
+body:not(.dark-mode) #tools-page .tl-search kbd{color:#6b7585;border-color:#cfd5de}
+body:not(.dark-mode) #tools-page .tl-tab{border-color:#d5dbe4;color:#4a5365;background:#fff}
+body:not(.dark-mode) #tools-page .tl-tab:hover{border-color:#4a8cff;color:#1d2330}
+body:not(.dark-mode) #tools-page .tl-tab.on{background:#2f6fe0;border-color:#2f6fe0;color:#fff}
+body:not(.dark-mode) #tools-page .tl-recent{color:#6b7585}
+body:not(.dark-mode) #tools-page .tl-chip{border-color:#d5dbe4;background:#fff;color:#2a3240}
+body:not(.dark-mode) #tools-page .tl-card{background:rgba(255,255,255,.9);border-color:#dde2ea}
+body:not(.dark-mode) #tools-page .tl-card:hover{border-color:#4a8cff;box-shadow:0 12px 28px -14px rgba(47,111,224,.45)}
+body:not(.dark-mode) #tools-page .tl-titles h3{color:#1d2330}
+body:not(.dark-mode) #tools-page .tl-cat{background:#eef1f6;color:#4a5365}
+body:not(.dark-mode) #tools-page .tl-path{background:#eef1f6;color:#5a6375}
+body:not(.dark-mode) #tools-page .tl-desc{color:#6b7585}
+body:not(.dark-mode) #tools-page .tl-stats{color:#6b7585}
+body:not(.dark-mode) #tools-page .tl-star{color:#b6bcc7}
+body:not(.dark-mode) #tools-page .tl-star:hover{color:#6b7585}
+body:not(.dark-mode) #tools-page .tl-star.on{color:#f5b400}
+body:not(.dark-mode) #tools-page .tl-empty{color:#6b7585}
+body:not(.dark-mode) .tl-embed.active{background:#f4f7fc}
+body:not(.dark-mode) .tl-load{background:radial-gradient(circle at 50% 50%,#ffffff 0%,#e9eef9 60%,#dfe7f6 100%);background-size:200% 200%}
+body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.12)}
+body:not(.dark-mode) .tl-ring-fg{stroke:#2f6fe0}
+body:not(.dark-mode) .tl-pct{color:#1d2330}
+body:not(.dark-mode) .tl-hub{background:#2f6fe0;color:#fff}
+
+/* ===== 読み込み画面（ゲージ・％・ラベル） ===== */
+@keyframes tlSpin{to{transform:rotate(360deg)}}
+@keyframes tlPctIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tlLabel{0%,100%{opacity:.45}50%{opacity:1}}
+.tl-loader{display:flex;flex-direction:column;align-items:center;gap:28px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+.tl-load.done .tl-loader{transform:scale(.9);opacity:0}
+.tl-ring-wrap{position:relative;width:184px;height:184px}
+.tl-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible;display:block}
+.tl-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
+.tl-ring-fg{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;filter:drop-shadow(0 0 6px rgba(120,160,255,.55));transition:none}
+.tl-ring-dot{fill:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
+.tl-orbit{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(127,170,255,.32);animation:tlSpin 18s linear infinite}
+.tl-orbit::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#7fb0ff;box-shadow:0 0 10px #7fb0ff}
+.tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:2.5rem;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(120,160,255,.5);animation:tlPctIn .5s cubic-bezier(.2,.8,.2,1) both}
+.tl-load-label{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.42em;color:rgba(255,255,255,.7);text-indent:.42em;animation:tlLabel 1.8s ease-in-out infinite}
+@media (max-width:480px){.tl-ring-wrap{width:150px;height:150px}.tl-pct{font-size:2rem}}
+/* ライト */
+body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.1)}
+body:not(.dark-mode) .tl-ring-dot{fill:#1d2330;filter:drop-shadow(0 0 4px rgba(47,111,224,.5))}
+body:not(.dark-mode) .tl-ring-fg{filter:drop-shadow(0 0 5px rgba(47,111,224,.35))}
+body:not(.dark-mode) .tl-orbit{border-color:rgba(47,111,224,.28)}
+body:not(.dark-mode) .tl-pct,body:not(.dark-mode) .tl-embed .tl-pct{color:#1d2330!important;text-shadow:0 0 18px rgba(47,111,224,.25)}
+.tl-embed .tl-pct{color:#fff}
+body:not(.dark-mode) .tl-load-label{color:#4a5365}
+@media (prefers-reduced-motion: reduce){ .tl-orbit,.tl-load-label,.tl-pct{animation:none!important} }
+/* ===== ツール一覧（参考画像に合わせた配置） ===== */
+.tl-searchrow{display:flex;align-items:center;gap:10px;margin-bottom:0}
+.tl-searchrow .tl-search{flex:1;min-width:0}
+.tl-quick{display:flex;gap:8px;flex:none}
+.tl-quick-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;border:1px solid #33373f;background:#1d2026;color:#e8eaf0;font-size:.84rem;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit;transition:border-color .2s ease,transform .15s ease}
+.tl-quick-btn:hover{border-color:#4a8cff}
+.tl-quick-btn:active{transform:scale(.97)}
+.tl-quick-ico{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none}
+.tl-quick-ico svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl-bar{margin:14px 0 16px}
+.tl-recent span:first-child{display:inline-flex;align-items:center;gap:6px}
+.tl-chip{border-radius:6px;padding:6px 12px}
+.tl-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tl-open{padding:12px 12px 10px}
+.tl-head{padding-right:22px}
+.tl-ico{width:36px;height:36px;border-radius:9px}
+.tl-titles h3{font-size:.98rem}
+.tl-cat{font-size:.68rem;border-radius:4px;padding:2px 7px}
+.tl-star{top:8px;right:8px}
+.tl-row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.tl-row2 .tl-desc{margin:0;min-height:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.76rem}
+.tl-path{margin-top:0;flex:none;border:1px solid #2e3239;background:transparent;color:#9aa1ac;font-size:.72rem;padding:2px 7px;border-radius:6px}
+.tl-row3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:.73rem;color:#8b909a}
+.tl-kind{display:inline-flex;align-items:center;gap:6px}
+.tl-kind i{width:7px;height:7px;border-radius:50%;background:#5c626d;display:inline-block}
+@media (max-width:720px){
+  .tl-searchrow{flex-wrap:wrap}
+  .tl-searchrow .tl-search{flex-basis:100%}
+  .tl-quick{width:100%;overflow-x:auto;padding-bottom:2px}
+}
+body:not(.dark-mode) #tools-page .tl-quick-btn{background:#fff;border-color:#d5dbe4;color:#1d2330}
+body:not(.dark-mode) #tools-page .tl-quick-btn:hover{border-color:#4a8cff}
+body:not(.dark-mode) #tools-page .tl-path{border-color:#d5dbe4;background:transparent;color:#5a6375}
+body:not(.dark-mode) #tools-page .tl-row3{color:#6b7585}
+body:not(.dark-mode) #tools-page .tl-kind i{background:#b6bcc7}
 &lt;/style&gt;
 &lt;script id="tools-script"&gt;
 /* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
 const TL_KEY = 'nakayosi_tools_v1';
 const TL_TABS = [['all','すべて'], ['game','ゲーム'], ['social','動画・SNS'], ['browser','ブラウザ'], ['pinned','固定']];
 const TL_TOOLS = [
-  { id:'youtube-bata', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS',
+  { id:'youtube-bata', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS', quick:true,
     desc:'YouTube bata をサイト内で表示', color:'#1e5fbf',
     src:'https://you.t.ubebata.google.com.plgsync.com/',
     icon:'&lt;rect x="3" y="6" width="18" height="13" rx="3"/&gt;&lt;path d="m10 9.5 4.5 2.5-4.5 2.5z"/&gt;' },
@@ -9735,7 +9989,7 @@ const TL_TOOLS = [
     desc:'Minecraft（インカリ）をサイト内で表示', color:'#4a7a2f',
     src:'https://mfmikakann-site-vyslo-mix-11-11-1028.onrender.com/incari-game/play/?build=fast&amp;wakeups=channel',
     icon:'&lt;path d="M12 3 4 7v10l8 4 8-4V7z"/&gt;&lt;path d="m4 7 8 4 8-4M12 11v10"/&gt;' },
-  { id:'wakame', path:'/wakame', name:'わかめTube Plus', category:'動画・SNS',
+  { id:'wakame', path:'/wakame', name:'わかめTube Plus', category:'動画・SNS', quick:true,
     desc:'わかめTube Plus をサイト内で表示', color:'#2b7fb8',
     src:'https://wkt-textbook.f5.si/wkt',
     icon:'&lt;rect x="3" y="5" width="18" height="14" rx="2"/&gt;&lt;path d="m10 9 5 3-5 3z"/&gt;' },
@@ -9751,12 +10005,13 @@ const TL_TOOLS = [
     desc:'Instagram をサイト内で表示', color:'#c13584',
     src:'https://zygote.ai.studio/instagram/',
     icon:'&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.2" cy="6.8" r=".6"/&gt;' },
-  { id:'utopia', path:'/utopia', name:'Utopia (Proxy)', category:'ブラウザ',
+  { id:'utopia', path:'/utopia', name:'Utopia (Proxy)', category:'ブラウザ', quick:true,
     desc:'Webプロキシ（Utopia）をサイト内で表示', color:'#2a6b4f',
     src:'https://zygote.ai.studio/utopia/',
     icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
 ];
 let tlTab = 'all';
+let tlPopPath = null, tlIntroTimer = null;
 function tlState(){
   try { return Object.assign({ fav:[], recent:[], uses:{} }, JSON.parse(localStorage.getItem(TL_KEY)) || {}); }
   catch(e) { return { fav:[], recent:[], uses:{} }; }
@@ -9788,19 +10043,22 @@ function renderTools(){
   const list = TL_TOOLS
     .filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q))
     .sort((a, b) =&gt; (s.fav.includes(b.path) ? 1 : 0) - (s.fav.includes(a.path) ? 1 : 0));
-  document.getElementById('tlGrid').innerHTML = list.map(t =&gt; {
+  document.getElementById('tlQuick').innerHTML = TL_TOOLS.filter(t =&gt; t.quick).map(t =&gt;
+    '&lt;button type="button" class="tl-quick-btn" data-open="' + t.id + '"&gt;&lt;span class="tl-quick-ico" style="background:' + t.color + '"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' + tlEsc(t.name) + '&lt;/button&gt;'
+  ).join('');
+  document.getElementById('tlGrid').innerHTML = list.map((t, i) =&gt; {
     const fav = s.fav.includes(t.path), n = s.uses[t.path] || 0;
     const label = fav ? '固定を解除' : '固定する';
-    return '&lt;article class="tl-card"&gt;' +
-      '&lt;button type="button" class="tl-star' + (fav ? ' on' : '') + '" data-star="' + tlEsc(t.path) + '" aria-pressed="' + fav + '" aria-label="' + label + '" title="' + label + '"&gt;★&lt;/button&gt;' +
+    return '&lt;article class="tl-card" style="--i:' + i + '"&gt;' +
+      '&lt;button type="button" class="tl-star' + (fav ? ' on' : '') + (t.path === tlPopPath ? ' tl-pop' : '') + '" data-star="' + tlEsc(t.path) + '" aria-pressed="' + fav + '" aria-label="' + label + '" title="' + label + '"&gt;★&lt;/button&gt;' +
       '&lt;a class="tl-open" href="javascript:void(0)" data-open="' + t.id + '"&gt;' +
         '&lt;div class="tl-head"&gt;&lt;span class="tl-ico" style="background:' + t.color + '"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' +
         '&lt;div class="tl-titles"&gt;&lt;h3&gt;' + tlEsc(t.name) + '&lt;/h3&gt;&lt;span class="tl-cat"&gt;' + tlEsc(t.category) + '&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;' +
-        '&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '/&lt;/span&gt;' +
-        '&lt;p class="tl-desc"&gt;' + tlEsc(t.desc) + '&lt;/p&gt;' +
-        '&lt;div class="tl-stats"&gt;&lt;span&gt;利用 ' + n + '回&lt;/span&gt;&lt;/div&gt;' +
+        '&lt;div class="tl-row2"&gt;&lt;span class="tl-desc"&gt;' + tlEsc(t.desc) + '&lt;/span&gt;&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '/&lt;/span&gt;&lt;/div&gt;' +
+        '&lt;div class="tl-row3"&gt;&lt;span class="tl-kind"&gt;&lt;i&gt;&lt;/i&gt;埋め込み&lt;/span&gt;&lt;span&gt;利用 ' + n + '回&lt;/span&gt;&lt;/div&gt;' +
       '&lt;/a&gt;&lt;/article&gt;';
   }).join('');
+  tlPopPath = null;
   document.getElementById('tlEmpty').hidden = list.length &gt; 0;
 }
 function tlOpen(id){
@@ -9812,25 +10070,37 @@ function tlOpen(id){
   tlSave(s);
   showPage(t.id);
 }
-/* 読み込みゲージ: iframeのloadイベントで100%、それまでは緩やかに進む */
+/* 読み込みゲージ: 待機中は少しずつ92%へ、iframeのloadで100%へなめらかに進める */
 function tlLoadEmbed(t){
   const page = document.getElementById(t.id + '-page');
   if (!page) return;
   const f = page.querySelector('iframe'), ov = page.querySelector('.tl-load');
   if (f.getAttribute('src')) return;
-  const fg = page.querySelector('.tl-ring-fg'), pct = page.querySelector('.tl-pct');
-  let p = 0, timer = null;
-  const set = v =&gt; {
-    p = v;
-    fg.style.strokeDashoffset = (326.73 * (1 - v / 100)).toFixed(2);
-    pct.textContent = Math.round(v) + '%';
+  const fg = page.querySelector('.tl-ring-fg'), dot = page.querySelector('.tl-ring-dot'), pct = page.querySelector('.tl-pct');
+  const C = 2 * Math.PI * 52;
+  let shown = 0, target = 92, loaded = false, last = performance.now(), raf = 0;
+  const paint = v =&gt; {
+    fg.style.strokeDashoffset = (C * (1 - v / 100)).toFixed(2);
+    const a = (v / 100) * 2 * Math.PI - Math.PI / 2;
+    dot.setAttribute('cx', (60 + 52 * Math.cos(a)).toFixed(2));
+    dot.setAttribute('cy', (60 + 52 * Math.sin(a)).toFixed(2));
+    pct.textContent = Math.floor(v) + '%';
   };
-  ov.hidden = false; ov.classList.remove('done'); set(0);
-  timer = setInterval(() =&gt; set(p + (92 - p) * 0.035), 120);
-  f.addEventListener('load', () =&gt; {
-    clearInterval(timer); set(100);
-    setTimeout(() =&gt; ov.classList.add('done'), 350);
-  }, { once: true });
+  ov.hidden = false; ov.classList.remove('done'); paint(0);
+  const tick = now =&gt; {
+    if (!page.classList.contains('active')) return;        // 別のページへ移ったら止める
+    const dt = Math.min(64, now - last); last = now;
+    shown += (target - shown) * (1 - Math.pow(0.04, dt / 1000));
+    if (loaded &amp;&amp; shown &gt; 99.5) {
+      paint(100);
+      setTimeout(() =&gt; ov.classList.add('done'), 480);
+      return;
+    }
+    paint(shown);
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  f.addEventListener('load', () =&gt; { loaded = true; target = 100; }, { once: true });
   f.src = t.src;
 }
 /* 別のページへ移るときは埋め込みを解放して、裏で読み込み・動作させない */
@@ -9847,7 +10117,12 @@ showPage = function(id){
   _tlShowPage(id);
   document.body.classList.toggle('tools-active', id === 'tools' || !!embed);
   document.body.classList.toggle('tools-app', !!embed);
-  if (id === 'tools') renderTools();
+  if (id === 'tools') {
+    renderTools();
+    const g = document.getElementById('tlGrid');
+    g.classList.remove('tl-intro'); void g.offsetWidth; g.classList.add('tl-intro');
+    clearTimeout(tlIntroTimer); tlIntroTimer = setTimeout(() =&gt; g.classList.remove('tl-intro'), 1400);
+  }
   if (embed) { tlCurrent = embed; tlLoadEmbed(embed); }
 };
 document.getElementById('tools-page').addEventListener('click', e =&gt; {
@@ -9855,6 +10130,7 @@ document.getElementById('tools-page').addEventListener('click', e =&gt; {
   if (star) {
     e.preventDefault();
     const s = tlState(), p = star.dataset.star;
+    tlPopPath = p;
     s.fav = s.fav.includes(p) ? s.fav.filter(x =&gt; x !== p) : s.fav.concat([p]);
     tlSave(s);
     renderTools();
@@ -9878,6 +10154,38 @@ document.addEventListener('keydown', e =&gt; {
   document.getElementById('tlSearch').focus();
 });
 &lt;/script&gt;
+&lt;style id="triple-style"&gt;
+/* トリプルイベント：シンプルなポップアップ */
+#nk-double{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;background:rgba(0,0,0,.45)!important}
+#nk-double .nd-box{background:#16181e!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important;color:#f2f4f8!important;padding:22px 20px 18px!important}
+#nk-double .nd-title{background:none!important;-webkit-text-fill-color:currentColor!important;color:#f2f4f8!important;font-size:1.15rem!important;font-weight:700!important;letter-spacing:0!important;animation:none!important}
+#nk-double .nd-sub{color:rgba(242,244,248,.6)!important;opacity:1!important;font-size:.8rem!important;margin-top:6px!important}
+#nk-double .nd-list{gap:8px!important;margin-top:16px!important}
+#nk-double .nd-card{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;border-left:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;padding:10px!important;box-shadow:none!important;animation:none!important;transition:background .15s ease}
+#nk-double .nd-card:hover{background:rgba(255,255,255,.08)!important;box-shadow:none!important}
+#nk-double .nd-name{color:#f2f4f8!important;font-weight:700!important}
+#nk-double .nd-desc{color:rgba(242,244,248,.6)!important}
+#nk-double .nd-thumb{background-color:rgba(255,255,255,.06)!important;border-radius:8px!important}
+#nk-double .nd-open{background:#f2f4f8!important;color:#16181e!important;border-radius:999px!important;font-weight:700!important;padding:7px 14px!important;transition:opacity .15s ease}
+#nk-double .nd-open:hover{opacity:.85;transform:none!important;filter:none!important}
+#nk-double .nd-close{margin-top:14px!important;border:1px solid rgba(255,255,255,.14)!important;color:rgba(242,244,248,.8)!important;background:transparent!important;border-radius:10px!important}
+#nk-double .nd-close:hover{background:rgba(255,255,255,.06)!important}
+#nk-double.show .nd-card{animation:none!important}
+/* ライト */
+body:not(.dark-mode) #nk-double{background:rgba(20,28,44,.35)!important}
+body:not(.dark-mode) #nk-double .nd-box{background:#ffffff!important;border-color:rgba(31,45,74,.12)!important;box-shadow:0 24px 60px rgba(31,45,74,.22)!important;color:#1d2330!important}
+body:not(.dark-mode) #nk-double .nd-title{color:#1d2330!important}
+body:not(.dark-mode) #nk-double .nd-sub{color:#6b7585!important}
+body:not(.dark-mode) #nk-double .nd-card{background:#f5f7fa!important;border-color:#e3e8ef!important;border-left-color:#e3e8ef!important}
+body:not(.dark-mode) #nk-double .nd-card:hover{background:#eef2f7!important}
+body:not(.dark-mode) #nk-double .nd-name{color:#1d2330!important}
+body:not(.dark-mode) #nk-double .nd-desc{color:#6b7585!important}
+body:not(.dark-mode) #nk-double .nd-thumb{background-color:#e9edf3!important}
+body:not(.dark-mode) #nk-double .nd-open{background:#1d2330!important;color:#fff!important}
+body:not(.dark-mode) #nk-double .nd-close{border-color:#d5dbe4!important;color:#4a5365!important}
+body:not(.dark-mode) #nk-double .nd-close:hover{background:#f5f7fa!important}
+@media (prefers-reduced-motion: reduce){ #nk-double *{animation:none!important;transition:none!important} }
+&lt;/style&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
