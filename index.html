@@ -420,7 +420,12 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
       events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画', sushida:'寿司打', browser:'Browser', line:'LINE', cloudmoon:'CloudMoon', x:'X', 'gn-math':'gn-math',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約', call:'通話'
     };
-    function pageTitle(id){ return (PAGE_TITLES[id] || PAGE_TITLES.home) + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル'; }
+    function pageTitle(id){
+      // ツールのアプリ画面はアプリ名だけ、それ以外はサイト名を付ける
+      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math'];
+      var t = PAGE_TITLES[id] || PAGE_TITLES.home;
+      return APP_PAGES.indexOf(id) > -1 ? t : t + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル';
+    }
     function updatePageTitle(id){
       document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
@@ -2531,7 +2536,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="youtube bata" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- オセロ (full screen embed) --&gt;
@@ -2548,7 +2553,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="オセロ" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- CloudMoon (full screen embed) --&gt;
@@ -2565,7 +2570,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="CloudMoon" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- X (full screen embed) --&gt;
@@ -2582,7 +2587,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="X" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- gn-math (full screen embed) --&gt;
@@ -2599,7 +2604,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="gn-math" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- Minecraft (full screen embed) --&gt;
@@ -2616,7 +2621,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="マインクラフト(26.2)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- わかめTube Plus (full screen embed) --&gt;
@@ -2633,7 +2638,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="わかめTube Plus" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- TikTok (full screen embed) --&gt;
@@ -2650,7 +2655,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="TikTok" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- Twitch (full screen embed) --&gt;
@@ -2667,7 +2672,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Twitch" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- Instagram (full screen embed) --&gt;
@@ -2684,7 +2689,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Instagram" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- Utopia (Proxy) (full screen embed) --&gt;
@@ -2701,7 +2706,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Utopia (Proxy)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- 漫画 (full screen embed) --&gt;
@@ -2718,7 +2723,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="漫画" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- 寿司打 (full screen embed) --&gt;
@@ -2735,7 +2740,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="寿司打" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- Browser (full screen embed) --&gt;
@@ -2752,7 +2757,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Browser" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
     &lt;!-- LINE (full screen embed) --&gt;
@@ -2769,7 +2774,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="LINE" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
     &lt;!-- ゲーム (CrazyGames風) --&gt;
     &lt;section id="games-page" class="page"&gt;
@@ -8685,7 +8690,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
     var nb = Math.ceil(W / BIN) + 1, nbins = new Float32Array(nb);
     for(var i = 0; i &lt; nb; i++){ nbins[i] = (bins &amp;&amp; bins[i] !== undefined) ? bins[i] : FLOOR_INIT; }
     bins = nbins;
-    var n = clamp(Math.round(W * H / 5000), 60, 260);
+    var n = clamp(Math.round(W * H / 6500), 50, 200);
     while(flakes.length &lt; n) flakes.push(makeFlake(true));
     flakes.length = n;
   }
@@ -8858,14 +8863,15 @@ body.mch-hist-open #mch-chat{visibility:hidden}
     ctx.fillStyle = grd;
     ctx.fill();
   }
+  // ツール画面（body.tools-active）では雪を積もらせない
+  function noPile(){ return document.body.classList.contains('tools-active'); }
   function draw(){
     if(!ctx) return;
     ctx.clearRect(0, 0, W, H);
-    drawFloor();
-    drawSurfaces();
+    if(!noPile()){ drawFloor(); drawSurfaces(); }
     drawReindeer();
     drawShards();
-    if(plow &amp;&amp; plow.load &gt; 0.5){
+    if(plow &amp;&amp; plow.load &gt; 0.5 &amp;&amp; !noPile()){
       // 除雪機が運んでいる雪の山（運んでいる量に応じて大きくなる）
       var dir = plow.dir, fx = dir &gt; 0 ? plow.x + PLOW_W + 2 : plow.x - 2;
       var hh = Math.min(PLOW_CAP, 4 + Math.sqrt(plow.load) * 2.6), ww = Math.min(72, 30 + plow.load * 0.2);
@@ -10162,6 +10168,11 @@ body #tools-page .tl-search{flex-basis:100% !important}
     &lt;style id="tools-icon-img-v1"&gt;
       body #tools-page .tl-ico,body #tools-page .tl-quick-ico{position:relative;overflow:hidden}
       body #tools-page .tl-ico img,body #tools-page .tl-quick-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+    &lt;/style&gt;
+
+    &lt;style id="ui-tweaks-v1"&gt;
+      .tl-hub,.tl-hub:hover{background:rgba(0,0,0,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 8px 22px rgba(0,0,0,.4)!important}
+      body.tools-active .ws-surf-snow,body.tools-active .ws-ball,body.tools-active #ws-plow{display:none!important}
     &lt;/style&gt;
 &lt;script id="tools-script"&gt;
 /* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
