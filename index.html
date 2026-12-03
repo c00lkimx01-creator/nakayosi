@@ -392,7 +392,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga'];
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -417,12 +417,12 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約', call:'通話'
     };
     function pageTitle(id){ return (PAGE_TITLES[id] || PAGE_TITLES.home) + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル'; }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia'].indexOf(id) > -1);
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2476,20 +2476,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-youtube-bata" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-youtube-bata)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="youtube bata" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2501,20 +2493,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-osero" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-osero)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="オセロ" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2526,20 +2510,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-incari" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-incari)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Minecraft" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2551,20 +2527,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-wakame" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-wakame)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="わかめTube Plus" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2576,20 +2544,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-tiktok" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-tiktok)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="TikTok" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2601,20 +2561,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-twitch" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-twitch)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Twitch" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2626,20 +2578,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-instagram" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-instagram)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Instagram" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
@@ -2651,23 +2595,32 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="tl-load" hidden&gt;
         &lt;div class="tl-loader"&gt;
           &lt;div class="tl-ring-wrap"&gt;
-            &lt;i class="tl-orbit" aria-hidden="true"&gt;&lt;/i&gt;
             &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;defs&gt;
-                &lt;linearGradient id="grad-utopia" x1="0" y1="0" x2="1" y2="1"&gt;
-                  &lt;stop offset="0" stop-color="#4ea3ff"/&gt;&lt;stop offset=".55" stop-color="#b388ff"/&gt;&lt;stop offset="1" stop-color="#ff7eb6"/&gt;
-                &lt;/linearGradient&gt;
-              &lt;/defs&gt;
               &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52" stroke="url(#grad-utopia)"/&gt;
-              &lt;circle class="tl-ring-dot" cx="60" cy="8" r="3.4"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
             &lt;/svg&gt;
             &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;LOADING&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;iframe class="tl-bata-frame" title="Utopia (Proxy)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 漫画 (full screen embed) --&gt;
+    &lt;section id="manga-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="漫画" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
     &lt;/section&gt;
     &lt;!-- ゲーム (CrazyGames風) --&gt;
@@ -9971,6 +9924,18 @@ body:not(.dark-mode) #tools-page .tl-quick-btn:hover{border-color:#4a8cff}
 body:not(.dark-mode) #tools-page .tl-path{border-color:#d5dbe4;background:transparent;color:#5a6375}
 body:not(.dark-mode) #tools-page .tl-row3{color:#6b7585}
 body:not(.dark-mode) #tools-page .tl-kind i{background:#b6bcc7}
+/* ===== 読み込み画面（シンプル） ===== */
+.tl-load{background:#000;animation:none}
+.tl-loader{gap:0}
+.tl-ring-wrap{width:120px;height:120px}
+.tl-ring-track{stroke:rgba(255,255,255,.12);stroke-width:3}
+.tl-ring-fg{stroke:#e8eaf0;stroke-width:3;stroke-linecap:round;filter:none;transition:none}
+.tl-pct{font-size:1.5rem;font-weight:600;letter-spacing:0;text-shadow:none;animation:none;color:#e8eaf0!important}
+@media (max-width:480px){.tl-ring-wrap{width:96px;height:96px}.tl-pct{font-size:1.25rem}}
+body:not(.dark-mode) .tl-load{background:#f4f7fc}
+body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.12)}
+body:not(.dark-mode) .tl-ring-fg{stroke:#1d2330}
+body:not(.dark-mode) .tl-embed .tl-pct{color:#1d2330!important}
 &lt;/style&gt;
 &lt;script id="tools-script"&gt;
 /* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
@@ -10009,6 +9974,11 @@ const TL_TOOLS = [
     desc:'Webプロキシ（Utopia）をサイト内で表示', color:'#2a6b4f',
     src:'https://zygote.ai.studio/utopia/',
     icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
+,
+  { id:'manga', path:'/manga', name:'漫画', category:'ブラウザ',
+    desc:'漫画をサイト内で表示', color:'#8a4b2a',
+    src:'https://mangarw-v2-meow.onrender.com/',
+    icon:'&lt;path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/&gt;&lt;path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/&gt;' }
 ];
 let tlTab = 'all';
 let tlPopPath = null, tlIntroTimer = null;
@@ -10076,14 +10046,11 @@ function tlLoadEmbed(t){
   if (!page) return;
   const f = page.querySelector('iframe'), ov = page.querySelector('.tl-load');
   if (f.getAttribute('src')) return;
-  const fg = page.querySelector('.tl-ring-fg'), dot = page.querySelector('.tl-ring-dot'), pct = page.querySelector('.tl-pct');
+  const fg = page.querySelector('.tl-ring-fg'), pct = page.querySelector('.tl-pct');
   const C = 2 * Math.PI * 52;
   let shown = 0, target = 92, loaded = false, last = performance.now(), raf = 0;
   const paint = v =&gt; {
     fg.style.strokeDashoffset = (C * (1 - v / 100)).toFixed(2);
-    const a = (v / 100) * 2 * Math.PI - Math.PI / 2;
-    dot.setAttribute('cx', (60 + 52 * Math.cos(a)).toFixed(2));
-    dot.setAttribute('cy', (60 + 52 * Math.sin(a)).toFixed(2));
     pct.textContent = Math.floor(v) + '%';
   };
   ov.hidden = false; ov.classList.remove('done'); paint(0);
