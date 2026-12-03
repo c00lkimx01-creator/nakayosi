@@ -392,7 +392,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line'];
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -417,12 +417,12 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'Minecraft', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画', sushida:'寿司打', browser:'Browser', line:'LINE',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約', call:'通話'
     };
     function pageTitle(id){ return (PAGE_TITLES[id] || PAGE_TITLES.home) + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル'; }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga'].indexOf(id) > -1);
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2623,6 +2623,57 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;iframe class="tl-bata-frame" title="漫画" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
     &lt;/section&gt;
+
+    &lt;!-- 寿司打 (full screen embed) --&gt;
+    &lt;section id="sushida-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="寿司打" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Browser (full screen embed) --&gt;
+    &lt;section id="browser-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="Browser" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;!-- LINE (full screen embed) --&gt;
+    &lt;section id="line-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="LINE" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;hub→&lt;/button&gt;
+    &lt;/section&gt;
     &lt;!-- ゲーム (CrazyGames風) --&gt;
     &lt;section id="games-page" class="page"&gt;
       &lt;div class="cg-wrap"&gt;
@@ -3154,16 +3205,10 @@ const LINK_CATEGORIES = [
     { name:"寿司打 本家",    tag:"タイピング", url:"https://happy-deployer-pro.lovable.app/" },
   ]},
   { title:"ツール集", items:[
-    { name:"スクールハブ 1", tag:"ツール",tag:"最強",     url:"https://untitled-hello-1028608754151.us-west1.run.app/" },
-    { name:"スクールハブ 2", tag:"ツール",tag:"最強",     url:"https://zygote.ai.studio/" },
-    { name:"スクールハブ 3", tag:"ツール",tag:"最強",     url:"https://untitled-7100-1028608754151.us-west1.run.app/" },
-    { name:"スクールハブ 4", tag:"ツール",tag:"最強",     url:"https://miruhukaka.ai.studio/" },
-    { name:"スクールハブ 5", tag:"ツール",tag:"最強",     url:"https://untitled-7100-y2quwmhn7q-uw.a.run.app/" },
-    { name:"スクールハブ 6", tag:"ツール",tag:"最強",     url:"https://zygote.ai.studio/" },
-    { name:"スクールハブ 7", tag:"ツール",tag:"最強",     url:"https://leftt-2flf.onrender.com/" },
-    { name:"スクールハブ 8", tag:"ツール",tag:"最強",     url:"https://leftt-auwe.onrender.com/" },
-    { name:"スクールハブ 9", tag:"ツール",tag:"最強",     url:"https://leftt-11.onrender.com/" },
-    { name:"スクールハブ 10", tag:"ツール",tag:"最強",     url:"https://leftt-u4fx.onrender.com/" },
+    { name:"スクールハブ 1", tag:"ツール",tag:"最強",     url:"https://zygote.ai.studio/" },
+    { name:"スクールハブ 2", tag:"ツール",tag:"最強",     url:"https://untitled-7100-1028608754151.us-west1.run.app/" },
+    { name:"スクールハブ 3", tag:"ツール",tag:"最強",     url:"https://untitled-7100-y2quwmhn7q-uw.a.run.app/" },
+    { name:"スクールハブ 4", tag:"ツール",tag:"最強",     url:"https://leftt-u4fx.onrender.com/" },
   ]},
   { title:"プロキシ集", items:[
     { name:"Achroma 1",         tag:"プロキシ",   url:"https://dz2z1x7nmgnek.cloudfront.net" },
@@ -9978,7 +10023,19 @@ const TL_TOOLS = [
   { id:'manga', path:'/manga', name:'漫画', category:'ブラウザ',
     desc:'漫画をサイト内で表示', color:'#8a4b2a',
     src:'https://mangarw-v2-meow.onrender.com/',
-    icon:'&lt;path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/&gt;&lt;path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/&gt;' }
+    icon:'&lt;path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/&gt;&lt;path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/&gt;' },
+  { id:'sushida', path:'/sushida', name:'寿司打', category:'ゲーム',
+    desc:'寿司打（タイピングゲーム）をサイト内で表示', color:'#d9485f',
+    src:'https://happy-deployer-pro.lovable.app/',
+    icon:'&lt;rect x="3" y="7" width="18" height="10" rx="2"/&gt;&lt;path d="M7 11h.01M11 11h.01M15 11h.01M8 14h8"/&gt;' },
+  { id:'browser', path:'/browser', name:'Browser', category:'ブラウザ',
+    desc:'Webブラウザ（Browser）をサイト内で表示', color:'#2b5fd9',
+    src:'https://cheerful-logic-forge.lovable.app/browser.html',
+    icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/&gt;' },
+  { id:'line', path:'/line', name:'LINE', category:'動画・SNS',
+    desc:'LINE メッセンジャーをサイト内で表示', color:'#06c755',
+    src:'https://linedayo.onrender.com/',
+    icon:'&lt;path d="M12 4c4.4 0 8 2.9 8 6.5S16.4 17 12 17c-.6 0-1.1 0-1.7-.1L6 19v-3.1C4.2 14.8 4 13.2 4 10.5 4 7 7.6 4 12 4z"/&gt;' }
 ];
 let tlTab = 'all';
 let tlPopPath = null, tlIntroTimer = null;
