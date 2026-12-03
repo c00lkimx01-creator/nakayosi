@@ -10158,69 +10158,74 @@ body #tools-page .tl-grid{grid-template-columns:1fr !important}
 body #tools-page .tl-search{flex-basis:100% !important}
 }
 &lt;/style&gt;
+
+    &lt;style id="tools-icon-img-v1"&gt;
+      body #tools-page .tl-ico,body #tools-page .tl-quick-ico{position:relative;overflow:hidden}
+      body #tools-page .tl-ico img,body #tools-page .tl-quick-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+    &lt;/style&gt;
 &lt;script id="tools-script"&gt;
 /* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
 const TL_KEY = 'nakayosi_tools_v1';
 const TL_TABS = [['all','すべて'], ['game','ゲーム'], ['social','動画・SNS'], ['browser','ブラウザ'], ['pinned','固定']];
 const TL_TOOLS = [
-  { id:'youtube-bata', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS', quick:true,
+  { id:'youtube-bata', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScfxzxa4lfiZwR2f5jCnN3Wu2_0hC5eahEiGZO3jVZrQ&amp;s=10', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS', quick:true,
     desc:'YouTube bata をサイト内で表示', color:'#1e5fbf',
     src:'https://you.t.ubebata.google.com.plgsync.com/',
     icon:'&lt;rect x="3" y="6" width="18" height="13" rx="3"/&gt;&lt;path d="m10 9.5 4.5 2.5-4.5 2.5z"/&gt;' },
-  { id:'osero', path:'/osero', name:'オセロ', category:'ゲーム',
+  { id:'osero', img:'https://megahouse.co.jp/megahouse/othello/what/images/section2_a.png', path:'/osero', name:'オセロ', category:'ゲーム',
     desc:'2人で遊べるオセロ', color:'#1f7a4d',
     src:'https://nk3-osero.onrender.com/game/othello/two-player/',
     icon:'&lt;circle cx="12" cy="12" r="8"/&gt;&lt;path d="M12 4v16"/&gt;' },
-  { id:'incari', path:'/incari', name:'マインクラフト(26.2)', category:'ゲーム',
+  { id:'incari', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNWqYQ-pbcKyN1_j4goBApmYuCIcb_iZk9zuJFl1EE3ZHMElK8ZDa2cLs&amp;s=10', path:'/incari', name:'マインクラフト(26.2)', category:'ゲーム',
     desc:'マインクラフト(26.2)をサイト内で表示', color:'#4a7a2f',
     src:'https://mfmikakann-site-vyslo-mix-11-11-1028.onrender.com/incari-game/play/?build=fast&amp;wakeups=channel',
     icon:'&lt;path d="M12 3 4 7v10l8 4 8-4V7z"/&gt;&lt;path d="m4 7 8 4 8-4M12 11v10"/&gt;' },
-  { id:'wakame', path:'/wakame', name:'わかめTube Plus', category:'動画・SNS', quick:true,
+  { id:'wakame', img:'https://yt3.googleusercontent.com/bAseQlKvNmjdLQrvYWm_q3QDp8C8YKyYI-nYJewgOkPi0JU1_3X9oFgjrEdzkOlXzLGFxFbnsw=s900-c-k-c0x00ffffff-no-rj', path:'/wakame', name:'わかめTube Plus', category:'動画・SNS', quick:true,
     desc:'わかめTube Plus をサイト内で表示', color:'#2b7fb8',
     src:'https://wkt-textbook.f5.si/wkt',
     icon:'&lt;rect x="3" y="5" width="18" height="14" rx="2"/&gt;&lt;path d="m10 9 5 3-5 3z"/&gt;' },
-  { id:'tiktok', path:'/tiktok', name:'TikTok', category:'動画・SNS',
+  { id:'tiktok', img:'https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png', path:'/tiktok', name:'TikTok', category:'動画・SNS',
     desc:'TikTok をサイト内で表示', color:'#161823',
     src:'https://zygote.ai.studio/tiktok/',
     icon:'&lt;path d="M9 18V6l10-2v12"/&gt;&lt;circle cx="6" cy="18" r="3"/&gt;&lt;circle cx="16" cy="16" r="3"/&gt;' },
-  { id:'twitch', path:'/twitch', name:'Twitch', category:'動画・SNS',
+  { id:'twitch', img:'https://m.media-amazon.com/images/I/21kRx-CJsUL.png', path:'/twitch', name:'Twitch', category:'動画・SNS',
     desc:'Twitch をサイト内で表示', color:'#6441a5',
     src:'https://zygote.ai.studio/twitch',
     icon:'&lt;rect x="4" y="4" width="16" height="13" rx="2"/&gt;&lt;path d="M10 8v4M14 8v4M8 17v3l3-3"/&gt;' },
-  { id:'instagram', path:'/instagram', name:'Instagram', category:'動画・SNS',
+  { id:'instagram', img:'https://m.media-amazon.com/images/I/71lCSZqftlL.png', path:'/instagram', name:'Instagram', category:'動画・SNS',
     desc:'Instagram をサイト内で表示', color:'#c13584',
     src:'https://zygote.ai.studio/instagram/',
     icon:'&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.2" cy="6.8" r=".6"/&gt;' },
-  { id:'utopia', path:'/utopia', name:'Utopia (Proxy)', category:'ブラウザ', quick:true,
+  { id:'utopia', img:'https://zygote.ai.studio/utopia/favicon.ico', path:'/utopia', name:'Utopia (Proxy)', category:'ブラウザ', quick:true,
     desc:'Webプロキシ（Utopia）をサイト内で表示', color:'#2a6b4f',
     src:'https://zygote.ai.studio/utopia/',
     icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
 ,
-  { id:'manga', path:'/manga', name:'漫画', category:'ブラウザ',
+  { id:'manga', img:'https://upload.wikimedia.org/wikipedia/en/7/7f/Manga_Entertainment.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original', path:'/manga', name:'漫画', category:'ブラウザ',
     desc:'漫画をサイト内で表示', color:'#8a4b2a',
     src:'https://mangarw-v2-meow.onrender.com/',
     icon:'&lt;path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/&gt;&lt;path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/&gt;' },
-  { id:'sushida', path:'/sushida', name:'寿司打', category:'ゲーム',
+  { id:'sushida', img:'https://game.watch.impress.co.jp/img/gmw/list/1462/007/1.jpg', path:'/sushida', name:'寿司打', category:'ゲーム',
     desc:'寿司打（タイピングゲーム）をサイト内で表示', color:'#d9485f',
     src:'https://happy-deployer-pro.lovable.app/',
     icon:'&lt;rect x="3" y="7" width="18" height="10" rx="2"/&gt;&lt;path d="M7 11h.01M11 11h.01M15 11h.01M8 14h8"/&gt;' },
-  { id:'browser', path:'/browser', name:'Browser', category:'ブラウザ',
+  { id:'browser', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE1TfE8vZaJ-fVhq3Jk7MGOrMMEqwrnJkIqb0V8VkJbA&amp;s', path:'/browser', name:'Browser', category:'ブラウザ',
     desc:'Webブラウザ（Browser）をサイト内で表示', color:'#2b5fd9',
     src:'https://cheerful-logic-forge.lovable.app/browser.html',
     icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/&gt;' },
-  { id:'line', path:'/line', name:'LINE', category:'動画・SNS',
+  { id:'line', img:'https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg?utm_source=ja.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original', path:'/line', name:'LINE', category:'動画・SNS',
     desc:'LINE メッセンジャーをサイト内で表示', color:'#06c755',
     src:'https://linedayo.onrender.com/',
     icon:'&lt;path d="M12 4c4.4 0 8 2.9 8 6.5S16.4 17 12 17c-.6 0-1.1 0-1.7-.1L6 19v-3.1C4.2 14.8 4 13.2 4 10.5 4 7 7.6 4 12 4z"/&gt;' },
-  { id:'cloudmoon', path:'/cloudmoon', name:'CloudMoon', category:'ゲーム',
+  { id:'cloudmoon', img:'https://play-lh.googleusercontent.com/vI6XmreVWMjzZpKpBGuKDIYurxLRJvDRnCZy8efO9KruwIv-v3uIe92CVEpqEIg3sZOKh-OKGYP8uSp3E01NWw', path:'/cloudmoon', name:'CloudMoon', category:'ゲーム',
     desc:'無料クラウドゲーム（CloudMoon）をサイト内で表示', color:'#1b6fb3',
     src:'https://untitled-7100-1028608754151.us-west1.run.app/cloudmoon/',
     icon:'&lt;path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1 0 8z"/&gt;' },
-  { id:'x', path:'/x', name:'X', category:'動画・SNS',
+  { id:'x', img:'https://pbs.twimg.com/profile_images/2089138181958750208/O8e1UraG_400x400.jpg', path:'/x', name:'X', category:'動画・SNS',
     desc:'X（旧Twitter）をサイト内で表示', color:'#111418',
     src:'https://untitled-7100-1028608754151.us-west1.run.app/x/',
     icon:'&lt;path d="M5 4l14 16M19 4 5 20"/&gt;' },
-  { id:'gn-math', path:'/gn-math', name:'gn-math', category:'ゲーム',
+  { id:'gn-math', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3ZvjWEruP1ngZpIN1X27L-vobzEUZ6IlcY4zwmxXagQ&amp;s', path:'/gn-math', name:'gn-math', category:'ゲーム',
     desc:'gn-math（数学ゲーム）をサイト内で表示', color:'#7c3aed',
     src:'https://gn-ma-th-nkys-in.duckdns.org/',
     icon:'&lt;rect x="5" y="3" width="14" height="18" rx="2"/&gt;&lt;path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/&gt;' }
@@ -10232,6 +10237,7 @@ function tlState(){
   catch(e) { return { fav:[], recent:[], uses:{} }; }
 }
 function tlSave(s){ try { localStorage.setItem(TL_KEY, JSON.stringify(s)); } catch(e) {} }
+function tlImg(t){ return t.img ? '&lt;img src="' + tlEsc(t.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"&gt;' : ''; }
 function tlEsc(s){ return String(s).replace(/[&amp;&lt;&gt;"']/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'})[c]); }
 function tlInTab(t, s, key){
   if (key === 'game') return t.category === 'ゲーム';
@@ -10259,7 +10265,7 @@ function renderTools(){
     .filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q))
     .sort((a, b) =&gt; (s.fav.includes(b.path) ? 1 : 0) - (s.fav.includes(a.path) ? 1 : 0));
   document.getElementById('tlQuick').innerHTML = TL_TOOLS.filter(t =&gt; t.quick).map(t =&gt;
-    '&lt;button type="button" class="tl-quick-btn" data-open="' + t.id + '"&gt;&lt;span class="tl-quick-ico" style="background:' + t.color + '"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' + tlEsc(t.name) + '&lt;/button&gt;'
+    '&lt;button type="button" class="tl-quick-btn" data-open="' + t.id + '"&gt;&lt;span class="tl-quick-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' + tlEsc(t.name) + '&lt;/button&gt;'
   ).join('');
   document.getElementById('tlGrid').innerHTML = list.map((t, i) =&gt; {
     const fav = s.fav.includes(t.path), n = s.uses[t.path] || 0;
@@ -10267,7 +10273,7 @@ function renderTools(){
     return '&lt;article class="tl-card" style="--i:' + i + '"&gt;' +
       '&lt;button type="button" class="tl-star' + (fav ? ' on' : '') + (t.path === tlPopPath ? ' tl-pop' : '') + '" data-star="' + tlEsc(t.path) + '" aria-pressed="' + fav + '" aria-label="' + label + '" title="' + label + '"&gt;★&lt;/button&gt;' +
       '&lt;a class="tl-open" href="javascript:void(0)" data-open="' + t.id + '"&gt;' +
-        '&lt;div class="tl-head"&gt;&lt;span class="tl-ico" style="background:' + t.color + '"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' +
+        '&lt;div class="tl-head"&gt;&lt;span class="tl-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' +
         '&lt;div class="tl-titles"&gt;&lt;h3&gt;' + tlEsc(t.name) + '&lt;/h3&gt;&lt;span class="tl-cat"&gt;' + tlEsc(t.category) + '&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;' +
         '&lt;div class="tl-row2"&gt;&lt;span class="tl-desc"&gt;' + tlEsc(t.desc) + '&lt;/span&gt;&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '/&lt;/span&gt;&lt;/div&gt;' +
         '&lt;div class="tl-row3"&gt;&lt;span class="tl-kind"&gt;&lt;i&gt;&lt;/i&gt;埋め込み&lt;/span&gt;&lt;span&gt;利用 ' + n + '回&lt;/span&gt;&lt;/div&gt;' +
