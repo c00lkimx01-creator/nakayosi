@@ -392,7 +392,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -417,17 +417,17 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画', sushida:'寿司打', browser:'Browser', line:'LINE', cloudmoon:'CloudMoon', x:'X', 'gn-math':'gn-math',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画', sushida:'寿司打', browser:'Browser', line:'LINE', cloudmoon:'CloudMoon', x:'X', 'gn-math':'gn-math', backshrooms:'Backshrooms',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約', call:'通話'
     };
     function pageTitle(id){
       // ツールのアプリ画面はアプリ名だけ、それ以外はサイト名を付ける
-      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math'];
+      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
       var t = PAGE_TITLES[id] || PAGE_TITLES.home;
       return APP_PAGES.indexOf(id) > -1 ? t : t + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル';
     }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math'].indexOf(id) > -1);
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2612,6 +2612,24 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
+    &lt;!-- Backshrooms (full screen embed) --&gt;
+    &lt;section id="backshrooms-page" class="page tl-embed"&gt;
+      &lt;div class="tl-load" hidden&gt;
+        &lt;div class="tl-loader"&gt;
+          &lt;div class="tl-ring-wrap"&gt;
+            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
+              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
+            &lt;/svg&gt;
+            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;iframe class="tl-bata-frame" title="Backshrooms" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
+      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
+    &lt;/section&gt;
+
     &lt;!-- Minecraft (full screen embed) --&gt;
     &lt;section id="incari-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
@@ -3237,6 +3255,10 @@ const NEWS = [
 
 // イベント一覧（status:"live"=開催中 / "ended"=終了）上から新しい順
 const EVENTS = [
+  { name:"Backshrooms", icon:"🍄", status:"live", type:"game", kicker:"LIMITED BACKSHROOMS EVENT",
+    desc:"Backshroomsの世界を探索しよう！期間限定で開催中！",
+    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+    img:"https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6", url:"https://echo-kin-multiplayer-world.lovable.app" },
   { name:"Level Devil", icon:"😈", status:"ended", type:"game", kicker:"LIMITED LEVEL DEVIL EVENT",
     desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilイベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で遊べる","ブラウザで遊べる","終了"],
@@ -3249,9 +3271,9 @@ const EVENTS = [
     desc:"ニコニコ動画イベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で視聴","ブラウザで観られる","終了"],
     img:"https://res.sp.nicovideo.jp/images/top/ogp.png", url:"https://script.google.com/a/macros/city.higashiosaka-osk.ed.jp/s/AKfycbxc2nXSt3ezmhAz1g2QjaxHZn4yTwY-3TToQroCjomlsXUlJU0AF0heU5FVLgX9C10j/exec" },
-  { name:"夫の髭を剃る", icon:"🪒", status:"live", type:"game", kicker:"LIMITED BEARD EVENT",
-    desc:"夫の髭をきれいに剃ろう！期間限定で開催中！",
-    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+  { name:"夫の髭を剃る", icon:"🪒", status:"ended", type:"game", kicker:"LIMITED BEARD EVENT",
+    desc:"夫の髭を剃るイベントは終了しました。ご参加ありがとうございました！",
+    meta:["無料で遊べる","ブラウザで遊べる","終了"],
     img:"https://freegames.anosaka.com/games/hige-sori.png", url:"https://yoshitakeapp.com/games/hige-sori/" },
   { name:"ABEMA", icon:"🎬", status:"live", hideHome:true, eventsOnly:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
     desc:"ABEMAで映画・アニメ・ドラマを楽しもう！今回はゲームではなくムービーイベント。期間限定で開催中！",
@@ -9497,7 +9519,7 @@ html body.christmas-mode .gnav{
 &lt;/script&gt;
 &lt;script id="nk-double-event"&gt;
 (function(){
-  /* トリプルイベント: /events では3件、それ以外のページでは「夫の髭を剃る」だけを表示 */
+  /* トリプルイベント: /events では3件、それ以外のページでは開催中のイベント（現在は「Backshrooms」）だけを表示 */
   /* 開催中（status:"live"）のイベントをEVENTSから自動で並べる。
      eventsOnly のイベントは /events でのみ表示する */
   var KEY='nk_triple_seen_v1', seen=false;
@@ -10265,7 +10287,11 @@ const TL_TOOLS = [
   { id:'gn-math', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3ZvjWEruP1ngZpIN1X27L-vobzEUZ6IlcY4zwmxXagQ&amp;s', path:'/gn-math', name:'gn-math', category:'ゲーム',
     desc:'gn-math（数学ゲーム）をサイト内で表示', color:'#7c3aed',
     src:'https://gn-ma-th-nkys-in.duckdns.org/',
-    icon:'&lt;rect x="5" y="3" width="14" height="18" rx="2"/&gt;&lt;path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/&gt;' }
+    icon:'&lt;rect x="5" y="3" width="14" height="18" rx="2"/&gt;&lt;path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/&gt;' },
+  { id:'backshrooms', img:'https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6', path:'/backshrooms', name:'Backshrooms', category:'ゲーム',
+    desc:'Backshrooms をサイト内で表示', color:'#8a3b2e',
+    src:'https://echo-kin-multiplayer-world.lovable.app',
+    icon:'&lt;path d="M4 12a8 6 0 0 1 16 0z"/&gt;&lt;path d="M10 12v7h4v-7"/&gt;' }
 ];
 let tlTab = 'all';
 let tlPopPath = null, tlIntroTimer = null;
