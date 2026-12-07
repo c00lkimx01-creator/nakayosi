@@ -18,6 +18,8 @@
       var c=String(d.city||'').toLowerCase().replace(/[^a-z]/g,'');
       if(c.indexOf('higashi')>=0&&c.indexOf('saka')>=0)return pass();
       if(d.latitude&&inArea(+d.latitude,+d.longitude))return pass();
+      // IPでは市まで正確に判定できないため、大阪府なら許可
+      if(String(d.region||'').toLowerCase().indexOf('osaka')>=0||String(d.city||'').toLowerCase().indexOf('osaka')>=0)return pass();
       show('このサイトは東大阪市内からのみご利用いただけます。<br>位置情報の利用を許可して再読み込みしてください。');
     }).catch(function(){show('地域を確認できませんでした。再読み込みしてください。');});
   };
