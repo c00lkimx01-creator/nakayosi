@@ -430,7 +430,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
       // ツールのアプリ画面はアプリ名だけ、それ以外はサイト名を付ける
       var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
       var t = PAGE_TITLES[id] || PAGE_TITLES.home;
-      return APP_PAGES.indexOf(id) > -1 ? t : t + ' -- 仲良し ~*インスタンス*~ 3 情報ポータル';
+      return APP_PAGES.indexOf(id) > -1 ? t : t + ' ー 仲良し ~*インスタンス*~ 3 情報ポータル';
     }
     function updatePageTitle(id){
       document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'].indexOf(id) > -1);
@@ -2262,7 +2262,9 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
           &lt;h1&gt;仲良し ~*インスタンス*~ 3 へようこそ&lt;/h1&gt;
           &lt;p&gt;2a_exe が運営する総合ポータル。チャット・動画・ゲーム・プロキシなど、便利なリンクをまとめています。&lt;/p&gt;
           &lt;div class="home-hero-actions"&gt;
-            &lt;a class="btn" href="https://sites.google.com/view/nakayosi-instance/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank"&gt;公式サイトへ ↗&lt;/a&gt;
+            &lt;a class="btn" href="https://sites.google.com/view/nakayosi-instance/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank"&gt;旧公式サイトへ
+    
+    ↗&lt;/a&gt;
             &lt;a class="btn btn-ghost" href="javascript:void(0)" onclick="showPage('links')"&gt;リンク集を見る&lt;/a&gt;
           &lt;/div&gt;
         &lt;/div&gt;
@@ -3346,7 +3348,7 @@ const EVENTS = [
 const LINK_CATEGORIES = [
   { title:"イベント集", items: EVENTS.filter(e=&gt;!e.eventsOnly).map(e =&gt; ({ name:e.name+(e.status==='live'?' 【開催中】':' 【終了】'), tag:"EVENT", url:e.url })) },
   { title:"Youtube集", items:[
-    { name:"なかよしTube Pro",          tag:"ようつべ",   url:"https://nk3.nkys.pro.gooogle.com.plgsync.com/" },
+    { name:"なかよしTube Pro",          tag:"ようつべ",   url:"https://nk3-y-out-ube.hayabo0830.f5.si/" },
     { name:"Youtube Bata",             tag:"ようつべ",   url:"youtube-bata/" },
     { name:"チョコTube+",               tag:"ようつべ",   url:"https://ccplnkjkpl.onrender.com/" },
     { name:"Wista 1",                  tag:"ようつべ",   url:"https://wista.plgsync.com/" },
