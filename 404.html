@@ -7,14 +7,25 @@
 (function(){
   document.documentElement.classList.add('geo-pending');
   var ok=function(){document.documentElement.classList.remove('geo-pending');};
-  var deny=function(){document.documentElement.classList.remove('geo-pending');document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>アクセスできません</h1><p>このサイトは東大阪市内からのみご利用いただけます。</p></div>';};
-  try{if(sessionStorage.getItem('geo-ok')==='1'){ok();return;}}catch(e){}
-  fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){return r.json();}).then(function(d){
-    var c=String(d.city||'').toLowerCase().replace(/[\s\-ōo]/g,'');
-    var allowed=c.indexOf('higashisaka')>=0||c.indexOf('東大阪')>=0;
-    if(allowed){try{sessionStorage.setItem('geo-ok','1');}catch(e){} ok();}
-    else{ if(document.body)deny(); else document.addEventListener('DOMContentLoaded',deny); }
-  }).catch(function(){ if(document.body)deny(); else document.addEventListener('DOMContentLoaded',deny); });
+  var show=function(msg){var f=function(){document.documentElement.classList.remove('geo-pending');document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>アクセスできません</h1><p>'+msg+'</p></div>';};if(document.body)f();else document.addEventListener('DOMContentLoaded',f);};
+  var pass=function(){try{localStorage.setItem('geo-ok',String(Date.now()));}catch(e){} ok();};
+  try{var t=+localStorage.getItem('geo-ok');if(t&&Date.now()-t<7*864e5){ok();return;}}catch(e){}
+  // 東大阪市のおおよその範囲
+  var inArea=function(lat,lng){return lat>=34.615&&lat<=34.712&&lng>=135.555&&lng<=135.665;};
+  var ipCheck=function(){
+    fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){return r.json();}).then(function(d){
+      var c=String(d.city||'').toLowerCase().replace(/[^a-z]/g,'');
+      if(c.indexOf('higashi')>=0&&c.indexOf('saka')>=0)return pass();
+      if(d.latitude&&inArea(+d.latitude,+d.longitude))return pass();
+      show('このサイトは東大阪市内からのみご利用いただけます。<br>位置情報の利用を許可して再読み込みしてください。');
+    }).catch(function(){show('地域を確認できませんでした。再読み込みしてください。');});
+  };
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(p){
+      if(inArea(p.coords.latitude,p.coords.longitude))pass();
+      else show('このサイトは東大阪市内からのみご利用いただけます。');
+    },ipCheck,{timeout:10000,maximumAge:600000});
+  }else ipCheck();
 })();
 </script>
 <meta charset="UTF-8"><title>Redirecting...</title>
