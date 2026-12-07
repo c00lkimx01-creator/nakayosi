@@ -3,34 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
-<style id="geo-gate-style">html.geo-pending body{visibility:hidden}</style>
-<script>
-(function(){
-  document.documentElement.classList.add('geo-pending');
-  var ok=function(){document.documentElement.classList.remove('geo-pending');};
-  var show=function(msg){var f=function(){document.documentElement.classList.remove('geo-pending');document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>アクセスできません</h1><p>'+msg+'</p></div>';};if(document.body)f();else document.addEventListener('DOMContentLoaded',f);};
-  var pass=function(){try{localStorage.setItem('geo-ok',String(Date.now()));}catch(e){} ok();};
-  try{var t=+localStorage.getItem('geo-ok');if(t&&Date.now()-t<7*864e5){ok();return;}}catch(e){}
-  // 東大阪市のおおよその範囲
-  var inArea=function(lat,lng){return lat>=34.615&&lat<=34.712&&lng>=135.555&&lng<=135.665;};
-  var ipCheck=function(){
-    fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){return r.json();}).then(function(d){
-      var c=String(d.city||'').toLowerCase().replace(/[^a-z]/g,'');
-      if(c.indexOf('higashi')>=0&&c.indexOf('saka')>=0)return pass();
-      if(d.latitude&&inArea(+d.latitude,+d.longitude))return pass();
-      // IPでは市まで正確に判定できないため、大阪府なら許可
-      if(String(d.region||'').toLowerCase().indexOf('osaka')>=0||String(d.city||'').toLowerCase().indexOf('osaka')>=0)return pass();
-      show('このサイトは東大阪市内からのみご利用いただけます。<br>位置情報の利用を許可して再読み込みしてください。');
-    }).catch(function(){show('地域を確認できませんでした。再読み込みしてください。');});
-  };
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(function(p){
-      if(inArea(p.coords.latitude,p.coords.longitude))pass();
-      else show('このサイトは東大阪市内からのみご利用いただけます。');
-    },ipCheck,{timeout:10000,maximumAge:600000});
-  }else ipCheck();
-})();
-</script>
+
 
   <meta name="google-adsense-account" content="ca-pub-2644176974704249">
   <meta charset="UTF-8">
@@ -424,6 +397,8 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     // ===== URLルーティング (/in, /links など) =====
     const CALL_URL = 'https://videolink2me.com/ja/wu1a6s';
     const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','call','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
+    const TOOL_ROUTE_PAGES = ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
+    function pagePath(id){ return id + (TOOL_ROUTE_PAGES.includes(id) ? '/' : ''); }
     const ROUTER = (function(){
       const url = new URL(location.href);
       let base, initial = '';
@@ -443,7 +418,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
       if (!ROUTE_PAGES.includes(initial) || initial === 'call') initial = 'home';
       const qs = url.searchParams.toString();
       const tail = (qs ? '?' + qs : '') + url.hash;
-      history.replaceState({page:initial}, '', base + initial + tail);
+      history.replaceState({page:initial}, '', base + pagePath(initial) + tail);
       return { base, initial, tail };
     })();
     const PAGE_TITLES = {
@@ -470,7 +445,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
       } catch(e) {}
       document.title = title;
     }
-    function routeUrl(id){ return ROUTER.base + id; }
+    function routeUrl(id){ return ROUTER.base + pagePath(id); }
     function hookInstance(frame){
       try {
         const w = frame.contentWindow;
