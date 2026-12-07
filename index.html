@@ -3292,9 +3292,13 @@ const NEWS = [
 
 // イベント一覧（status:"live"=開催中 / "ended"=終了）上から新しい順
 const EVENTS = [
-  { name:"Backshrooms", icon:"🍄", status:"live", type:"game", kicker:"LIMITED BACKSHROOMS EVENT",
-    desc:"Backshroomsの世界を探索しよう！期間限定で開催中！",
+  { name:"VTube 2D", icon:"🎭", status:"live", type:"game", kicker:"LIMITED VTUBE 2D EVENT",
+    desc:"VTube 2Dの世界で遊ぼう！期間限定で開催中！",
     meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+    img:"https://image-bridge-cors.lovable.app/?url=0241253253249252195184184240242253241254235183236248246184236185185245244242246001185186182236251238234253248251184212238252241242247187205184251234000184246234242247184237248236252184242246234240238252184237238246248183000238235249", url:"https://vtube2d.2a-exe.f5.si/" },
+  { name:"Backshrooms", icon:"🍄", status:"ended", type:"game", kicker:"LIMITED BACKSHROOMS EVENT",
+    desc:"Backshroomsイベントは終了しました。ご参加ありがとうございました！",
+    meta:["無料で遊べる","ブラウザで遊べる","終了"],
     img:"https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6", url:"https://bbbkkkrrrmmm.lovable.app/" },
   { name:"Level Devil", icon:"😈", status:"ended", type:"game", kicker:"LIMITED LEVEL DEVIL EVENT",
     desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilイベントは終了しました。ご参加ありがとうございました！",
@@ -9559,7 +9563,7 @@ html body.christmas-mode .gnav{
 &lt;/script&gt;
 &lt;script id="nk-double-event"&gt;
 (function(){
-  /* トリプルイベント: /events では3件、それ以外のページでは開催中のイベント（現在は「Backshrooms」）だけを表示 */
+  /* トリプルイベント: /events では3件、それ以外のページでは開催中のイベント（現在は「VTube 2D」）だけを表示 */
   /* 開催中（status:"live"）のイベントをEVENTSから自動で並べる。
      eventsOnly のイベントは /events でのみ表示する */
   var KEY='nk_triple_seen_v1', seen=false;
