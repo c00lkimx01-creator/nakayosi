@@ -3,24 +3,10 @@
 <head>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
-<script>
-(function(){
-  // 12秒間に6回以上読み込んだら1分間アクセス拒否
-  try{
-    var now=Date.now(),until=+localStorage.getItem('reload-block')||0;
-    var block=function(){document.documentElement.classList.add('reload-blocked');var f=function(){document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>アクセスできません</h1><p>1分後にもう一度試してみてください。</p></div>';document.documentElement.classList.remove('geo-pending');};if(document.body)f();else document.addEventListener('DOMContentLoaded',f);window.__reloadBlocked=true;};
-    if(now<until){block();return;}
-    var h=JSON.parse(localStorage.getItem('reload-hist')||'[]').filter(function(t){return now-t<12000;});
-    h.push(now);localStorage.setItem('reload-hist',JSON.stringify(h));
-    if(h.length>=6){localStorage.setItem('reload-block',String(now+60000));localStorage.setItem('reload-hist','[]');block();}
-  }catch(e){}
-})();
-</script>
-<style id="geo-gate-style">html.geo-pending body{visibility:hidden}html.reload-blocked body{visibility:visible}</style>
+<style id="geo-gate-style">html.geo-pending body{visibility:hidden}</style>
 <script>
 (function(){
   document.documentElement.classList.add('geo-pending');
-  if(window.__reloadBlocked)return;
   var ok=function(){document.documentElement.classList.remove('geo-pending');};
   var show=function(msg){var f=function(){document.documentElement.classList.remove('geo-pending');document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>アクセスできません</h1><p>'+msg+'</p></div>';};if(document.body)f();else document.addEventListener('DOMContentLoaded',f);};
   var pass=function(){try{localStorage.setItem('geo-ok',String(Date.now()));}catch(e){} ok();};
