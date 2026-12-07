@@ -2501,21 +2501,38 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 
     &lt;!-- ツール --&gt;
     &lt;section id="tools-page" class="page"&gt;
+      &lt;header class="tl-hero"&gt;
+        &lt;div class="tl-hero-copy"&gt;
+          &lt;p class="tl-eyebrow"&gt;NAKAYOSI TOOLBOX&lt;/p&gt;
+          &lt;h1&gt;Tools&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class="tl-hero-desc"&gt;ゲームも、動画も、ブラウザも。&lt;br&gt;使いたいツールをここからすぐに開けます。&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="tl-hero-stat" aria-label="収録ツール数"&gt;
+          &lt;strong id="tlHeroCount"&gt;—&lt;/strong&gt;
+          &lt;span&gt;TOOLS&lt;/span&gt;
+          &lt;small&gt;&lt;i&gt;&lt;/i&gt; いつでもすぐに起動&lt;/small&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
       &lt;div class="tl-panel"&gt;
+        &lt;div class="tl-section-label"&gt;&lt;span&gt;クイックアクセス&lt;/span&gt;&lt;small&gt;よく使うツール&lt;/small&gt;&lt;/div&gt;
+        &lt;div class="tl-quick" id="tlQuick"&gt;&lt;/div&gt;
         &lt;div class="tl-searchrow"&gt;
           &lt;label class="tl-search" aria-label="ツールを検索"&gt;
             &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-3.5-3.5"/&gt;&lt;/svg&gt;
-            &lt;input id="tlSearch" type="search" placeholder="ツール名・パス・URLで検索" autocomplete="off"&gt;
+            &lt;input id="tlSearch" type="search" placeholder="名前・カテゴリ・説明で検索" autocomplete="off"&gt;
             &lt;kbd&gt;/&lt;/kbd&gt;
           &lt;/label&gt;
-          &lt;div class="tl-quick" id="tlQuick"&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class="tl-bar"&gt;
-          &lt;div class="tl-tabs" id="tlTabs"&gt;&lt;/div&gt;
+          &lt;div class="tl-tabs" id="tlTabs" aria-label="ツールのカテゴリ"&gt;&lt;/div&gt;
           &lt;div class="tl-recent"&gt;
-            &lt;span&gt;🕘 最近利用:&lt;/span&gt;
+            &lt;span&gt;最近利用&lt;/span&gt;
             &lt;div class="tl-recent-list" id="tlRecent"&gt;&lt;/div&gt;
           &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="tl-list-head"&gt;
+          &lt;div&gt;&lt;h2&gt;すべてのツール&lt;/h2&gt;&lt;span id="tlResultCount" aria-live="polite"&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;span class="tl-list-hint"&gt;カードを選んで起動 &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/span&gt;
         &lt;/div&gt;
         &lt;div class="tl-grid" id="tlGrid"&gt;&lt;/div&gt;
         &lt;p class="tl-empty" id="tlEmpty" hidden&gt;該当するツールがありません&lt;/p&gt;
@@ -3258,7 +3275,7 @@ const EVENTS = [
   { name:"Backshrooms", icon:"🍄", status:"live", type:"game", kicker:"LIMITED BACKSHROOMS EVENT",
     desc:"Backshroomsの世界を探索しよう！期間限定で開催中！",
     meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
-    img:"https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6", url:"https://echo-kin-multiplayer-world.lovable.app" },
+    img:"https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6", url:"https://bbbkkkrrrmmm.lovable.app/" },
   { name:"Level Devil", icon:"😈", status:"ended", type:"game", kicker:"LIMITED LEVEL DEVIL EVENT",
     desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilイベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で遊べる","ブラウザで遊べる","終了"],
@@ -10222,6 +10239,170 @@ body #tools-page .tl-search{flex-basis:100% !important}
       body:not(.dark-mode) .tl-load-label{color:#1d2330!important}
       body.dark-mode .tl-load-label{color:#f1f4fa!important}
     &lt;/style&gt;
+    &lt;style id="tools-polish-v4"&gt;
+      /* ツール一覧を、探しやすさと起動のしやすさを優先したダッシュボードに整える */
+      body #tools-page{
+        --tl-accent:oklch(0.72 0.17 250);
+        --tl-accent-strong:oklch(0.62 0.2 258);
+        --tl-panel:oklch(0.21 0.025 264 / .92);
+        --tl-surface:oklch(0.25 0.028 264 / .94);
+        --tl-surface-hover:oklch(0.29 0.035 264);
+        --tl-field:oklch(0.18 0.022 264 / .9);
+        --tl-border:oklch(0.42 0.035 264 / .72);
+        --tl-text:oklch(0.96 0.01 250);
+        --tl-muted:oklch(0.73 0.025 260);
+        --tl-subtle:oklch(0.31 0.03 264);
+        --tl-shadow:oklch(0.08 0.03 265 / .38);
+        color:var(--tl-text)!important;
+        font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;
+        isolation:isolate;
+      }
+      body:not(.dark-mode) #tools-page{
+        --tl-accent:oklch(0.55 0.2 258);
+        --tl-accent-strong:oklch(0.48 0.21 260);
+        --tl-panel:oklch(0.99 0.008 250 / .94);
+        --tl-surface:oklch(1 0 0 / .96);
+        --tl-surface-hover:oklch(0.975 0.018 255);
+        --tl-field:oklch(0.97 0.012 255);
+        --tl-border:oklch(0.87 0.025 255);
+        --tl-text:oklch(0.25 0.04 265);
+        --tl-muted:oklch(0.5 0.035 260);
+        --tl-subtle:oklch(0.94 0.018 255);
+        --tl-shadow:oklch(0.3 0.05 265 / .14);
+      }
+      body #tools-page .tl-hero{
+        position:relative;
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        align-items:center;
+        gap:28px;
+        min-height:218px;
+        margin-bottom:18px;
+        padding:34px 38px;
+        overflow:hidden;
+        border:1px solid var(--tl-border);
+        border-radius:24px;
+        background:
+          radial-gradient(circle at 84% 20%,color-mix(in oklch,var(--tl-accent) 24%,transparent),transparent 36%),
+          linear-gradient(125deg,color-mix(in oklch,var(--tl-panel) 96%,var(--tl-accent)),var(--tl-panel));
+        box-shadow:0 22px 54px -28px var(--tl-shadow);
+      }
+      body #tools-page .tl-hero::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        pointer-events:none;
+        opacity:.2;
+        background-image:linear-gradient(var(--tl-border) 1px,transparent 1px),linear-gradient(90deg,var(--tl-border) 1px,transparent 1px);
+        background-size:32px 32px;
+        mask-image:linear-gradient(90deg,transparent,black);
+      }
+      body #tools-page .tl-hero::after{
+        content:"";
+        position:absolute;
+        width:170px;
+        height:170px;
+        right:-48px;
+        bottom:-94px;
+        border:30px solid color-mix(in oklch,var(--tl-accent) 20%,transparent);
+        border-radius:50%;
+        pointer-events:none;
+      }
+      body #tools-page .tl-hero-copy,body #tools-page .tl-hero-stat{position:relative;z-index:1}
+      body #tools-page .tl-eyebrow{margin:0 0 8px;color:var(--tl-accent);font-size:.7rem;font-weight:800;letter-spacing:.22em}
+      body #tools-page .tl-hero h1{margin:0;color:var(--tl-text);font-size:clamp(3rem,6vw,4.8rem);font-weight:800;line-height:1;letter-spacing:-.065em}
+      body #tools-page .tl-hero h1 span{color:var(--tl-accent)}
+      body #tools-page .tl-hero-desc{margin:16px 0 0;color:var(--tl-muted);font-size:.9rem;line-height:1.8}
+      body #tools-page .tl-hero-stat{display:flex;flex-direction:column;align-items:flex-end;min-width:150px;padding-right:12px}
+      body #tools-page .tl-hero-stat strong{color:var(--tl-text);font-size:4rem;font-weight:800;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+      body #tools-page .tl-hero-stat &gt; span{margin-top:7px;color:var(--tl-muted);font-size:.68rem;font-weight:800;letter-spacing:.26em}
+      body #tools-page .tl-hero-stat small{display:flex;align-items:center;gap:7px;margin-top:18px;color:var(--tl-muted);font-size:.7rem;white-space:nowrap}
+      body #tools-page .tl-hero-stat i{width:7px;height:7px;border-radius:50%;background:oklch(0.75 0.18 155);box-shadow:0 0 0 4px oklch(0.75 0.18 155 / .12)}
+      body #tools-page .tl-panel{padding:26px!important;border-color:var(--tl-border)!important;border-radius:22px!important;background:var(--tl-panel)!important;box-shadow:0 22px 54px -30px var(--tl-shadow)!important;backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)}
+      body #tools-page .tl-section-label{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+      body #tools-page .tl-section-label span{color:var(--tl-text);font-size:.85rem;font-weight:800}
+      body #tools-page .tl-section-label small{color:var(--tl-muted);font-size:.7rem}
+      body #tools-page .tl-quick{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin-bottom:22px}
+      body #tools-page .tl-quick-btn{min-width:0;height:64px!important;padding:0 16px!important;justify-content:flex-start;border-color:var(--tl-border)!important;border-radius:14px!important;background:var(--tl-surface)!important;color:var(--tl-text)!important;box-shadow:0 8px 20px -18px var(--tl-shadow);transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
+      body #tools-page .tl-quick-btn:hover{transform:translateY(-2px);border-color:var(--tl-accent)!important;background:var(--tl-surface-hover)!important}
+      body #tools-page .tl-quick-ico{width:34px!important;height:34px!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .14)}
+      body #tools-page .tl-quick-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+      body #tools-page .tl-quick-arrow{margin-left:auto;color:var(--tl-muted);font-size:1rem;transition:transform .18s ease,color .18s ease}
+      body #tools-page .tl-quick-btn:hover .tl-quick-arrow{transform:translate(2px,-2px);color:var(--tl-accent)}
+      body #tools-page .tl-searchrow{margin-bottom:20px!important}
+      body #tools-page .tl-search{width:100%;height:56px!important;border-color:var(--tl-border)!important;border-radius:14px!important;background:var(--tl-field)!important;box-shadow:inset 0 1px 0 oklch(1 0 0 / .04)}
+      body #tools-page .tl-search:focus-within{border-color:var(--tl-accent)!important;box-shadow:0 0 0 4px color-mix(in oklch,var(--tl-accent) 15%,transparent)!important;animation:none!important}
+      body #tools-page .tl-search svg{stroke:var(--tl-accent)!important}
+      body #tools-page .tl-search input{color:var(--tl-text)!important;font-size:.94rem!important}
+      body #tools-page .tl-search input::placeholder{color:var(--tl-muted)!important}
+      body #tools-page .tl-search kbd{border-color:var(--tl-border)!important;background:var(--tl-subtle)!important;color:var(--tl-muted)!important}
+      body #tools-page .tl-bar{align-items:flex-start!important;padding-bottom:20px;margin-bottom:20px!important;border-bottom:1px solid var(--tl-border)}
+      body #tools-page .tl-tabs{gap:7px!important}
+      body #tools-page .tl-tab{display:inline-flex;align-items:center;gap:8px;height:38px!important;padding:0 13px!important;border-color:transparent!important;background:transparent!important;color:var(--tl-muted)!important;font-size:.8rem!important;transition:background .18s ease,color .18s ease!important}
+      body #tools-page .tl-tab b{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--tl-subtle);color:var(--tl-muted);font-size:.65rem;font-weight:700}
+      body #tools-page .tl-tab:hover{background:var(--tl-subtle)!important;color:var(--tl-text)!important}
+      body #tools-page .tl-tab.on{background:var(--tl-accent-strong)!important;border-color:var(--tl-accent-strong)!important;color:oklch(0.99 0 0)!important;box-shadow:0 7px 18px -10px var(--tl-accent)}
+      body #tools-page .tl-tab.on b{background:oklch(1 0 0 / .17);color:inherit}
+      body #tools-page .tl-recent{justify-content:flex-end;max-width:46%;color:var(--tl-muted)!important;font-size:.75rem!important}
+      body #tools-page .tl-recent &gt; span:first-child{font-weight:700;white-space:nowrap}
+      body #tools-page .tl-recent-empty{opacity:.72}
+      body #tools-page .tl-chip{height:30px!important;padding:0 11px!important;border-color:var(--tl-border)!important;background:var(--tl-subtle)!important;color:var(--tl-text)!important;font-size:.72rem!important}
+      body #tools-page .tl-chip:hover{border-color:var(--tl-accent)!important}
+      body #tools-page .tl-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+      body #tools-page .tl-list-head &gt; div{display:flex;align-items:baseline;gap:10px}
+      body #tools-page .tl-list-head h2{margin:0;color:var(--tl-text);font-size:1rem;font-weight:800;letter-spacing:0}
+      body #tools-page .tl-list-head span{color:var(--tl-muted);font-size:.72rem}
+      body #tools-page .tl-list-hint{display:flex;align-items:center;gap:5px}
+      body #tools-page .tl-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+      body #tools-page .tl-card{overflow:hidden;border-color:var(--tl-border)!important;border-radius:16px!important;background:var(--tl-surface)!important;box-shadow:0 12px 26px -24px var(--tl-shadow)!important;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease!important}
+      body #tools-page .tl-card::before{content:"";position:absolute;z-index:2;top:0;left:18px;right:18px;height:2px;border-radius:0 0 4px 4px;background:var(--tool-color,var(--tl-accent));opacity:0;transform:scaleX(.6);transition:opacity .2s ease,transform .2s ease}
+      body #tools-page .tl-card:hover{transform:translateY(-4px)!important;border-color:var(--tool-color,var(--tl-accent))!important;background:var(--tl-surface-hover)!important;box-shadow:0 20px 34px -24px var(--tl-shadow)!important}
+      body #tools-page .tl-card:hover::before{opacity:1;transform:scaleX(1)}
+      body #tools-page .tl-open{min-height:192px;padding:18px!important}
+      body #tools-page .tl-head{gap:13px!important}
+      body #tools-page .tl-ico{width:48px!important;height:48px!important;border-radius:13px!important;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .16),0 8px 18px -12px var(--tool-color,var(--tl-accent))}
+      body #tools-page .tl-titles{gap:7px!important;padding-right:24px!important}
+      body #tools-page .tl-titles h3{color:var(--tl-text)!important;font-size:.95rem!important;line-height:1.4!important}
+      body #tools-page .tl-cat{border:1px solid var(--tl-border);background:var(--tl-subtle)!important;color:var(--tl-muted)!important;font-size:.66rem!important}
+      body #tools-page .tl-row2{margin-top:16px!important}
+      body #tools-page .tl-desc{color:var(--tl-muted)!important;font-size:.76rem!important}
+      body #tools-page .tl-path{border-color:var(--tl-border)!important;background:var(--tl-field)!important;color:var(--tl-muted)!important;font-size:.66rem!important}
+      body #tools-page .tl-row3{margin-top:16px!important;padding-top:12px!important;border-top-color:var(--tl-border)!important;color:var(--tl-muted)!important;font-size:.7rem!important}
+      body #tools-page .tl-kind i{background:oklch(0.75 0.18 155)!important;box-shadow:0 0 0 3px oklch(0.75 0.18 155 / .1)}
+      body #tools-page .tl-usage{font-variant-numeric:tabular-nums}
+      body #tools-page .tl-star{z-index:3;top:14px!important;right:12px!important;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:var(--tl-muted)!important;font-size:1rem!important}
+      body #tools-page .tl-star:hover{background:var(--tl-subtle);color:var(--tl-accent)!important}
+      body #tools-page .tl-star.on{color:oklch(0.8 0.17 88)!important;background:oklch(0.8 0.17 88 / .1)}
+      body #tools-page .tl-empty{padding:44px 0;color:var(--tl-muted)!important}
+      body #tools-page :focus-visible{outline:2px solid var(--tl-accent)!important;outline-offset:3px}
+      body #tools-page.active .tl-hero{animation:tlPanelIn .45s cubic-bezier(.2,.8,.2,1) both}
+      @media(max-width:1100px){
+        body #tools-page .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        body #tools-page .tl-recent{max-width:100%;justify-content:flex-start}
+      }
+      @media(max-width:640px){
+        body #tools-page .tl-hero{grid-template-columns:1fr;gap:22px;min-height:0;padding:26px 24px;border-radius:20px}
+        body #tools-page .tl-hero h1{font-size:3.4rem}
+        body #tools-page .tl-hero-desc{font-size:.82rem}
+        body #tools-page .tl-hero-stat{align-items:flex-start;min-width:0;padding:0}
+        body #tools-page .tl-hero-stat strong{font-size:2.5rem}
+        body #tools-page .tl-hero-stat small{margin-top:10px}
+        body #tools-page .tl-panel{padding:18px!important;border-radius:18px!important}
+        body #tools-page .tl-quick{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x proximity}
+        body #tools-page .tl-quick-btn{flex:0 0 min(250px,82vw);scroll-snap-align:start}
+        body #tools-page .tl-list-hint{display:none}
+      }
+      @media(max-width:520px){
+        body #tools-page .tl-grid{grid-template-columns:1fr!important}
+        body #tools-page .tl-open{min-height:178px}
+        body #tools-page .tl-bar{gap:14px!important}
+        body #tools-page .tl-tabs{gap:5px!important}
+        body #tools-page .tl-tab{padding:0 10px!important}
+      }
+      @media(prefers-reduced-motion:reduce){
+        body #tools-page .tl-hero,body #tools-page .tl-card,body #tools-page .tl-quick-btn{animation:none!important;transition:none!important}
+      }
+    &lt;/style&gt;
 &lt;script id="tools-script"&gt;
 /* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
 const TL_KEY = 'nakayosi_tools_v1';
@@ -10290,7 +10471,7 @@ const TL_TOOLS = [
     icon:'&lt;rect x="5" y="3" width="14" height="18" rx="2"/&gt;&lt;path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/&gt;' },
   { id:'backshrooms', img:'https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6', path:'/backshrooms', name:'Backshrooms', category:'ゲーム',
     desc:'Backshrooms をサイト内で表示', color:'#8a3b2e',
-    src:'https://echo-kin-multiplayer-world.lovable.app',
+    src:'https://bbbkkkrrrmmm.lovable.app/',
     icon:'&lt;path d="M4 12a8 6 0 0 1 16 0z"/&gt;&lt;path d="M10 12v7h4v-7"/&gt;' }
 ];
 let tlTab = 'all';
@@ -10316,30 +10497,32 @@ function tlMatch(t, q){
 function renderTools(){
   const s = tlState();
   const q = (document.getElementById('tlSearch').value || '').trim().toLowerCase();
+  document.getElementById('tlHeroCount').textContent = TL_TOOLS.length;
   document.getElementById('tlTabs').innerHTML = TL_TABS.map(([k, l]) =&gt;
-    '&lt;button type="button" class="tl-tab' + (tlTab === k ? ' on' : '') + '" data-tab="' + k + '"&gt;' + l + ' (' +
-    TL_TOOLS.filter(t =&gt; tlInTab(t, s, k)).length + ')&lt;/button&gt;'
+    '&lt;button type="button" class="tl-tab' + (tlTab === k ? ' on' : '') + '" data-tab="' + k + '" aria-pressed="' + (tlTab === k) + '"&gt;&lt;span&gt;' + l + '&lt;/span&gt;&lt;b&gt;' +
+    TL_TOOLS.filter(t =&gt; tlInTab(t, s, k)).length + '&lt;/b&gt;&lt;/button&gt;'
   ).join('');
   const rec = s.recent.map(p =&gt; TL_TOOLS.find(t =&gt; t.path === p)).filter(Boolean).slice(0, 5);
   document.getElementById('tlRecent').innerHTML = rec.length
     ? rec.map(t =&gt; '&lt;button type="button" class="tl-chip" data-open="' + t.id + '"&gt;' + tlEsc(t.name) + '&lt;/button&gt;').join('')
-    : '&lt;span&gt;まだありません&lt;/span&gt;';
+    : '&lt;span class="tl-recent-empty"&gt;まだありません&lt;/span&gt;';
   const list = TL_TOOLS
     .filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q))
     .sort((a, b) =&gt; (s.fav.includes(b.path) ? 1 : 0) - (s.fav.includes(a.path) ? 1 : 0));
+  document.getElementById('tlResultCount').textContent = list.length + '件を表示';
   document.getElementById('tlQuick').innerHTML = TL_TOOLS.filter(t =&gt; t.quick).map(t =&gt;
-    '&lt;button type="button" class="tl-quick-btn" data-open="' + t.id + '"&gt;&lt;span class="tl-quick-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' + tlEsc(t.name) + '&lt;/button&gt;'
+    '&lt;button type="button" class="tl-quick-btn" data-open="' + t.id + '"&gt;&lt;span class="tl-quick-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;&lt;span class="tl-quick-label"&gt;' + tlEsc(t.name) + '&lt;/span&gt;&lt;span class="tl-quick-arrow" aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/button&gt;'
   ).join('');
   document.getElementById('tlGrid').innerHTML = list.map((t, i) =&gt; {
     const fav = s.fav.includes(t.path), n = s.uses[t.path] || 0;
     const label = fav ? '固定を解除' : '固定する';
-    return '&lt;article class="tl-card" style="--i:' + i + '"&gt;' +
+    return '&lt;article class="tl-card" style="--i:' + i + ';--tool-color:' + t.color + '"&gt;' +
       '&lt;button type="button" class="tl-star' + (fav ? ' on' : '') + (t.path === tlPopPath ? ' tl-pop' : '') + '" data-star="' + tlEsc(t.path) + '" aria-pressed="' + fav + '" aria-label="' + label + '" title="' + label + '"&gt;★&lt;/button&gt;' +
-      '&lt;a class="tl-open" href="javascript:void(0)" data-open="' + t.id + '"&gt;' +
+      '&lt;a class="tl-open" href="javascript:void(0)" data-open="' + t.id + '" aria-label="' + tlEsc(t.name) + 'を開く"&gt;' +
         '&lt;div class="tl-head"&gt;&lt;span class="tl-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' +
         '&lt;div class="tl-titles"&gt;&lt;h3&gt;' + tlEsc(t.name) + '&lt;/h3&gt;&lt;span class="tl-cat"&gt;' + tlEsc(t.category) + '&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;' +
         '&lt;div class="tl-row2"&gt;&lt;span class="tl-desc"&gt;' + tlEsc(t.desc) + '&lt;/span&gt;&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '/&lt;/span&gt;&lt;/div&gt;' +
-        '&lt;div class="tl-row3"&gt;&lt;span class="tl-kind"&gt;&lt;i&gt;&lt;/i&gt;埋め込み&lt;/span&gt;&lt;span&gt;利用 ' + n + '回&lt;/span&gt;&lt;/div&gt;' +
+        '&lt;div class="tl-row3"&gt;&lt;span class="tl-kind"&gt;&lt;i&gt;&lt;/i&gt;サイト内で開く&lt;/span&gt;&lt;span class="tl-usage"&gt;' + n + '回利用&lt;/span&gt;&lt;/div&gt;' +
       '&lt;/a&gt;&lt;/article&gt;';
   }).join('');
   tlPopPath = null;
