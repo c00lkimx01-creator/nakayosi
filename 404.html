@@ -1,5 +1,23 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><title>Redirecting...</title>
+<html lang="ja"><head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<style id="geo-gate-style">html.geo-pending body{visibility:hidden}</style>
+<script>
+(function(){
+  document.documentElement.classList.add('geo-pending');
+  var ok=function(){document.documentElement.classList.remove('geo-pending');};
+  var deny=function(){document.documentElement.classList.remove('geo-pending');document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>アクセスできません</h1><p>このサイトは東大阪市内からのみご利用いただけます。</p></div>';};
+  try{if(sessionStorage.getItem('geo-ok')==='1'){ok();return;}}catch(e){}
+  fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){return r.json();}).then(function(d){
+    var c=String(d.city||'').toLowerCase().replace(/[\s\-ōo]/g,'');
+    var allowed=c.indexOf('higashisaka')>=0||c.indexOf('東大阪')>=0;
+    if(allowed){try{sessionStorage.setItem('geo-ok','1');}catch(e){} ok();}
+    else{ if(document.body)deny(); else document.addEventListener('DOMContentLoaded',deny); }
+  }).catch(function(){ if(document.body)deny(); else document.addEventListener('DOMContentLoaded',deny); });
+})();
+</script>
+<meta charset="UTF-8"><title>Redirecting...</title>
 <script>
 (function(){
   var PAGES=['home','ai','news','weather','events','calendar','links','games','tv','search','settings','terms','tools','call','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math'];
