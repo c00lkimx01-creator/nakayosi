@@ -396,8 +396,8 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     // welcome アニメーション後、自動でフェードアウトしてポータルを表示
 
     // ===== URLルーティング (/in, /links など) =====
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','tools','youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
-    const TOOL_ROUTE_PAGES = ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','tools','youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'];
+    const TOOL_ROUTE_PAGES = ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'];
     function pagePath(id){ return id + (TOOL_ROUTE_PAGES.includes(id) ? '/' : ''); }
     const ROUTER = (function(){
       const url = new URL(location.href);
@@ -422,17 +422,17 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', twitch:'Twitch', instagram:'Instagram', utopia:'Utopia', manga:'漫画', sushida:'寿司打', browser:'Browser', line:'LINE', cloudmoon:'CloudMoon', x:'X', 'gn-math':'gn-math', backshrooms:'Backshrooms',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', instagram:'Instagram', utopia:'Utopia', sushida:'寿司打', browser:'Browser', line:'LINE', cloudmoon:'CloudMoon', 'gn-math':'gn-math', backshrooms:'Backshrooms',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約'
     };
     function pageTitle(id){
       // ツールのアプリ画面はアプリ名だけ、それ以外はサイト名を付ける
-      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'];
+      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'];
       var t = PAGE_TITLES[id] || PAGE_TITLES.home;
       return APP_PAGES.indexOf(id) > -1 ? t : t + ' ー 仲良し ~*インスタンス*~ 3 情報ポータル';
     }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','twitch','instagram','utopia','manga','sushida','browser','line','cloudmoon','x','gn-math','backshrooms'].indexOf(id) > -1);
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2200,14 +2200,14 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 &lt;header class="site-header"&gt;
   &lt;div class="header-inner"&gt;
     &lt;a class="brand" href="javascript:void(0)" onclick="showPage('home')"&gt;
-      &lt;div class="brand-logo"&gt;&lt;img loading="lazy" decoding="async" src="/Site-logo.png" alt="仲良し ~*インスタンス*~ 3 ロゴ"&gt;&lt;/div&gt;
+      &lt;div class="brand-logo"&gt;&lt;img loading="lazy" decoding="async" src="/Site-logo.png" width="256" height="256" alt="仲良し ~*インスタンス*~ 3 ロゴ"&gt;&lt;/div&gt;
       &lt;div&gt;
         &lt;div class="brand-title"&gt;仲良し ~*インスタンス*~ 3 &lt;img class="brand-counter" src="https://count.getloli.com/@nkys-instance?theme=green&amp;amp;padding=7&amp;amp;offset=0&amp;amp;align=bottom&amp;amp;scale=2&amp;amp;pixelated=1&amp;amp;darkmode=0&amp;amp;prefix=0" alt="アクセスカウンター" loading="lazy" decoding="async"&gt;&lt;/div&gt;
         &lt;div class="brand-sub"&gt;NAKAYOSI IN 3 ／ Information Portal&lt;/div&gt;
       &lt;/div&gt;
     &lt;/a&gt;
     &lt;div class="header-search"&gt;
-      &lt;input type="search" placeholder="サイト内を検索…" id="searchInput" onkeyup="filterLinks(this.value)"&gt;
+      &lt;input type="search" placeholder="サイト内を検索…" id="searchInput" aria-label="サイト内検索" onkeyup="filterLinks(this.value)"&gt;
       &lt;div class="notif-wrap"&gt;
         &lt;button class="notif-btn" id="notifBtn" onclick="toggleNotif(event)" title="お知らせ通知" aria-label="通知"&gt;
           &lt;svg class="notif-ico" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M6 8a6 6 0 0 1 12 0c0 4.5 1.5 6 2.5 7H3.5C4.5 14 6 12.5 6 8z"/&gt;&lt;path d="M10 21a2 2 0 0 0 4 0"/&gt;&lt;/svg&gt;
@@ -2323,7 +2323,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
           &lt;div id="miniToolsHomeSlot"&gt;&lt;div class="mini-tools" id="miniTools"&gt;
             &lt;div class="mini-tool-card"&gt;
               &lt;h3&gt;📝 クイックメモ&lt;/h3&gt;
-              &lt;textarea id="quickMemo" rows="4" placeholder="ちょっとしたメモをどうぞ。自動で保存されます。"&gt;&lt;/textarea&gt;
+              &lt;textarea id="quickMemo" aria-label="メモ" rows="4" placeholder="ちょっとしたメモをどうぞ。自動で保存されます。"&gt;&lt;/textarea&gt;
               &lt;div class="mini-tool-foot"&gt;&lt;span class="muted" id="quickMemoStatus"&gt;自動保存オン&lt;/span&gt;&lt;button type="button" onclick="clearQuickMemo()"&gt;消去&lt;/button&gt;&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="mini-tool-card"&gt;
@@ -2352,15 +2352,15 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="mini-tool-card"&gt;
               &lt;h3&gt;🧮 割り勘計算&lt;/h3&gt;
               &lt;div class="mini-row"&gt;
-                &lt;input id="wariAmount" type="number" inputmode="numeric" placeholder="合計金額" min="0"&gt;
-                &lt;input id="wariPeople" type="number" inputmode="numeric" placeholder="人数" min="1" value="2"&gt;
+                &lt;input id="wariAmount" aria-label="合計金額" type="number" inputmode="numeric" placeholder="合計金額" min="0"&gt;
+                &lt;input id="wariPeople" aria-label="人数" type="number" inputmode="numeric" placeholder="人数" min="1" value="2"&gt;
               &lt;/div&gt;
               &lt;p class="mini-strong" id="wariResult"&gt;1人あたり —&lt;/p&gt;
               &lt;div class="mini-tool-foot"&gt;&lt;span class="muted"&gt;100円単位で切り上げ表示つき&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" onclick="calcWarikan()"&gt;計算&lt;/button&gt;&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="mini-tool-card"&gt;
               &lt;h3&gt;🎯 ランダム選択ルーレット&lt;/h3&gt;
-              &lt;input id="rouletteItems" type="text" placeholder="候補をカンマ区切りで（例：ラーメン,カレー,寿司）"&gt;
+              &lt;input id="rouletteItems" aria-label="候補の入力" type="text" placeholder="候補をカンマ区切りで（例：ラーメン,カレー,寿司）"&gt;
               &lt;p class="mini-strong" id="rouletteResult"&gt;候補を入れて回してね&lt;/p&gt;
               &lt;div class="mini-tool-foot"&gt;&lt;span class="muted"&gt;迷ったときに&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" onclick="spinRoulette()"&gt;回す&lt;/button&gt;&lt;/div&gt;
             &lt;/div&gt;
@@ -2369,14 +2369,14 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
               &lt;div class="mini-row"&gt;
                 &lt;label class="muted" for="pwLen"&gt;長さ&lt;/label&gt;
                 &lt;input id="pwLen" type="number" min="6" max="40" value="14"&gt;
-                &lt;label class="muted"&gt;&lt;input id="pwSym" type="checkbox" checked&gt; 記号&lt;/label&gt;
+                &lt;label class="muted"&gt;&lt;input id="pwSym" aria-label="記号を含める" type="checkbox" checked&gt; 記号&lt;/label&gt;
               &lt;/div&gt;
               &lt;p class="mini-strong mini-mono" id="pwResult"&gt;押すと生成します&lt;/p&gt;
               &lt;div class="mini-tool-foot"&gt;&lt;button type="button" onclick="copyPassword()"&gt;コピー&lt;/button&gt;&lt;button type="button" class="mini-tool-primary" onclick="genPassword()"&gt;生成&lt;/button&gt;&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="mini-tool-card"&gt;
               &lt;h3&gt;📅 記念日カウント&lt;/h3&gt;
-              &lt;input id="dayTarget" type="date"&gt;
+              &lt;input id="dayTarget" aria-label="目標日" type="date"&gt;
               &lt;p class="mini-strong" id="dayResult"&gt;日付を選ぶと残り日数を表示&lt;/p&gt;
               &lt;div class="mini-tool-foot"&gt;&lt;span class="muted" id="dayNote"&gt;保存されます&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" onclick="calcDays()"&gt;計算&lt;/button&gt;&lt;/div&gt;
             &lt;/div&gt;
@@ -2506,7 +2506,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
           &lt;div class="link-toolbar"&gt;
             &lt;label class="link-search-box" aria-label="リンクを検索"&gt;
               &lt;svg class="link-search-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-3.5-3.5"/&gt;&lt;/svg&gt;
-              &lt;input class="link-search-input" id="linkSearchInput" type="search" placeholder="サイト名・タグ・URLで検索" autocomplete="off" oninput="filterLinks(this.value)"&gt;
+              &lt;input class="link-search-input" id="linkSearchInput" aria-label="サイト名・タグ・URLで検索" type="search" placeholder="サイト名・タグ・URLで検索" autocomplete="off" oninput="filterLinks(this.value)"&gt;
               &lt;button class="link-search-clear" id="linkSearchClear" type="button" onclick="clearLinkSearch()" aria-label="検索をクリア"&gt;×&lt;/button&gt;
             &lt;/label&gt;
             &lt;div class="link-result-count" id="linkResultCount" aria-live="polite"&gt;&lt;/div&gt;
@@ -2538,7 +2538,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;div class="tl-searchrow"&gt;
           &lt;label class="tl-search" aria-label="ツールを検索"&gt;
             &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-3.5-3.5"/&gt;&lt;/svg&gt;
-            &lt;input id="tlSearch" type="search" placeholder="名前・カテゴリ・説明で検索" autocomplete="off"&gt;
+            &lt;input id="tlSearch" aria-label="動画を検索" type="search" placeholder="名前・カテゴリ・説明で検索" autocomplete="off"&gt;
             &lt;kbd&gt;/&lt;/kbd&gt;
           &lt;/label&gt;
         &lt;/div&gt;
@@ -2612,24 +2612,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
-    &lt;!-- X (full screen embed) --&gt;
-    &lt;section id="x-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="X" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
+    
     &lt;!-- gn-math (full screen embed) --&gt;
     &lt;section id="gn-math-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
@@ -2720,24 +2703,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
-    &lt;!-- Twitch (full screen embed) --&gt;
-    &lt;section id="twitch-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="Twitch" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
+    
     &lt;!-- Instagram (full screen embed) --&gt;
     &lt;section id="instagram-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
@@ -2774,24 +2740,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
     &lt;/section&gt;
 
-    &lt;!-- 漫画 (full screen embed) --&gt;
-    &lt;section id="manga-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="漫画" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
+    
     &lt;!-- 寿司打 (full screen embed) --&gt;
     &lt;section id="sushida-page" class="page tl-embed"&gt;
       &lt;div class="tl-load" hidden&gt;
@@ -2909,7 +2858,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;メインカラーを好きな色に変更できます。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;input type="color" id="primary-color-picker" value="#0b5fa5" onchange="changePrimaryColor(this.value)"&gt;
+            &lt;input type="color" id="primary-color-picker" aria-label="テーマカラー" value="#0b5fa5" onchange="changePrimaryColor(this.value)"&gt;
             &lt;button class="btn ghost" onclick="resetPrimaryColor()" style="margin-left:8px"&gt;デフォルトに戻す&lt;/button&gt;
             &lt;/div&gt;
           &lt;/div&gt;
@@ -2941,7 +2890,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;サイト全体の日本語フォントを変更できます。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select id="font-select" onchange="changeFont(this.value)"&gt;
+            &lt;select id="font-select" aria-label="フォント" onchange="changeFont(this.value)"&gt;
               &lt;option value="'Noto Sans JP',sans-serif"&gt;Noto Sans JP（標準・ゴシック）&lt;/option&gt;
               &lt;option value="'M PLUS Rounded 1c',sans-serif"&gt;M PLUS Rounded 1c（丸ゴシック）&lt;/option&gt;
               &lt;option value="'Zen Maru Gothic',sans-serif"&gt;Zen Maru Gothic（やわらか丸ゴ）&lt;/option&gt;
@@ -2962,7 +2911,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
             &lt;span class="muted"&gt;小&lt;/span&gt;
-            &lt;input type="range" min="13" max="20" value="15" oninput="changeFontSize(this.value)"&gt;
+            &lt;input type="range" id="fontSizeRange" aria-label="文字サイズ" min="13" max="20" value="15" oninput="changeFontSize(this.value)"&gt;
             &lt;span class="muted"&gt;大&lt;/span&gt;
             &lt;/div&gt;
           &lt;/div&gt;
@@ -2977,7 +2926,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;サイト背景に模様を表示します。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select onchange="changeBackgroundPattern(this.value)"&gt;
+            &lt;select id="bg-pattern-select" aria-label="背景パターン" onchange="changeBackgroundPattern(this.value)"&gt;
               &lt;option value="none"&gt;なし（無地）&lt;/option&gt;
               &lt;option value="dots"&gt;水玉ドット&lt;/option&gt;
               &lt;option value="grid"&gt;方眼グリッド&lt;/option&gt;
@@ -2990,14 +2939,14 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;お好きな画像やGIFアニメを背景に設定できます。画像は端末内に保存されます（〜3MBまで推奨）。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;input type="file" id="bg-image-input" accept="image/*,image/gif" onchange="onBgImageSelected(event)"&gt;
+            &lt;input type="file" id="bg-image-input" aria-label="背景画像" accept="image/*,image/gif" onchange="onBgImageSelected(event)"&gt;
             &lt;div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"&gt;
               &lt;button class="btn ghost" onclick="clearBgImage()"&gt;背景画像を削除&lt;/button&gt;
-              &lt;label class="sw-label"&gt;&lt;input type="checkbox" class="sw" id="bg-image-fixed" onchange="toggleBgFixed(this.checked)" checked&gt;
+              &lt;label class="sw-label"&gt;&lt;input type="checkbox" class="sw" id="bg-image-fixed" aria-label="背景画像を固定" onchange="toggleBgFixed(this.checked)" checked&gt;
                 スクロールしても固定
               &lt;/label&gt;
               &lt;label class="sw-label"&gt;不透明度
-                &lt;input type="range" id="bg-image-opacity" min="20" max="100" value="100" oninput="changeBgOpacity(this.value)"&gt;
+                &lt;input type="range" id="bg-image-opacity" aria-label="背景画像の不透明度" min="20" max="100" value="100" oninput="changeBgOpacity(this.value)"&gt;
                 &lt;span id="bg-image-opacity-val" class="muted"&gt;100%&lt;/span&gt;
               &lt;/label&gt;
             &lt;/div&gt;
@@ -3015,7 +2964,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;ヘッダー時計を「24時間表示（通常）」または「AM/PM表示」に切り替えます。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select id="clock-format-select" onchange="changeClockFormat(this.value)"&gt;
+            &lt;select id="clock-format-select" aria-label="時計の表示形式" onchange="changeClockFormat(this.value)"&gt;
               &lt;option value="24"&gt;24時間表示（通常タイプ）&lt;/option&gt;
               &lt;option value="ampm"&gt;AM/PM表示（PMタイプ）&lt;/option&gt;
             &lt;/select&gt;
@@ -3027,7 +2976,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;ブラウザタブに表示されるページタイトルとファビコンを別のサイトに偽装します。授業中などにこっそり使いたいときに便利です。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select id="disguise-select" onchange="changeDisguise(this.value)"&gt;
+            &lt;select id="disguise-select" aria-label="偽装モード" onchange="changeDisguise(this.value)"&gt;
               &lt;option value="off"&gt;オフ（通常表示）&lt;/option&gt;
               &lt;option value="google"&gt;Google&lt;/option&gt;
               &lt;option value="gtranslate"&gt;Google 翻訳&lt;/option&gt;
@@ -3046,7 +2995,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;天気予報に使用する地域を選択します。Yahoo!天気リンクにも反映されます。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select id="wxPref" onchange="onWxPrefChange(this.value)"&gt;&lt;option value=""&gt;▼ 都道府県を選択&lt;/option&gt;&lt;/select&gt;
+            &lt;select id="wxPref" aria-label="都道府県" onchange="onWxPrefChange(this.value)"&gt;&lt;option value=""&gt;▼ 都道府県を選択&lt;/option&gt;&lt;/select&gt;
             &lt;/div&gt;
           &lt;/div&gt;
           &lt;div class="setting-row"&gt;
@@ -3055,7 +3004,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;より詳しい予報のため、地域内のエリアを選びます。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select id="wxCity" onchange="onWxCityChange(this.value)"&gt;&lt;option value=""&gt;▼ 地域を選択&lt;/option&gt;&lt;/select&gt;
+            &lt;select id="wxCity" aria-label="市区町村" onchange="onWxCityChange(this.value)"&gt;&lt;option value=""&gt;▼ 地域を選択&lt;/option&gt;&lt;/select&gt;
             &lt;/div&gt;
           &lt;/div&gt;
           &lt;div class="setting-row"&gt;
@@ -3064,7 +3013,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;div class="desc"&gt;例：大阪府 → 東大阪市。警報・注意報はこの市区町村の情報を表示します。&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="setting-control"&gt;
-            &lt;select id="wxTown" onchange="onWxTownChange(this.value)"&gt;&lt;option value=""&gt;▼ 市区町村を選択&lt;/option&gt;&lt;/select&gt;
+            &lt;select id="wxTown" aria-label="町域" onchange="onWxTownChange(this.value)"&gt;&lt;option value=""&gt;▼ 市区町村を選択&lt;/option&gt;&lt;/select&gt;
             &lt;/div&gt;
           &lt;/div&gt;
           &lt;div class="setting-row"&gt;
@@ -6667,7 +6616,7 @@ html body.choco-mode #search-app .viewer-visit-btn{background:linear-gradient(18
   const tools = document.createElement('div');
   tools.id = 'musicTools';
   tools.hidden = true;
-  tools.innerHTML = '&lt;div class="music-toolbar"&gt;&lt;div class="music-sources" role="group" aria-label="音楽の検索先"&gt;&lt;button type="button" data-source="device" aria-pressed="true"&gt;マイ音楽&lt;/button&gt;&lt;button type="button" data-source="online" aria-pressed="false"&gt;曲を探す&lt;/button&gt;&lt;/div&gt;&lt;button type="button" id="addMusicButton" class="music-add"&gt;＋ 音楽を追加&lt;/button&gt;&lt;input type="file" id="musicFiles" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus" multiple hidden&gt;&lt;/div&gt;&lt;p class="music-note"&gt;追加した音楽はこの画面を閉じるまで利用できます。オンラインの曲は試聴のみです。&lt;/p&gt;&lt;p id="musicStatus" class="music-note" role="status" aria-live="polite"&gt;&lt;/p&gt;';
+  tools.innerHTML = '&lt;div class="music-toolbar"&gt;&lt;div class="music-sources" role="group" aria-label="音楽の検索先"&gt;&lt;button type="button" data-source="device" aria-pressed="true"&gt;マイ音楽&lt;/button&gt;&lt;button type="button" data-source="online" aria-pressed="false"&gt;曲を探す&lt;/button&gt;&lt;/div&gt;&lt;button type="button" id="addMusicButton" class="music-add"&gt;＋ 音楽を追加&lt;/button&gt;&lt;input type="file" id="musicFiles" aria-label="音楽ファイル" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus" multiple hidden&gt;&lt;/div&gt;&lt;p class="music-note"&gt;追加した音楽はこの画面を閉じるまで利用できます。オンラインの曲は試聴のみです。&lt;/p&gt;&lt;p id="musicStatus" class="music-note" role="status" aria-live="polite"&gt;&lt;/p&gt;';
   document.getElementById('tabs').after(tools);
   const status = document.getElementById('musicStatus');
   const input = document.getElementById('musicFiles');
@@ -7758,8 +7707,6 @@ body.mch-hist-open #mch-chat{visibility:hidden}
   setTimeout(function(){nkChat('ようこそ！ T で履歴を表示できます')},600);
 })();
 &lt;/script&gt;
-&lt;link rel="stylesheet" href="/minecraft-hud.css"&gt;
-&lt;script src="/minecraft-hud.js"&gt;&lt;/script&gt;
 &lt;style id="winter-snow-season"&gt;
 /* ===== WINTER SNOW (11/25〜1/31) — テーマに依存せず動作 ===== */
 :root{--ws-grain-fill:#f4faff;--ws-grain-shadow:rgba(70,110,150,.22)}
@@ -10453,10 +10400,6 @@ const TL_TOOLS = [
     desc:'TikTok をサイト内で表示', color:'#161823',
     src:'https://zygote.ai.studio/tiktok/',
     icon:'&lt;path d="M9 18V6l10-2v12"/&gt;&lt;circle cx="6" cy="18" r="3"/&gt;&lt;circle cx="16" cy="16" r="3"/&gt;' },
-  { id:'twitch', img:'https://m.media-amazon.com/images/I/21kRx-CJsUL.png', path:'/twitch', name:'Twitch', category:'動画・SNS',
-    desc:'Twitch をサイト内で表示', color:'#6441a5',
-    src:'https://zygote.ai.studio/twitch',
-    icon:'&lt;rect x="4" y="4" width="16" height="13" rx="2"/&gt;&lt;path d="M10 8v4M14 8v4M8 17v3l3-3"/&gt;' },
   { id:'instagram', img:'https://m.media-amazon.com/images/I/71lCSZqftlL.png', path:'/instagram', name:'Instagram', category:'動画・SNS',
     desc:'Instagram をサイト内で表示', color:'#c13584',
     src:'https://zygote.ai.studio/instagram/',
@@ -10466,10 +10409,6 @@ const TL_TOOLS = [
     src:'https://zygote.ai.studio/utopia/',
     icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
 ,
-  { id:'manga', img:'https://upload.wikimedia.org/wikipedia/en/7/7f/Manga_Entertainment.svg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original', path:'/manga', name:'漫画', category:'ブラウザ',
-    desc:'漫画をサイト内で表示', color:'#8a4b2a',
-    src:'https://mangarw-v2-meow.onrender.com/',
-    icon:'&lt;path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/&gt;&lt;path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/&gt;' },
   { id:'sushida', img:'https://game.watch.impress.co.jp/img/gmw/list/1462/007/1.jpg', path:'/sushida', name:'寿司打', category:'ゲーム',
     desc:'寿司打（タイピングゲーム）をサイト内で表示', color:'#d9485f',
     src:'https://happy-deployer-pro.lovable.app/',
@@ -10486,10 +10425,6 @@ const TL_TOOLS = [
     desc:'無料クラウドゲーム（CloudMoon）をサイト内で表示', color:'#1b6fb3',
     src:'https://untitled-7100-1028608754151.us-west1.run.app/cloudmoon/',
     icon:'&lt;path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1 0 8z"/&gt;' },
-  { id:'x', img:'https://pbs.twimg.com/profile_images/2089138181958750208/O8e1UraG_400x400.jpg', path:'/x', name:'X', category:'動画・SNS',
-    desc:'X（旧Twitter）をサイト内で表示', color:'#111418',
-    src:'https://untitled-7100-1028608754151.us-west1.run.app/x/',
-    icon:'&lt;path d="M5 4l14 16M19 4 5 20"/&gt;' },
   { id:'gn-math', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3ZvjWEruP1ngZpIN1X27L-vobzEUZ6IlcY4zwmxXagQ&amp;s', path:'/gn-math', name:'gn-math', category:'ゲーム',
     desc:'gn-math（数学ゲーム）をサイト内で表示', color:'#7c3aed',
     src:'https://gn-ma-th-nkys-in.duckdns.org/',
