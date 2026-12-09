@@ -2145,7 +2145,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 &lt;div class="ticker" id="ticker"&gt;
   &lt;div class="ticker-inner"&gt;
     &lt;span class="ticker-label warn" style="background:#f59e0b"&gt;気象警報&lt;/span&gt;
-    &lt;span class="ticker-label news" id="tickerLabel"&gt;お知らせ・ニュース・地震&lt;/span&gt;
+    &lt;span class="ticker-label news" id="tickerLabel"&gt;地震情報&lt;/span&gt;
     &lt;div class="ticker-track"&gt;&lt;div class="ticker-move" id="tickerMove"&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -2204,7 +2204,6 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;a href="javascript:void(0)" onclick="showPage('links')" class="nav-link" data-page="links"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('ai')" class="nav-link" data-page="ai"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/&gt;&lt;path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/&gt;&lt;/svg&gt;AI&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('games')" class="nav-link" data-page="games"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
-      &lt;a href="javascript:void(0)" onclick="showPage('chats')" class="nav-link" data-page="chats"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/&gt;&lt;/svg&gt;チャット&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('settings')" class="nav-link" data-page="settings"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/&gt;&lt;/svg&gt;設定&lt;/a&gt;
       
       &lt;a href="javascript:void(0)" onclick="showPage('terms')" class="nav-link" data-page="terms"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/&gt;&lt;path d="M14 3v5h5M9 13h6M9 17h4"/&gt;&lt;/svg&gt;利用規約&lt;/a&gt;
@@ -3059,7 +3058,7 @@ function renderTicker(){
   const esc = t =&gt; String(t).replace(/[&amp;&lt;&gt;"]/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;'}[c]));
   const eqParts = (window.__EQ_ITEMS||[]).map(t =&gt; `&lt;span class="ticker-item tk-eq"&gt;🔴 地震 ${esc(t)}&lt;/span&gt;`).join('');
   const nwParts = (window.__NEWS_FEED||[]).map(t =&gt; `&lt;span class="ticker-item tk-news"&gt;📰 ${esc(t)}&lt;/span&gt;`).join('');
-  const cycle = eqParts + newsParts + nwParts;
+  const cycle = eqParts || '&lt;span class="ticker-item"&gt;🔴 地震情報を取得中…&lt;/span&gt;';
   move.innerHTML = cycle + cycle;
 }
 // 地震情報（P2P地震情報API）とニュース（NHK RSS）をティッカーに流す
@@ -7494,9 +7493,9 @@ html body.christmas-mode .gnav{
   function show(){
     var events=onEventsPage();
     var items=liveItems(events);
-    var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','トリプルイベント開催中');
+    var ov=el('div',''); ov.id='nk-double'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','イベント開催中');
     var box=el('div','nd-box'); ov.appendChild(box);
-    box.appendChild(el('div','nd-title','トリプルイベント開催中'));
+    box.appendChild(el('div','nd-title','イベント開催中'));
     box.appendChild(el('div','nd-sub', items.length ? items.length + '件のイベントが期間限定で開催中！' : '現在開催中のイベントはありません'));
     var list=el('div','nd-list');
     items.forEach(function(it){
@@ -8070,6 +8069,36 @@ body.chats-active #nk-chat-open{display:none!important}
   window.nkQuakeStop=function(){ clearInterval(timer); timer=null; };
 })();
 &lt;/script&gt;
+&lt;style id="chats-page-v1"&gt;
+html body #nk-chat.nk-chat-full{background:linear-gradient(180deg,#171920 0%,#0d0e12 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;box-shadow:0 18px 50px -24px rgba(0,0,0,.7)!important;width:100%!important;max-width:none!important;min-width:0!important;height:calc(100vh - 170px)!important;min-height:460px!important;max-height:none!important;padding:0!important;margin:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #nk-chat.nk-chat-full .nkc-head{display:flex!important;align-items:center!important;gap:10px!important;height:auto!important;min-height:0!important;margin:0!important;padding:14px 18px!important;border-bottom:1px solid rgba(255,255,255,.08)!important;background:rgba(255,255,255,.03)!important}
+html body #nk-chat.nk-chat-full .nkc-title{display:inline-flex!important;align-items:center!important;font-size:16px!important;font-weight:800!important;color:#fff!important;text-shadow:none!important;letter-spacing:0!important}
+html body #nk-chat.nk-chat-full .nkc-status{display:block!important;flex:1 1 auto!important;color:#8e97a6!important;font-size:12px!important;text-shadow:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #nk-chat.nk-chat-full .nkc-list{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important;max-width:none!important;padding:18px 22px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important}
+html body #nk-chat.nk-chat-full .nkc-msg{align-self:flex-start!important;max-width:min(78%,640px)!important;box-sizing:border-box!important;background:#22252d!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:14px 14px 14px 4px!important;padding:10px 14px!important;box-shadow:none!important;text-shadow:none!important}
+html body #nk-chat.nk-chat-full .nkc-msg:hover, html body #nk-chat.nk-chat-full .nkc-msg:focus-within{background:#282c36!important;border-color:rgba(255,255,255,.1)!important}
+html body #nk-chat.nk-chat-full .nkc-body{font-size:15px!important;line-height:1.6!important;color:#e8ebf1!important;text-shadow:none!important}
+html body #nk-chat.nk-chat-full .nkc-meta{font-size:11px!important;color:#7d8594!important;text-shadow:none!important;margin-top:4px!important}
+html body #nk-chat.nk-chat-full .nkc-empty{color:#7d8594!important;font-size:14px!important;padding:40px 0!important}
+html body #nk-chat.nk-chat-full .nkc-foot{padding:6px 18px 12px!important;margin:0!important;background:transparent!important;border:0!important}
+html body #nk-chat.nk-chat-full .nkc-row{padding:10px 14px!important;margin:0!important;gap:8px!important;background:#1a1d24!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:none!important}
+html body #nk-chat.nk-chat-full .nkc-text{height:44px!important;padding:10px 14px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;background:#11131a!important;color:#fff!important;font-size:15px!important;text-shadow:none!important}
+html body #nk-chat.nk-chat-full .nkc-text:focus{border-color:#4f8cff!important;box-shadow:0 0 0 3px rgba(79,140,255,.2)!important}
+html body #nk-chat.nk-chat-full .nkc-send{width:auto!important;min-width:72px!important;height:44px!important;padding:0 18px!important;border-radius:12px!important;background:#3b82f6!important;color:#fff!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important}
+html body #nk-chat.nk-chat-full .nkc-send:hover{background:#4f8cff!important}
+@media (max-width:600px){html body #nk-chat.nk-chat-full .nkc-msg{max-width:92%!important}html body #nk-chat.nk-chat-full .nkc-list{padding:12px!important}}
+&lt;/style&gt;
+&lt;style id="v-next-1"&gt;
+/* 左下のチャットログ（Minecraft HUD）を非表示 */
+html body #mch-chat, html body #mch-hist{display:none!important}
+/* ゲーム：カテゴリを左側から上に表示（重複するチップは非表示） */
+html body #games-page .cg-wrap{display:flex!important;flex-direction:column!important;gap:14px!important}
+html body #games-page .cg-side{display:block!important;position:static!important;width:100%!important;box-sizing:border-box!important;padding:10px 12px!important}
+html body #games-page .cg-cats{display:flex!important;flex-wrap:wrap!important;gap:8px!important;overflow:visible!important;padding:0!important;margin:0!important}
+html body #games-page .cg-cats li{display:block!important}
+html body #games-page .cg-chips{display:none!important}
+&lt;/style&gt;
+&lt;style id="v-next-2"&gt;html body #games-page .cg-main{width:100%!important;max-width:none!important;min-width:0!important}html body #games-page .cg-hero{width:100%!important}html body #games-page .cg-hero-card{width:100%!important;max-width:none!important}&lt;/style&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
