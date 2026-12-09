@@ -401,17 +401,15 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     }
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', instagram:'Instagram', utopia:'Utopia', line:'LINE', cloudmoon:'CloudMoon', 'gn-math':'gn-math', backshrooms:'Backshrooms',
+      events:'イベント', links:'リンク集', games:'ゲーム', quake:'地震', chats:'チャット',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約'
     };
     function pageTitle(id){
-      // ツールのアプリ画面はアプリ名だけ、それ以外はサイト名を付ける
-      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'];
+      var APP_PAGES=[];
       var t = PAGE_TITLES[id] || PAGE_TITLES.home;
       return APP_PAGES.indexOf(id) > -1 ? t : t + ' ー 仲良し ~*インスタンス*~ 3 情報ポータル';
     }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -2201,11 +2199,12 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;a href="javascript:void(0)" onclick="showPage('home')" class="nav-link" data-page="home"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M3 10.5 12 3l9 7.5"/&gt;&lt;path d="M5 9.5V21h14V9.5"/&gt;&lt;/svg&gt;ホーム&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('news')" class="nav-link" data-page="news"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M3 11a8 8 0 0 1 16 0v5l2 3H1l2-3v-5Z"/&gt;&lt;path d="M10 21h4"/&gt;&lt;/svg&gt;お知らせ&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('weather')" class="nav-link" data-page="weather"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="8.5" cy="8" r="3.2"/&gt;&lt;path d="M17 19H8a4 4 0 0 1 0-8 5.2 5.2 0 0 1 9.9 1.4A3.4 3.4 0 0 1 17 19Z"/&gt;&lt;/svg&gt;天気&lt;/a&gt;
+      &lt;a href="javascript:void(0)" onclick="showPage('quake')" class="nav-link" data-page="quake"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M2 12h4l2-6 3 12 3-9 2 3h6"/&gt;&lt;/svg&gt;地震&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('events')" class="nav-link" data-page="events"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/&gt;&lt;/svg&gt;イベント&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('links')" class="nav-link" data-page="links"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
-      &lt;a href="javascript:void(0)" onclick="showPage('tools')" class="nav-link" data-page="tools"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.6-.6-2.1z"/&gt;&lt;/svg&gt;ツール&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('ai')" class="nav-link" data-page="ai"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/&gt;&lt;path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/&gt;&lt;/svg&gt;AI&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('games')" class="nav-link" data-page="games"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
+      &lt;a href="javascript:void(0)" onclick="showPage('chats')" class="nav-link" data-page="chats"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/&gt;&lt;/svg&gt;チャット&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('settings')" class="nav-link" data-page="settings"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/&gt;&lt;/svg&gt;設定&lt;/a&gt;
       
       &lt;a href="javascript:void(0)" onclick="showPage('terms')" class="nav-link" data-page="terms"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/&gt;&lt;path d="M14 3v5h5M9 13h6M9 17h4"/&gt;&lt;/svg&gt;利用規約&lt;/a&gt;
@@ -2284,72 +2283,6 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;/a&gt;
       &lt;/aside&gt;
 
-      &lt;div class="section" hidden style="display:none"&gt;
-        &lt;div class="section-head"&gt;&lt;h2&gt;&lt;/h2&gt;&lt;/div&gt;
-        &lt;div class="section-body"&gt;
-          &lt;div id="miniToolsHomeSlot"&gt;&lt;div class="mini-tools" id="miniTools"&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;📝 クイックメモ&lt;/h3&gt;
-              &lt;textarea id="quickMemo" aria-label="メモ" rows="4" placeholder="ちょっとしたメモをどうぞ。自動で保存されます。"&gt;&lt;/textarea&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;span class="muted" id="quickMemoStatus"&gt;自動保存オン&lt;/span&gt;&lt;button type="button" onclick="clearQuickMemo()"&gt;消去&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;🎲 今日のおみくじ&lt;/h3&gt;
-              &lt;p class="omikuji-result" id="omikujiResult"&gt;ボタンを押して今日の運勢をチェック！&lt;/p&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;span class="muted" id="omikujiNote"&gt;1日1回だけ引けます&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" id="omikujiBtn" onclick="drawOmikuji()"&gt;おみくじを引く&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;⏱️ ストップウォッチ&lt;/h3&gt;
-              &lt;p class="sw-display" id="swDisplay"&gt;00:00.0&lt;/p&gt;
-              &lt;div class="mini-tool-foot"&gt;
-                &lt;button type="button" class="mini-tool-primary" id="swToggle" onclick="swToggleRun()"&gt;スタート&lt;/button&gt;
-                &lt;button type="button" onclick="swReset()"&gt;リセット&lt;/button&gt;
-              &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;⏲️ カウントダウンタイマー&lt;/h3&gt;
-              &lt;p class="sw-display" id="tmDisplay"&gt;05:00&lt;/p&gt;
-              &lt;div class="mini-row"&gt;
-                &lt;button type="button" onclick="tmAdd(60)"&gt;+1分&lt;/button&gt;
-                &lt;button type="button" onclick="tmAdd(300)"&gt;+5分&lt;/button&gt;
-                &lt;button type="button" onclick="tmReset()"&gt;リセット&lt;/button&gt;
-              &lt;/div&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;span class="muted" id="tmNote"&gt;時間になるとお知らせします&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" id="tmToggle" onclick="tmToggleRun()"&gt;スタート&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;🧮 割り勘計算&lt;/h3&gt;
-              &lt;div class="mini-row"&gt;
-                &lt;input id="wariAmount" aria-label="合計金額" type="number" inputmode="numeric" placeholder="合計金額" min="0"&gt;
-                &lt;input id="wariPeople" aria-label="人数" type="number" inputmode="numeric" placeholder="人数" min="1" value="2"&gt;
-              &lt;/div&gt;
-              &lt;p class="mini-strong" id="wariResult"&gt;1人あたり —&lt;/p&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;span class="muted"&gt;100円単位で切り上げ表示つき&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" onclick="calcWarikan()"&gt;計算&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;🎯 ランダム選択ルーレット&lt;/h3&gt;
-              &lt;input id="rouletteItems" aria-label="候補の入力" type="text" placeholder="候補をカンマ区切りで（例：ラーメン,カレー,寿司）"&gt;
-              &lt;p class="mini-strong" id="rouletteResult"&gt;候補を入れて回してね&lt;/p&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;span class="muted"&gt;迷ったときに&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" onclick="spinRoulette()"&gt;回す&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;🔐 パスワード生成&lt;/h3&gt;
-              &lt;div class="mini-row"&gt;
-                &lt;label class="muted" for="pwLen"&gt;長さ&lt;/label&gt;
-                &lt;input id="pwLen" type="number" min="6" max="40" value="14"&gt;
-                &lt;label class="muted"&gt;&lt;input id="pwSym" aria-label="記号を含める" type="checkbox" checked&gt; 記号&lt;/label&gt;
-              &lt;/div&gt;
-              &lt;p class="mini-strong mini-mono" id="pwResult"&gt;押すと生成します&lt;/p&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;button type="button" onclick="copyPassword()"&gt;コピー&lt;/button&gt;&lt;button type="button" class="mini-tool-primary" onclick="genPassword()"&gt;生成&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="mini-tool-card"&gt;
-              &lt;h3&gt;📅 記念日カウント&lt;/h3&gt;
-              &lt;input id="dayTarget" aria-label="目標日" type="date"&gt;
-              &lt;p class="mini-strong" id="dayResult"&gt;日付を選ぶと残り日数を表示&lt;/p&gt;
-              &lt;div class="mini-tool-foot"&gt;&lt;span class="muted" id="dayNote"&gt;保存されます&lt;/span&gt;&lt;button type="button" class="mini-tool-primary" onclick="calcDays()"&gt;計算&lt;/button&gt;&lt;/div&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;&lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
 
       &lt;div class="home-grid-2 no-snow" style="grid-template-columns:1fr"&gt;
         &lt;div class="section no-snow"&gt;
@@ -2485,248 +2418,6 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;/div&gt;
     &lt;/section&gt;
 
-    &lt;!-- ツール --&gt;
-    &lt;section id="tools-page" class="page"&gt;
-      &lt;header class="tl-hero"&gt;
-        &lt;div class="tl-hero-copy"&gt;
-          &lt;p class="tl-eyebrow"&gt;NAKAYOSI TOOLBOX&lt;/p&gt;
-          &lt;h1&gt;Tools&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;
-          &lt;p class="tl-hero-desc"&gt;ゲームも、動画も、ブラウザも。&lt;br&gt;使いたいツールをここからすぐに開けます。&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="tl-hero-stat" aria-label="収録ツール数"&gt;
-          &lt;strong id="tlHeroCount"&gt;—&lt;/strong&gt;
-          &lt;span&gt;TOOLS&lt;/span&gt;
-          &lt;small&gt;&lt;i&gt;&lt;/i&gt; いつでもすぐに起動&lt;/small&gt;
-        &lt;/div&gt;
-      &lt;/header&gt;
-      &lt;div class="tl-panel"&gt;
-        &lt;div class="tl-section-label"&gt;&lt;span&gt;クイックアクセス&lt;/span&gt;&lt;small&gt;よく使うツール&lt;/small&gt;&lt;/div&gt;
-        &lt;div class="tl-quick" id="tlQuick"&gt;&lt;/div&gt;
-        &lt;div class="tl-searchrow"&gt;
-          &lt;label class="tl-search" aria-label="ツールを検索"&gt;
-            &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-3.5-3.5"/&gt;&lt;/svg&gt;
-            &lt;input id="tlSearch" aria-label="動画を検索" type="search" placeholder="名前・カテゴリ・説明で検索" autocomplete="off"&gt;
-            &lt;kbd&gt;/&lt;/kbd&gt;
-          &lt;/label&gt;
-        &lt;/div&gt;
-        &lt;div class="tl-bar"&gt;
-          &lt;div class="tl-tabs" id="tlTabs" aria-label="ツールのカテゴリ"&gt;&lt;/div&gt;
-          &lt;div class="tl-recent"&gt;
-            &lt;span&gt;最近利用&lt;/span&gt;
-            &lt;div class="tl-recent-list" id="tlRecent"&gt;&lt;/div&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div class="tl-list-head"&gt;
-          &lt;div&gt;&lt;h2&gt;すべてのツール&lt;/h2&gt;&lt;span id="tlResultCount" aria-live="polite"&gt;&lt;/span&gt;&lt;/div&gt;
-          &lt;span class="tl-list-hint"&gt;カードを選んで起動 &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/span&gt;
-        &lt;/div&gt;
-        &lt;div class="tl-grid" id="tlGrid"&gt;&lt;/div&gt;
-        &lt;p class="tl-empty" id="tlEmpty" hidden&gt;該当するツールがありません&lt;/p&gt;
-      &lt;/div&gt;
-    &lt;/section&gt;
-
-    &lt;!-- youtube bata (full screen embed) --&gt;
-    &lt;section id="youtube-bata-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="youtube bata" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- オセロ (full screen embed) --&gt;
-    &lt;section id="osero-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="オセロ" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- CloudMoon (full screen embed) --&gt;
-    &lt;section id="cloudmoon-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="CloudMoon" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    
-    &lt;!-- gn-math (full screen embed) --&gt;
-    &lt;section id="gn-math-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="gn-math" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- Backshrooms (full screen embed) --&gt;
-    &lt;section id="backshrooms-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="Backshrooms" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- Minecraft (full screen embed) --&gt;
-    &lt;section id="incari-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="マインクラフト(26.2)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- わかめTube Plus (full screen embed) --&gt;
-    &lt;section id="wakame-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="わかめTube Plus" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- TikTok (full screen embed) --&gt;
-    &lt;section id="tiktok-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="TikTok" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    
-    &lt;!-- Instagram (full screen embed) --&gt;
-    &lt;section id="instagram-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="Instagram" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    &lt;!-- Utopia (Proxy) (full screen embed) --&gt;
-    &lt;section id="utopia-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="Utopia (Proxy)" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
-
-    
-
-
-    &lt;!-- LINE (full screen embed) --&gt;
-    &lt;section id="line-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="LINE" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
     &lt;!-- ゲーム (CrazyGames風) --&gt;
     &lt;section id="games-page" class="page"&gt;
       &lt;div class="cg-wrap"&gt;
@@ -2770,6 +2461,31 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 
 
     
+    &lt;section id="quake-page" class="page"&gt;
+      &lt;div class="qk-wrap"&gt;
+        &lt;div class="qk-head"&gt;
+          &lt;h2 class="qk-title"&gt;地震情報 &lt;span class="qk-live"&gt;LIVE&lt;/span&gt;&lt;/h2&gt;
+          &lt;p class="qk-sub" id="qkUpdated"&gt;読み込み中…&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="qk-map" id="qkMap" role="region" aria-label="地震の震源マップ"&gt;&lt;/div&gt;
+        &lt;div class="qk-legend" aria-label="震度の色"&gt;
+          &lt;span class="qk-chip" style="background:#9aa4b2"&gt;1&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#5aa9e6"&gt;2&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#3fbf7f"&gt;3&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#f2d43c;color:#333"&gt;4&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#f5932f"&gt;5弱&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#e8552b"&gt;5強&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#d7263d"&gt;6弱&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#9b1b6a"&gt;6強&lt;/span&gt;
+          &lt;span class="qk-chip" style="background:#5c1a7a"&gt;7&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;p class="qk-note" id="qkStatus"&gt;気象庁の発表データを約1分ごとに自動更新します。&lt;/p&gt;
+        &lt;ul class="qk-list" id="qkList"&gt;&lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section id="chats-page" class="page"&gt;
+      &lt;div class="chats-host" id="chatsHost"&gt;&lt;/div&gt;
+    &lt;/section&gt;
     &lt;section id="settings-page" class="page"&gt;
       &lt;div class="settings-modal-box" role="dialog" aria-modal="true" aria-label="設定"&gt;&lt;button type="button" class="settings-modal-close" onclick="closeSettingsModal()" aria-label="設定を閉じる"&gt;×&lt;/button&gt;&lt;div class="settings-modal-scroll"&gt;
       &lt;div class="settings-hero"&gt;&lt;p class="settings-eyebrow"&gt;SETTINGS&lt;/p&gt;&lt;h1&gt;設定&lt;/h1&gt;&lt;p&gt;変更はすぐに反映され、このブラウザに保存されます。&lt;/p&gt;&lt;div class="settings-search"&gt;&lt;svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="11" cy="11" r="8"/&gt;&lt;path d="m21 21-4.3-4.3"/&gt;&lt;/svg&gt;&lt;input type="search" id="settingsSearch" placeholder="設定を検索（例：フォント、背景）" aria-label="設定を検索" autocomplete="off"&gt;&lt;kbd&gt;/&lt;/kbd&gt;&lt;/div&gt;&lt;/div&gt;
@@ -3228,7 +2944,6 @@ const LINK_CATEGORIES = [
   { title:"イベント集", items: EVENTS.filter(e=&gt;!e.eventsOnly).map(e =&gt; ({ name:e.name+(e.status==='live'?' 【開催中】':' 【終了】'), tag:"EVENT", url:e.url })) },
   { title:"Youtube集", items:[
     { name:"なかよしTube Pro",          tag:"ようつべ",   url:"https://nk3-y-out-ube.hayabo0830.f5.si/" },
-    { name:"Youtube Bata",             tag:"ようつべ",   url:"youtube-bata/" },
     { name:"チョコTube+",               tag:"ようつべ",   url:"https://ccplnkjkpl.onrender.com/" },
     { name:"Wista 1",                  tag:"ようつべ",   url:"https://wista.plgsync.com/" },
     { name:"Wista 2",                  tag:"ようつべ",   url:"https://wista.google.com.linco.cl/" },
@@ -3863,11 +3578,6 @@ function showPage(id){
   });
   document.getElementById('gnav').classList.remove('open');
   window.scrollTo(0,0);
-  try{
-    const tools = document.getElementById('miniTools');
-    const host = document.getElementById('miniToolsHomeSlot');
-    if(tools &amp;&amp; host &amp;&amp; tools.parentElement !== host){ host.appendChild(tools); }
-  }catch(e){}
 }
 
 // 設定（localStorageに保存）
@@ -4591,6 +4301,8 @@ function maybeAskGeoPermission(){
 const _origShowPage = showPage;
 showPage = function(id){
   _origShowPage(id);
+  if(id==='quake'){ if(window.nkQuakeStart) window.nkQuakeStart(); } else if(window.nkQuakeStop) window.nkQuakeStop();
+  if(window.nkChatMountFull) window.nkChatMountFull(id==='chats');
   if(id === 'weather'){ buildWxPrefOptions(); fetchWeather(); fetchWxWarnings(); }
 };
 
@@ -5954,168 +5666,9 @@ body.glass-mode #search-app&gt;footer{background:rgba(5,22,35,.48);backdrop-filt
 @media(max-width:600px){.game-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.game-card{border-radius:15px;padding:6px 6px 8px}.game-card .name{font-size:.78rem}}
 &lt;/style&gt;
 
-&lt;style id="mini-tools-style"&gt;
-.mini-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.mini-tool-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px -22px rgba(0,0,0,.6);transition:transform .18s,box-shadow .18s}
-.mini-tool-card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -20px color-mix(in oklab,var(--primary) 55%,transparent)}
-.mini-tool-card h3{margin:0;font-size:.95rem}
-.mini-tool-card textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:84px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);font:inherit;font-size:.86rem;padding:9px 11px}
-.mini-tool-card textarea:focus{outline:2px solid color-mix(in oklab,var(--primary) 55%,transparent);border-color:var(--primary)}
-.mini-tool-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.mini-tool-foot button{white-space:nowrap;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);font:inherit;font-size:.78rem;font-weight:700;padding:7px 12px;cursor:pointer;transition:border-color .16s,color .16s}
-.mini-tool-foot button:hover{border-color:var(--primary);color:var(--primary)}
-.mini-tool-foot .mini-tool-primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.mini-tool-foot .mini-tool-primary:hover{filter:brightness(1.08);color:#fff}
-.omikuji-result{margin:0;font-size:1.05rem;font-weight:800;min-height:2.6em;display:flex;align-items:center}
-.omikuji-result .om-k{color:var(--primary);font-size:1.35rem;margin-right:6px}
-.sw-display{margin:0;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.mini-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mini-row button{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);font:inherit;font-size:.76rem;font-weight:700;padding:6px 10px;cursor:pointer}
-.mini-row button:hover{border-color:var(--primary);color:var(--primary)}
-.mini-tool-card input[type=text],.mini-tool-card input[type=number],.mini-tool-card input[type=date]{flex:1 1 90px;min-width:0;box-sizing:border-box;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);font:inherit;font-size:.85rem;padding:8px 10px}
-.mini-tool-card input:focus{outline:2px solid color-mix(in oklab,var(--primary) 55%,transparent);border-color:var(--primary)}
-.mini-strong{margin:0;font-size:1.05rem;font-weight:800;min-height:1.6em;word-break:break-all}
-.mini-mono{font-family:'Courier New',monospace;font-size:1rem}
-.mini-tool-card button[disabled]{opacity:.55;cursor:not-allowed}
-/* ホームのミニ機能は横スクロール型 */
-#home-page #miniToolsHomeSlot .mini-tools{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;scrollbar-width:thin}
-#home-page #miniToolsHomeSlot .mini-tools::-webkit-scrollbar{height:6px}
-#home-page #miniToolsHomeSlot .mini-tools::-webkit-scrollbar-track{background:transparent}
-#home-page #miniToolsHomeSlot .mini-tools::-webkit-scrollbar-thumb{background:color-mix(in oklab,var(--primary) 35%,transparent);border-radius:10px}
-#home-page #miniToolsHomeSlot .mini-tool-card{flex:0 0 260px;scroll-snap-align:start;min-height:290px}
-#home-page #miniToolsHomeSlot .mini-tool-card textarea{min-height:74px}
-.mini-tools-lg{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
-.mini-tools-lg .mini-tool-card{padding:22px;gap:14px;border-radius:18px}
-.mini-tools-lg .mini-tool-card h3{font-size:1.15rem}
-.mini-tools-lg .mini-tool-card textarea{min-height:170px;font-size:1rem}
-.mini-tools-lg .mini-tool-card input{font-size:1rem;padding:11px 13px}
-.mini-tools-lg .sw-display{font-size:3rem}
-.mini-tools-lg .omikuji-result{font-size:1.3rem}
-.mini-tools-lg .omikuji-result .om-k{font-size:1.9rem}
-.mini-tools-lg .mini-strong{font-size:1.3rem}
-.mini-tools-lg .mini-tool-foot button{font-size:.9rem;padding:10px 16px}
-&lt;/style&gt;
 
-&lt;script id="mini-tools-script"&gt;
+&lt;script id="site-widgets-script"&gt;
 (function(){
-  // クイックメモ（自動保存）
-  var MEMO_KEY='nakayosi_quick_memo_v1';
-  var memo=document.getElementById('quickMemo'),memoStatus=document.getElementById('quickMemoStatus');
-  if(memo){
-    try{memo.value=localStorage.getItem(MEMO_KEY)||'';}catch(_){}
-    var t=null;
-    memo.addEventListener('input',function(){
-      clearTimeout(t);
-      t=setTimeout(function(){
-        try{localStorage.setItem(MEMO_KEY,memo.value);if(memoStatus)memoStatus.textContent='保存しました '+new Date().toLocaleTimeString('ja-JP');}catch(_){ }
-      },300);
-    });
-  }
-  window.clearQuickMemo=function(){
-    if(!memo)return;
-    memo.value='';
-    try{localStorage.removeItem(MEMO_KEY);}catch(_){}
-    if(memoStatus)memoStatus.textContent='消去しました';
-  };
-  // おみくじ
-  var OMIKUJI=[['大吉','最高の一日！何をやってもうまくいく予感。'],['中吉','良い流れ。新しいことに挑戦してみて。'],['小吉','小さな幸せが見つかる日。'],['吉','安定した運気。いつも通りでOK。'],['末吉','焦らずじっくりいけば好結果。'],['凶','慎重にいこう。休憩も大事。']];
-  var OM_KEY='nakayosi_omikuji_v1';
-  function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-  function showOmikuji(i,drawnToday){
-    var el=document.getElementById('omikujiResult'),btn=document.getElementById('omikujiBtn'),note=document.getElementById('omikujiNote');
-    if(el){var r=OMIKUJI[i];el.innerHTML='&lt;span class="om-k"&gt;'+r[0]+'&lt;/span&gt;&lt;span&gt;'+r[1]+'&lt;/span&gt;';}
-    if(drawnToday){if(btn){btn.disabled=true;btn.textContent='また明日';}if(note)note.textContent='今日はもう引きました';}
-  }
-  function readOm(){try{return JSON.parse(localStorage.getItem(OM_KEY)||'null');}catch(_){return null;}}
-  window.drawOmikuji=function(){
-    var saved=readOm();
-    if(saved&amp;&amp;saved.day===todayKey()){showOmikuji(saved.i,true);return;}
-    var i=Math.floor(Math.random()*OMIKUJI.length);
-    try{localStorage.setItem(OM_KEY,JSON.stringify({day:todayKey(),i:i}));}catch(_){}
-    showOmikuji(i,true);
-  };
-  (function(){var saved=readOm();if(saved&amp;&amp;saved.day===todayKey())showOmikuji(saved.i,true);})();
-
-  // カウントダウンタイマー
-  var tmLeft=300,tmTimer=null,tmEnd=0;
-  function tmFmt(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
-  function tmDraw(){var el=document.getElementById('tmDisplay');if(el)el.textContent=tmFmt(tmTimer?(tmEnd-Date.now())/1000:tmLeft);}
-  function tmStop(label){if(tmTimer){clearInterval(tmTimer);tmTimer=null;}var b=document.getElementById('tmToggle');if(b)b.textContent=label||'スタート';}
-  window.tmAdd=function(sec){if(tmTimer){tmEnd+=sec*1000;}else{tmLeft=Math.max(0,tmLeft+sec);}tmDraw();};
-  window.tmReset=function(){tmStop();tmLeft=300;tmDraw();var n=document.getElementById('tmNote');if(n)n.textContent='時間になるとお知らせします';};
-  window.tmToggleRun=function(){
-    if(tmTimer){tmLeft=Math.max(0,(tmEnd-Date.now())/1000);tmStop();tmDraw();return;}
-    if(tmLeft&lt;=0)tmLeft=300;
-    tmEnd=Date.now()+tmLeft*1000;
-    var b=document.getElementById('tmToggle');if(b)b.textContent='一時停止';
-    tmTimer=setInterval(function(){
-      if(Date.now()&gt;=tmEnd){tmLeft=0;tmStop();tmDraw();var n=document.getElementById('tmNote');if(n)n.textContent='⏰ 時間になりました！';try{alert('⏰ タイマー終了！');}catch(_){}return;}
-      tmDraw();
-    },200);
-    tmDraw();
-  };
-  tmDraw();
-
-  // 割り勘
-  window.calcWarikan=function(){
-    var a=parseFloat((document.getElementById('wariAmount')||{}).value),p=parseInt((document.getElementById('wariPeople')||{}).value,10),el=document.getElementById('wariResult');
-    if(!el)return;
-    if(!(a&gt;0)||!(p&gt;0)){el.textContent='金額と人数を入れてね';return;}
-    var each=a/p,round=Math.ceil(each/100)*100;
-    el.textContent='1人あたり '+Math.round(each).toLocaleString('ja-JP')+'円（切り上げ '+round.toLocaleString('ja-JP')+'円）';
-  };
-
-  // ルーレット
-  window.spinRoulette=function(){
-    var inp=document.getElementById('rouletteItems'),el=document.getElementById('rouletteResult');if(!el)return;
-    var items=((inp&amp;&amp;inp.value)||'').split(/[,、\n]/).map(function(x){return x.trim();}).filter(Boolean);
-    if(!items.length){el.textContent='候補を2つ以上入れてね';return;}
-    var n=0,iv=setInterval(function(){
-      el.textContent=items[Math.floor(Math.random()*items.length)];
-      if(++n&gt;12){clearInterval(iv);el.textContent='👉 '+items[Math.floor(Math.random()*items.length)];}
-    },70);
-  };
-
-  // パスワード生成
-  window.genPassword=function(){
-    var len=Math.min(40,Math.max(6,parseInt((document.getElementById('pwLen')||{}).value,10)||14));
-    var sym=(document.getElementById('pwSym')||{}).checked;
-    var chars='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+(sym?'!@#$%&amp;*?-_=+':'');
-    var out='',arr=null;
-    try{arr=new Uint32Array(len);crypto.getRandomValues(arr);}catch(_){}
-    for(var i=0;i&lt;len;i++){var r=arr?arr[i]:Math.floor(Math.random()*4294967296);out+=chars[r%chars.length];}
-    var el=document.getElementById('pwResult');if(el)el.textContent=out;
-  };
-  window.copyPassword=function(){
-    var el=document.getElementById('pwResult');if(!el)return;
-    try{navigator.clipboard.writeText(el.textContent);el.textContent=el.textContent;}catch(_){}
-  };
-
-  // 記念日カウント
-  var DAY_KEY='nakayosi_dayto_v1';
-  window.calcDays=function(){
-    var inp=document.getElementById('dayTarget'),el=document.getElementById('dayResult');if(!inp||!el)return;
-    if(!inp.value){el.textContent='日付を選んでね';return;}
-    try{localStorage.setItem(DAY_KEY,inp.value);}catch(_){}
-    var t=new Date(inp.value+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
-    var diff=Math.round((t-n)/86400000);
-    el.textContent=diff&gt;0?('あと '+diff+' 日'):(diff===0?'今日です！🎉':(Math.abs(diff)+' 日前でした'));
-  };
-  (function(){var inp=document.getElementById('dayTarget');if(!inp)return;try{var v=localStorage.getItem(DAY_KEY);if(v){inp.value=v;window.calcDays();}}catch(_){}})();
-  // ストップウォッチ
-  var swStart=0,swAcc=0,swTimer=null;
-  function fmt(ms){var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),d=Math.floor(ms%1000/100);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d;}
-  function draw(){var el=document.getElementById('swDisplay');if(el)el.textContent=fmt(swAcc+(swTimer?Date.now()-swStart:0));}
-  window.swToggleRun=function(){
-    var btn=document.getElementById('swToggle');
-    if(swTimer){clearInterval(swTimer);swTimer=null;swAcc+=Date.now()-swStart;if(btn)btn.textContent='スタート';}
-    else{swStart=Date.now();swTimer=setInterval(draw,100);if(btn)btn.textContent='ストップ';}
-    draw();
-  };
-  window.swReset=function(){
-    if(swTimer){clearInterval(swTimer);swTimer=null;}
-    swAcc=0;var btn=document.getElementById('swToggle');if(btn)btn.textContent='スタート';draw();
-  };
   // サイト情報ウィジェット：今日の日付
   (function(){
     var el=document.getElementById('siteToday');if(!el)return;
@@ -8257,6 +7810,7 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
 
   function isOpen(){ return !!panel &amp;&amp; panel.classList.contains('open') &amp;&amp; !panel.classList.contains('closing'); }
   function toggle(force){
+    if(panel &amp;&amp; panel.classList.contains('nk-chat-full')) return;
     var want = (typeof force==='boolean') ? force : !isOpen();
     if(!panel) build();
     clearTimeout(panel.__ct);
@@ -8278,9 +7832,25 @@ html body #nk-chat .nkc-tcnt{flex:none!important;color:#9a9aa2!important;font-si
   }
 
   window.nkChatToggle=function(force){ toggle(typeof force==='boolean'?force:undefined); };
+  window.nkChatMountFull=function(on){
+    if(on){
+      if(!panel) build();
+      var host=document.getElementById('chatsHost'); if(!host) return;
+      clearTimeout(panel.__ct);
+      if(panel.parentNode!==host) host.appendChild(panel);
+      panel.classList.add('nk-chat-full'); panel.classList.remove('closing'); panel.classList.add('open');
+      document.body.classList.remove('mch-hist-open');
+      forceBottom=true; refresh();
+      clearInterval(timer); timer=setInterval(function(){ if(!document.hidden) refresh(); },12000);
+    } else if(panel &amp;&amp; panel.classList.contains('nk-chat-full')){
+      clearInterval(timer); timer=null;
+      panel.classList.remove('nk-chat-full','open','closing');
+      document.body.appendChild(panel);
+    }
+  };
   window.nkIsTyping=function(e){ var t=e.target; return !!t &amp;&amp; (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || !!t.isContentEditable); };
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' &amp;&amp; isOpen()) toggle(false); });
-  document.addEventListener('pointerdown',function(e){ if(!isOpen()) return; if(panel.contains(e.target)) return; if(e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest('#nk-chat-open')) return; toggle(false); },true);
+  document.addEventListener('pointerdown',function(e){ if(!isOpen()) return; if(panel.classList.contains('nk-chat-full')) return; if(panel.contains(e.target)) return; if(e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest('#nk-chat-open')) return; toggle(false); },true);
   var openBtn=document.createElement('button');
   openBtn.id='nk-chat-open'; openBtn.type='button'; openBtn.title='チャット (T)'; openBtn.setAttribute('aria-label','チャットを開く');
   openBtn.appendChild(svgIcon(['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z']));
@@ -8341,649 +7911,6 @@ function closeSettingsModal(){ document.body.classList.remove('settings-open'); 
 document.addEventListener('keydown',function(e){ if(e.key==='Escape' &amp;&amp; document.body.classList.contains('settings-open')) closeSettingsModal(); });
 document.addEventListener('click',function(e){ if(e.target &amp;&amp; e.target.id==='settings-page' &amp;&amp; document.body.classList.contains('settings-open')) closeSettingsModal(); });
 &lt;/script&gt;
-&lt;style id="tools-style"&gt;
-body.tools-active &gt; .wrap{grid-template-columns:minmax(0,1fr) !important;max-width:1280px}
-body.tools-active &gt; .wrap &gt; .aside{display:none !important}
-body.tools-active #nk-double{display:none !important}
-#tools-page{color:#e8eaf0}
-.tl-panel{background:#16181d;border:1px solid #2a2d35;border-radius:14px;padding:14px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.tl-search{display:flex;align-items:center;gap:10px;background:#1d2026;border:1px solid #33373f;border-radius:10px;padding:0 12px;height:44px;cursor:text}
-.tl-search:focus-within{border-color:#4a8cff;box-shadow:0 0 0 3px rgba(74,140,255,.18)}
-.tl-search svg{width:18px;height:18px;flex:none;stroke:#8b909a;fill:none;stroke-width:2;stroke-linecap:round}
-.tl-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e8eaf0;font-size:.92rem}
-.tl-search input::placeholder{color:#7b808a}
-.tl-search kbd{font-size:.72rem;color:#8b909a;border:1px solid #3a3e47;border-radius:5px;padding:2px 7px;font-family:inherit}
-.tl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:12px 0 14px}
-.tl-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tl-tab{border:1px solid #33373f;background:transparent;color:#aeb3bd;border-radius:999px;padding:7px 14px;font-size:.84rem;cursor:pointer;font-family:inherit}
-.tl-tab:hover{border-color:#4a8cff;color:#fff}
-.tl-tab.on{background:#2f6fe0;border-color:#2f6fe0;color:#fff}
-.tl-recent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#8b909a;font-size:.8rem}
-.tl-recent-list{display:flex;flex-wrap:wrap;gap:6px}
-.tl-chip{border:1px solid #33373f;background:#1d2026;color:#d5d9e0;border-radius:8px;padding:6px 10px;font-size:.8rem;cursor:pointer;font-family:inherit}
-.tl-chip:hover{border-color:#4a8cff}
-.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.tl-card{position:relative;background:#1d2026;border:1px solid #2e3239;border-radius:10px;transition:border-color .15s,transform .15s}
-.tl-card:hover{border-color:#4a8cff;transform:translateY(-1px)}
-.tl-open{display:block;padding:12px 12px 10px;color:inherit;text-decoration:none;cursor:pointer}
-.tl-head{display:flex;align-items:center;gap:10px;min-width:0}
-.tl-ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none}
-.tl-ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tl-titles{min-width:0;display:flex;flex-direction:column;gap:4px}
-.tl-titles h3{margin:0;font-size:.95rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-cat{align-self:flex-start;font-size:.68rem;color:#c9ced8;background:#2a2e36;border-radius:5px;padding:2px 6px}
-.tl-path{display:inline-block;margin-top:10px;font-size:.74rem;color:#9aa1ac;background:#23272f;border-radius:5px;padding:2px 7px;font-family:ui-monospace,Menlo,monospace}
-.tl-desc{margin:8px 0 0;font-size:.76rem;color:#8b909a;line-height:1.45;min-height:2.2em}
-.tl-stats{margin-top:8px;font-size:.74rem;color:#8b909a;display:flex;justify-content:flex-end}
-.tl-star{position:absolute;top:6px;right:6px;background:none;border:0;color:#5c626d;font-size:1.05rem;cursor:pointer;line-height:1;padding:4px;font-family:inherit}
-.tl-star:hover{color:#c9ced8}
-.tl-star.on{color:#f5c542}
-.tl-empty{color:#8b909a;text-align:center;padding:30px 0;margin:0}
-
-/* ツールアプリ中はチャットボタンを右上に */
-body.tools-app #nk-chat-open{top:14px!important;bottom:auto!important;left:auto!important;right:14px!important}
-body.tools-app #nk-chat{top:64px!important;bottom:auto!important;left:auto!important;right:14px!important}
-/* full-screen embed pages */
-.tl-embed.active{position:fixed;inset:0;z-index:100000;margin:0;background:#000;animation:none}
-.tl-bata-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-.tl-load{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#000;transition:opacity .4s}
-.tl-load[hidden]{display:none}
-.tl-load.done{opacity:0;pointer-events:none}
-.tl-ring{position:relative;width:132px;height:132px}
-.tl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.tl-ring-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:8}
-.tl-ring-fg{fill:none;stroke:#4ea3ff;stroke-width:8;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .15s linear}
-.tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:1.6rem;font-weight:800;color:#fff!important;text-shadow:none!important;-webkit-font-smoothing:auto;font-variant-numeric:tabular-nums}
-.tl-hub{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:100001;border:0;border-radius:999px;padding:11px 18px;background:#2f6fe0;color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
-.tl-hub:hover{filter:brightness(1.08)}
-/* ===== アニメーション・ぼかし（レイアウトは変えない） ===== */
-@keyframes tlRise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes tlFade{from{opacity:0}to{opacity:1}}
-@keyframes tlPanelIn{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes tlPop{0%{transform:scale(.6)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
-@keyframes tlGlow{0%,100%{box-shadow:0 0 0 3px rgba(74,140,255,.16)}50%{box-shadow:0 0 0 6px rgba(74,140,255,.06)}}
-@keyframes tlAura{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-@keyframes tlRingGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(78,163,255,.35))}50%{filter:drop-shadow(0 0 14px rgba(78,163,255,.85))}}
-@keyframes tlHubIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-@keyframes tlPulse{0%,100%{opacity:1}50%{opacity:.7}}
-
-/* 背景のぼかし（ガラス調） */
-#tools-page .tl-panel{background:rgba(22,24,29,.74);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
-#tools-page .tl-card{background:rgba(29,32,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s ease,transform .2s ease,box-shadow .25s ease}
-#tools-page .tl-card:hover{box-shadow:0 12px 30px -14px rgba(74,140,255,.55)}
-#tools-page .tl-ico{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-#tools-page .tl-card:hover .tl-ico{transform:scale(1.08) rotate(-4deg)}
-#tools-page .tl-tab,#tools-page .tl-chip{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
-#tools-page .tl-tab:active,#tools-page .tl-chip:active{transform:scale(.96)}
-#tools-page .tl-search{transition:border-color .2s ease,box-shadow .2s ease}
-#tools-page .tl-search:focus-within{animation:none}
-#tools-page .tl-star{transition:color .2s ease,transform .15s ease}
-#tools-page .tl-star:active{transform:scale(.85)}
-#tools-page .tl-star.tl-pop{animation:tlPop .4s cubic-bezier(.3,1.5,.5,1)}
-
-/* 出現アニメーション */
-#tools-page.active .tl-panel{animation:tlPanelIn .5s cubic-bezier(.2,.8,.2,1) both}
-.tl-grid.tl-intro .tl-card{animation:tlRise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
-
-/* 埋め込みページ */
-.tl-embed.active .tl-bata-frame{animation:tlFade .6s ease both}
-.tl-embed.active .tl-hub{animation:tlHubIn .5s cubic-bezier(.2,.8,.2,1) both .25s}
-.tl-hub{transition:transform .15s ease,filter .15s ease}
-.tl-hub:active{transform:scale(.96)}
-.tl-hub:hover{transform:translateY(-2px)}
-.tl-load{background:radial-gradient(circle at 50% 50%,#1d2a66 0%,#080a14 55%,#000 100%);background-size:200% 200%;animation:none}
-.tl-ring{animation:none}
-.tl-pct{animation:none}
-.tl-ring-fg{transition:stroke-dashoffset .2s linear,stroke .4s ease}
-
-@media (prefers-reduced-motion: reduce){
-  #tools-page *,.tl-embed *,.tl-hub,.tl-load{animation:none!important;transition:none!important}
-}
-/* ===== ライトテーマ（サイトの表示切替 body:not(.dark-mode) に連動） ===== */
-body:not(.dark-mode) #tools-page{color:#1d2330}
-body:not(.dark-mode) #tools-page .tl-panel{background:rgba(255,255,255,.82);border-color:#dde2ea;box-shadow:0 10px 30px rgba(31,45,74,.10)}
-body:not(.dark-mode) #tools-page .tl-search{background:#f3f5f8;border-color:#d5dbe4}
-body:not(.dark-mode) #tools-page .tl-search input{color:#1d2330}
-body:not(.dark-mode) #tools-page .tl-search input::placeholder{color:#8a93a3}
-body:not(.dark-mode) #tools-page .tl-search svg{stroke:#6b7585}
-body:not(.dark-mode) #tools-page .tl-search kbd{color:#6b7585;border-color:#cfd5de}
-body:not(.dark-mode) #tools-page .tl-tab{border-color:#d5dbe4;color:#4a5365;background:#fff}
-body:not(.dark-mode) #tools-page .tl-tab:hover{border-color:#4a8cff;color:#1d2330}
-body:not(.dark-mode) #tools-page .tl-tab.on{background:#2f6fe0;border-color:#2f6fe0;color:#fff}
-body:not(.dark-mode) #tools-page .tl-recent{color:#6b7585}
-body:not(.dark-mode) #tools-page .tl-chip{border-color:#d5dbe4;background:#fff;color:#2a3240}
-body:not(.dark-mode) #tools-page .tl-card{background:rgba(255,255,255,.9);border-color:#dde2ea}
-body:not(.dark-mode) #tools-page .tl-card:hover{border-color:#4a8cff;box-shadow:0 12px 28px -14px rgba(47,111,224,.45)}
-body:not(.dark-mode) #tools-page .tl-titles h3{color:#1d2330}
-body:not(.dark-mode) #tools-page .tl-cat{background:#eef1f6;color:#4a5365}
-body:not(.dark-mode) #tools-page .tl-path{background:#eef1f6;color:#5a6375}
-body:not(.dark-mode) #tools-page .tl-desc{color:#6b7585}
-body:not(.dark-mode) #tools-page .tl-stats{color:#6b7585}
-body:not(.dark-mode) #tools-page .tl-star{color:#b6bcc7}
-body:not(.dark-mode) #tools-page .tl-star:hover{color:#6b7585}
-body:not(.dark-mode) #tools-page .tl-star.on{color:#f5b400}
-body:not(.dark-mode) #tools-page .tl-empty{color:#6b7585}
-body:not(.dark-mode) .tl-embed.active{background:#f4f7fc}
-body:not(.dark-mode) .tl-load{background:radial-gradient(circle at 50% 50%,#ffffff 0%,#e9eef9 60%,#dfe7f6 100%);background-size:200% 200%}
-body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.12)}
-body:not(.dark-mode) .tl-ring-fg{stroke:#2f6fe0}
-body:not(.dark-mode) .tl-pct{color:#1d2330}
-body:not(.dark-mode) .tl-hub{background:#2f6fe0;color:#fff}
-
-/* ===== 読み込み画面（ゲージ・％・ラベル） ===== */
-@keyframes tlSpin{to{transform:rotate(360deg)}}
-@keyframes tlPctIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes tlLabel{0%,100%{opacity:.45}50%{opacity:1}}
-.tl-loader{display:flex;flex-direction:column;align-items:center;gap:28px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
-.tl-load.done .tl-loader{transform:scale(.9);opacity:0}
-.tl-ring-wrap{position:relative;width:184px;height:184px}
-.tl-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible;display:block}
-.tl-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
-.tl-ring-fg{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;filter:drop-shadow(0 0 6px rgba(120,160,255,.55));transition:none}
-.tl-ring-dot{fill:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
-.tl-orbit{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(127,170,255,.32);animation:none}
-.tl-orbit::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#7fb0ff;box-shadow:0 0 10px #7fb0ff}
-.tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:2.5rem;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(120,160,255,.5);animation:tlPctIn .5s cubic-bezier(.2,.8,.2,1) both}
-.tl-load-label{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.42em;color:rgba(255,255,255,.7);text-indent:.42em;animation:none}
-@media (max-width:480px){.tl-ring-wrap{width:150px;height:150px}.tl-pct{font-size:2rem}}
-/* ライト */
-body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.1)}
-body:not(.dark-mode) .tl-ring-dot{fill:#1d2330;filter:drop-shadow(0 0 4px rgba(47,111,224,.5))}
-body:not(.dark-mode) .tl-ring-fg{filter:drop-shadow(0 0 5px rgba(47,111,224,.35))}
-body:not(.dark-mode) .tl-orbit{border-color:rgba(47,111,224,.28)}
-body:not(.dark-mode) .tl-pct,body:not(.dark-mode) .tl-embed .tl-pct{color:#1d2330!important;text-shadow:0 0 18px rgba(47,111,224,.25)}
-.tl-embed .tl-pct{color:#fff}
-body:not(.dark-mode) .tl-load-label{color:#4a5365}
-@media (prefers-reduced-motion: reduce){ .tl-orbit,.tl-load-label,.tl-pct{animation:none!important} }
-/* ===== ツール一覧（参考画像に合わせた配置） ===== */
-.tl-searchrow{display:flex;align-items:center;gap:10px;margin-bottom:0}
-.tl-searchrow .tl-search{flex:1;min-width:0}
-.tl-quick{display:flex;gap:8px;flex:none}
-.tl-quick-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;border:1px solid #33373f;background:#1d2026;color:#e8eaf0;font-size:.84rem;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit;transition:border-color .2s ease,transform .15s ease}
-.tl-quick-btn:hover{border-color:#4a8cff}
-.tl-quick-btn:active{transform:scale(.97)}
-.tl-quick-ico{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none}
-.tl-quick-ico svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tl-bar{margin:14px 0 16px}
-.tl-recent span:first-child{display:inline-flex;align-items:center;gap:6px}
-.tl-chip{border-radius:6px;padding:6px 12px}
-.tl-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.tl-open{padding:12px 12px 10px}
-.tl-head{padding-right:22px}
-.tl-ico{width:36px;height:36px;border-radius:9px}
-.tl-titles h3{font-size:.98rem}
-.tl-cat{font-size:.68rem;border-radius:4px;padding:2px 7px}
-.tl-star{top:8px;right:8px}
-.tl-row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-.tl-row2 .tl-desc{margin:0;min-height:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.76rem}
-.tl-path{margin-top:0;flex:none;border:1px solid #2e3239;background:transparent;color:#9aa1ac;font-size:.72rem;padding:2px 7px;border-radius:6px}
-.tl-row3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:.73rem;color:#8b909a}
-.tl-kind{display:inline-flex;align-items:center;gap:6px}
-.tl-kind i{width:7px;height:7px;border-radius:50%;background:#5c626d;display:inline-block}
-@media (max-width:720px){
-  .tl-searchrow{flex-wrap:wrap}
-  .tl-searchrow .tl-search{flex-basis:100%}
-  .tl-quick{width:100%;overflow-x:auto;padding-bottom:2px}
-}
-body:not(.dark-mode) #tools-page .tl-quick-btn{background:#fff;border-color:#d5dbe4;color:#1d2330}
-body:not(.dark-mode) #tools-page .tl-quick-btn:hover{border-color:#4a8cff}
-body:not(.dark-mode) #tools-page .tl-path{border-color:#d5dbe4;background:transparent;color:#5a6375}
-body:not(.dark-mode) #tools-page .tl-row3{color:#6b7585}
-body:not(.dark-mode) #tools-page .tl-kind i{background:#b6bcc7}
-/* ===== 読み込み画面（シンプル） ===== */
-.tl-load{background:#000;animation:none}
-.tl-loader{gap:0}
-.tl-ring-wrap{width:120px;height:120px}
-.tl-ring-track{stroke:rgba(255,255,255,.12);stroke-width:3}
-.tl-ring-fg{stroke:#e8eaf0;stroke-width:3;stroke-linecap:round;filter:none;transition:none}
-.tl-pct{font-size:1.5rem;font-weight:600;letter-spacing:0;text-shadow:none;animation:none;color:#e8eaf0!important}
-@media (max-width:480px){.tl-ring-wrap{width:96px;height:96px}.tl-pct{font-size:1.25rem}}
-body:not(.dark-mode) .tl-load{background:#f4f7fc}
-body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.12)}
-body:not(.dark-mode) .tl-ring-fg{stroke:#1d2330}
-body:not(.dark-mode) .tl-embed .tl-pct{color:#1d2330!important}
-&lt;/style&gt;
-
-    &lt;style id="tools-panel-v3"&gt;
-body #tools-page .tl-panel{background:#141519 !important;border:1px solid #2a2c33 !important;border-radius:16px !important;padding:22px 22px 24px !important;box-shadow:0 14px 40px rgba(0,0,0,.22) !important}
-body #tools-page .tl-searchrow{display:flex !important;align-items:center !important;gap:12px !important;flex-wrap:wrap !important;margin-bottom:18px !important}
-body #tools-page .tl-search{flex:1 1 320px !important;height:52px !important;background:#1c1d22 !important;border:1px solid #33363e !important;border-radius:12px !important;padding:0 16px !important;gap:12px !important}
-body #tools-page .tl-search input{font-size:.95rem !important;color:#e8eaf0 !important}
-body #tools-page .tl-search kbd{border-radius:6px !important;padding:2px 7px !important;background:#26292f !important;border:1px solid #3a3d46 !important;color:#9aa0ab !important}
-body #tools-page .tl-quick{display:flex !important;gap:10px !important;flex-wrap:wrap !important}
-body #tools-page .tl-quick-btn{height:52px !important;padding:0 18px !important;border:1px solid #33363e !important;background:#1c1d22 !important;border-radius:12px !important;color:#e8eaf0 !important;font-weight:700 !important;font-size:.92rem !important;display:inline-flex !important;align-items:center !important;gap:10px !important;cursor:pointer !important;font-family:inherit !important;white-space:nowrap !important}
-body #tools-page .tl-quick-btn:hover{border-color:#4a8cff !important;background:#22252c !important}
-body #tools-page .tl-quick-ico{width:26px !important;height:26px !important;border-radius:7px !important;display:grid !important;place-items:center !important}
-body #tools-page .tl-quick-ico svg{width:16px !important;height:16px !important;stroke:#fff !important;fill:none !important;stroke-width:2 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
-body #tools-page .tl-bar{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:14px !important;flex-wrap:wrap !important;margin-bottom:18px !important}
-body #tools-page .tl-tabs{display:flex !important;flex-wrap:wrap !important;gap:8px !important}
-body #tools-page .tl-tab{height:38px !important;padding:0 16px !important;border:1px solid #3a3d46 !important;background:transparent !important;color:#d5d9e0 !important;border-radius:999px !important;font-size:.88rem !important;font-weight:600 !important;cursor:pointer !important;font-family:inherit !important}
-body #tools-page .tl-tab:hover{border-color:#4a8cff !important;color:#fff !important}
-body #tools-page .tl-tab.on{background:#2563eb !important;border-color:#2563eb !important;color:#fff !important}
-body #tools-page .tl-recent{color:#9aa0ab !important;font-size:.85rem !important;gap:10px !important}
-body #tools-page .tl-recent-list{gap:8px !important}
-body #tools-page .tl-chip{height:34px !important;padding:0 14px !important;border-radius:999px !important;border:1px solid #3a3d46 !important;background:transparent !important;color:#e8eaf0 !important;font-weight:600 !important;font-size:.84rem !important}
-body #tools-page .tl-chip:hover{border-color:#4a8cff !important}
-body #tools-page .tl-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:16px !important}
-body #tools-page .tl-card{background:#1c1d22 !important;border:1px solid #2c2f37 !important;border-radius:14px !important;box-shadow:none !important}
-body #tools-page .tl-card:hover{border-color:#4a8cff !important;transform:translateY(-2px) !important;box-shadow:0 12px 28px -14px rgba(74,140,255,.55) !important}
-body #tools-page .tl-open,body #tools-page .tl-open:hover,body #tools-page .tl-open *{text-decoration:none !important}
-body #tools-page .tl-open{padding:16px 16px 14px !important}
-body #tools-page .tl-head{align-items:flex-start !important;gap:12px !important}
-body #tools-page .tl-ico{width:44px !important;height:44px !important;border-radius:11px !important}
-body #tools-page .tl-ico svg{width:22px !important;height:22px !important}
-body #tools-page .tl-titles{gap:6px !important;min-width:0 !important;padding-right:22px !important}
-body #tools-page .tl-titles h3{font-size:.95rem !important;line-height:1.3 !important;font-weight:700 !important;white-space:normal !important;overflow:hidden !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow-wrap:anywhere !important;color:#fff !important}
-body #tools-page .tl-cat{align-self:flex-start !important;font-size:.72rem !important;color:#c3c8d1 !important;background:#2a2d35 !important;border-radius:6px !important;padding:2px 8px !important}
-body #tools-page .tl-row2{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:10px !important;margin-top:14px !important}
-body #tools-page .tl-desc{font-size:.8rem !important;color:#9aa0ab !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;min-width:0 !important}
-body #tools-page .tl-path{flex:none !important;font-family:ui-monospace,Menlo,Consolas,monospace !important;font-size:.72rem !important;color:#c3c8d1 !important;background:#262a31 !important;border:1px solid #34383f !important;border-radius:6px !important;padding:2px 7px !important}
-body #tools-page .tl-row3{display:flex !important;justify-content:space-between !important;align-items:center !important;margin-top:14px !important;padding-top:12px !important;border-top:1px solid #2a2d35 !important;font-size:.8rem !important;color:#9aa0ab !important}
-body #tools-page .tl-kind{display:inline-flex !important;align-items:center !important;gap:7px !important}
-body #tools-page .tl-kind i{width:7px !important;height:7px !important;border-radius:50% !important;background:#6b7180 !important;display:inline-block !important}
-body #tools-page .tl-star{top:14px !important;right:14px !important;font-size:1.15rem !important;color:#5c626d !important;padding:2px !important}
-body #tools-page .tl-star:hover{color:#c9ced8 !important}
-body #tools-page .tl-star.on{color:#4a8cff !important}
-@media(max-width:1100px){
-body #tools-page .tl-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
-}
-@media(max-width:760px){
-body #tools-page .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
-body #tools-page .tl-panel{padding:16px !important}
-body #tools-page .tl-quick-btn{padding:0 12px !important;font-size:.84rem !important}
-}
-@media(max-width:440px){
-body #tools-page .tl-grid{grid-template-columns:1fr !important}
-body #tools-page .tl-search{flex-basis:100% !important}
-}
-&lt;/style&gt;
-
-    &lt;style id="tools-dark-surface-v1"&gt;
-      /* ダークモード：黒い背景と区別できるよう、パネルとカードを一段明るい紺系グレーにする */
-      body.dark-mode #tools-page .tl-panel{background:#1f2431!important;border-color:#3a4150!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
-      body.dark-mode #tools-page .tl-search,body.dark-mode #tools-page .tl-quick-btn{background:#2a303d!important;border-color:#434b5c!important}
-      body.dark-mode #tools-page .tl-card{background:#283042!important;border-color:#3d4659!important}
-      body.dark-mode #tools-page .tl-card:hover{background:#2e3749!important}
-      body.dark-mode #tools-page .tl-cat{background:#353d4f!important;color:#dfe4ee!important}
-      body.dark-mode #tools-page .tl-path{background:#333b4d!important;border-color:#4a5366!important;color:#dfe4ee!important}
-      body.dark-mode #tools-page .tl-row3{border-top-color:#3d4659!important}
-      body.dark-mode #tools-page .tl-tab{border-color:#4a5366!important}
-      body.dark-mode #tools-page .tl-chip{border-color:#4a5366!important}
-    &lt;/style&gt;
-    &lt;style id="tools-icon-img-v1"&gt;
-      body #tools-page .tl-ico,body #tools-page .tl-quick-ico{position:relative;overflow:hidden}
-      body #tools-page .tl-ico img,body #tools-page .tl-quick-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
-    &lt;/style&gt;
-
-    &lt;style id="ui-tweaks-v1"&gt;
-      .tl-hub,.tl-hub:hover{background:rgba(0,0,0,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 8px 22px rgba(0,0,0,.4)!important}
-      body.tools-active .ws-surf-snow,body.tools-active .ws-ball,body.tools-active #ws-plow{display:none!important}
-    &lt;/style&gt;
-
-    &lt;style id="tools-loading-v1"&gt;
-      body .tl-load-label{margin-top:16px!important;font-size:.95rem!important;font-weight:700!important;letter-spacing:.12em!important;text-indent:0!important;opacity:1!important;animation:none!important}
-      body:not(.dark-mode) .tl-load-label{color:#1d2330!important}
-      body.dark-mode .tl-load-label{color:#f1f4fa!important}
-    &lt;/style&gt;
-    &lt;style id="tools-polish-v4"&gt;
-      /* ツール一覧を、探しやすさと起動のしやすさを優先したダッシュボードに整える */
-      body #tools-page{
-        --tl-accent:oklch(0.72 0.17 250);
-        --tl-accent-strong:oklch(0.62 0.2 258);
-        --tl-panel:oklch(0.21 0.025 264 / .92);
-        --tl-surface:oklch(0.25 0.028 264 / .94);
-        --tl-surface-hover:oklch(0.29 0.035 264);
-        --tl-field:oklch(0.18 0.022 264 / .9);
-        --tl-border:oklch(0.42 0.035 264 / .72);
-        --tl-text:oklch(0.96 0.01 250);
-        --tl-muted:oklch(0.73 0.025 260);
-        --tl-subtle:oklch(0.31 0.03 264);
-        --tl-shadow:oklch(0.08 0.03 265 / .38);
-        color:var(--tl-text)!important;
-        font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;
-        isolation:isolate;
-      }
-      body:not(.dark-mode) #tools-page{
-        --tl-accent:oklch(0.55 0.2 258);
-        --tl-accent-strong:oklch(0.48 0.21 260);
-        --tl-panel:oklch(0.99 0.008 250 / .94);
-        --tl-surface:oklch(1 0 0 / .96);
-        --tl-surface-hover:oklch(0.975 0.018 255);
-        --tl-field:oklch(0.97 0.012 255);
-        --tl-border:oklch(0.87 0.025 255);
-        --tl-text:oklch(0.25 0.04 265);
-        --tl-muted:oklch(0.5 0.035 260);
-        --tl-subtle:oklch(0.94 0.018 255);
-        --tl-shadow:oklch(0.3 0.05 265 / .14);
-      }
-      body #tools-page .tl-hero{
-        position:relative;
-        display:grid;
-        grid-template-columns:minmax(0,1fr) auto;
-        align-items:center;
-        gap:28px;
-        min-height:218px;
-        margin-bottom:18px;
-        padding:34px 38px;
-        overflow:hidden;
-        border:1px solid var(--tl-border);
-        border-radius:24px;
-        background:
-          radial-gradient(circle at 84% 20%,color-mix(in oklch,var(--tl-accent) 24%,transparent),transparent 36%),
-          linear-gradient(125deg,color-mix(in oklch,var(--tl-panel) 96%,var(--tl-accent)),var(--tl-panel));
-        box-shadow:0 22px 54px -28px var(--tl-shadow);
-      }
-      body #tools-page .tl-hero::before{
-        content:"";
-        position:absolute;
-        inset:0;
-        pointer-events:none;
-        opacity:.2;
-        background-image:linear-gradient(var(--tl-border) 1px,transparent 1px),linear-gradient(90deg,var(--tl-border) 1px,transparent 1px);
-        background-size:32px 32px;
-        mask-image:linear-gradient(90deg,transparent,black);
-      }
-      body #tools-page .tl-hero::after{
-        content:"";
-        position:absolute;
-        width:170px;
-        height:170px;
-        right:-48px;
-        bottom:-94px;
-        border:30px solid color-mix(in oklch,var(--tl-accent) 20%,transparent);
-        border-radius:50%;
-        pointer-events:none;
-      }
-      body #tools-page .tl-hero-copy,body #tools-page .tl-hero-stat{position:relative;z-index:1}
-      body #tools-page .tl-eyebrow{margin:0 0 8px;color:var(--tl-accent);font-size:.7rem;font-weight:800;letter-spacing:.22em}
-      body #tools-page .tl-hero h1{margin:0;color:var(--tl-text);font-size:clamp(3rem,6vw,4.8rem);font-weight:800;line-height:1;letter-spacing:-.065em}
-      body #tools-page .tl-hero h1 span{color:var(--tl-accent)}
-      body #tools-page .tl-hero-desc{margin:16px 0 0;color:var(--tl-muted);font-size:.9rem;line-height:1.8}
-      body #tools-page .tl-hero-stat{display:flex;flex-direction:column;align-items:flex-end;min-width:150px;padding-right:12px}
-      body #tools-page .tl-hero-stat strong{color:var(--tl-text);font-size:4rem;font-weight:800;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-      body #tools-page .tl-hero-stat &gt; span{margin-top:7px;color:var(--tl-muted);font-size:.68rem;font-weight:800;letter-spacing:.26em}
-      body #tools-page .tl-hero-stat small{display:flex;align-items:center;gap:7px;margin-top:18px;color:var(--tl-muted);font-size:.7rem;white-space:nowrap}
-      body #tools-page .tl-hero-stat i{width:7px;height:7px;border-radius:50%;background:oklch(0.75 0.18 155);box-shadow:0 0 0 4px oklch(0.75 0.18 155 / .12)}
-      body #tools-page .tl-panel{padding:26px!important;border-color:var(--tl-border)!important;border-radius:22px!important;background:var(--tl-panel)!important;box-shadow:0 22px 54px -30px var(--tl-shadow)!important;backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)}
-      body #tools-page .tl-section-label{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-      body #tools-page .tl-section-label span{color:var(--tl-text);font-size:.85rem;font-weight:800}
-      body #tools-page .tl-section-label small{color:var(--tl-muted);font-size:.7rem}
-      body #tools-page .tl-quick{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin-bottom:22px}
-      body #tools-page .tl-quick-btn{min-width:0;height:64px!important;padding:0 16px!important;justify-content:flex-start;border-color:var(--tl-border)!important;border-radius:14px!important;background:var(--tl-surface)!important;color:var(--tl-text)!important;box-shadow:0 8px 20px -18px var(--tl-shadow);transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
-      body #tools-page .tl-quick-btn:hover{transform:translateY(-2px);border-color:var(--tl-accent)!important;background:var(--tl-surface-hover)!important}
-      body #tools-page .tl-quick-ico{width:34px!important;height:34px!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .14)}
-      body #tools-page .tl-quick-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
-      body #tools-page .tl-quick-arrow{margin-left:auto;color:var(--tl-muted);font-size:1rem;transition:transform .18s ease,color .18s ease}
-      body #tools-page .tl-quick-btn:hover .tl-quick-arrow{transform:translate(2px,-2px);color:var(--tl-accent)}
-      body #tools-page .tl-searchrow{margin-bottom:20px!important}
-      body #tools-page .tl-search{width:100%;height:56px!important;border-color:var(--tl-border)!important;border-radius:14px!important;background:var(--tl-field)!important;box-shadow:inset 0 1px 0 oklch(1 0 0 / .04)}
-      body #tools-page .tl-search:focus-within{border-color:var(--tl-accent)!important;box-shadow:0 0 0 4px color-mix(in oklch,var(--tl-accent) 15%,transparent)!important;animation:none!important}
-      body #tools-page .tl-search svg{stroke:var(--tl-accent)!important}
-      body #tools-page .tl-search input{color:var(--tl-text)!important;font-size:.94rem!important}
-      body #tools-page .tl-search input::placeholder{color:var(--tl-muted)!important}
-      body #tools-page .tl-search kbd{border-color:var(--tl-border)!important;background:var(--tl-subtle)!important;color:var(--tl-muted)!important}
-      body #tools-page .tl-bar{align-items:flex-start!important;padding-bottom:20px;margin-bottom:20px!important;border-bottom:1px solid var(--tl-border)}
-      body #tools-page .tl-tabs{gap:7px!important}
-      body #tools-page .tl-tab{display:inline-flex;align-items:center;gap:8px;height:38px!important;padding:0 13px!important;border-color:transparent!important;background:transparent!important;color:var(--tl-muted)!important;font-size:.8rem!important;transition:background .18s ease,color .18s ease!important}
-      body #tools-page .tl-tab b{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--tl-subtle);color:var(--tl-muted);font-size:.65rem;font-weight:700}
-      body #tools-page .tl-tab:hover{background:var(--tl-subtle)!important;color:var(--tl-text)!important}
-      body #tools-page .tl-tab.on{background:var(--tl-accent-strong)!important;border-color:var(--tl-accent-strong)!important;color:oklch(0.99 0 0)!important;box-shadow:0 7px 18px -10px var(--tl-accent)}
-      body #tools-page .tl-tab.on b{background:oklch(1 0 0 / .17);color:inherit}
-      body #tools-page .tl-recent{justify-content:flex-end;max-width:46%;color:var(--tl-muted)!important;font-size:.75rem!important}
-      body #tools-page .tl-recent &gt; span:first-child{font-weight:700;white-space:nowrap}
-      body #tools-page .tl-recent-empty{opacity:.72}
-      body #tools-page .tl-chip{height:30px!important;padding:0 11px!important;border-color:var(--tl-border)!important;background:var(--tl-subtle)!important;color:var(--tl-text)!important;font-size:.72rem!important}
-      body #tools-page .tl-chip:hover{border-color:var(--tl-accent)!important}
-      body #tools-page .tl-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-      body #tools-page .tl-list-head &gt; div{display:flex;align-items:baseline;gap:10px}
-      body #tools-page .tl-list-head h2{margin:0;color:var(--tl-text);font-size:1rem;font-weight:800;letter-spacing:0}
-      body #tools-page .tl-list-head span{color:var(--tl-muted);font-size:.72rem}
-      body #tools-page .tl-list-hint{display:flex;align-items:center;gap:5px}
-      body #tools-page .tl-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
-      body #tools-page .tl-card{overflow:hidden;border-color:var(--tl-border)!important;border-radius:16px!important;background:var(--tl-surface)!important;box-shadow:0 12px 26px -24px var(--tl-shadow)!important;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease!important}
-      body #tools-page .tl-card::before{content:"";position:absolute;z-index:2;top:0;left:18px;right:18px;height:2px;border-radius:0 0 4px 4px;background:var(--tool-color,var(--tl-accent));opacity:0;transform:scaleX(.6);transition:opacity .2s ease,transform .2s ease}
-      body #tools-page .tl-card:hover{transform:translateY(-4px)!important;border-color:var(--tool-color,var(--tl-accent))!important;background:var(--tl-surface-hover)!important;box-shadow:0 20px 34px -24px var(--tl-shadow)!important}
-      body #tools-page .tl-card:hover::before{opacity:1;transform:scaleX(1)}
-      body #tools-page .tl-open{min-height:192px;padding:18px!important}
-      body #tools-page .tl-head{gap:13px!important}
-      body #tools-page .tl-ico{width:48px!important;height:48px!important;border-radius:13px!important;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .16),0 8px 18px -12px var(--tool-color,var(--tl-accent))}
-      body #tools-page .tl-titles{gap:7px!important;padding-right:24px!important}
-      body #tools-page .tl-titles h3{color:var(--tl-text)!important;font-size:.95rem!important;line-height:1.4!important}
-      body #tools-page .tl-cat{border:1px solid var(--tl-border);background:var(--tl-subtle)!important;color:var(--tl-muted)!important;font-size:.66rem!important}
-      body #tools-page .tl-row2{margin-top:16px!important}
-      body #tools-page .tl-desc{color:var(--tl-muted)!important;font-size:.76rem!important}
-      body #tools-page .tl-path{border-color:var(--tl-border)!important;background:var(--tl-field)!important;color:var(--tl-muted)!important;font-size:.66rem!important}
-      body #tools-page .tl-row3{margin-top:16px!important;padding-top:12px!important;border-top-color:var(--tl-border)!important;color:var(--tl-muted)!important;font-size:.7rem!important}
-      body #tools-page .tl-kind i{background:oklch(0.75 0.18 155)!important;box-shadow:0 0 0 3px oklch(0.75 0.18 155 / .1)}
-      body #tools-page .tl-usage{font-variant-numeric:tabular-nums}
-      body #tools-page .tl-star{z-index:3;top:14px!important;right:12px!important;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:var(--tl-muted)!important;font-size:1rem!important}
-      body #tools-page .tl-star:hover{background:var(--tl-subtle);color:var(--tl-accent)!important}
-      body #tools-page .tl-star.on{color:oklch(0.8 0.17 88)!important;background:oklch(0.8 0.17 88 / .1)}
-      body #tools-page .tl-empty{padding:44px 0;color:var(--tl-muted)!important}
-      body #tools-page :focus-visible{outline:2px solid var(--tl-accent)!important;outline-offset:3px}
-      body #tools-page.active .tl-hero{animation:tlPanelIn .45s cubic-bezier(.2,.8,.2,1) both}
-      @media(max-width:1100px){
-        body #tools-page .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-        body #tools-page .tl-recent{max-width:100%;justify-content:flex-start}
-      }
-      @media(max-width:640px){
-        body #tools-page .tl-hero{grid-template-columns:1fr;gap:22px;min-height:0;padding:26px 24px;border-radius:20px}
-        body #tools-page .tl-hero h1{font-size:3.4rem}
-        body #tools-page .tl-hero-desc{font-size:.82rem}
-        body #tools-page .tl-hero-stat{align-items:flex-start;min-width:0;padding:0}
-        body #tools-page .tl-hero-stat strong{font-size:2.5rem}
-        body #tools-page .tl-hero-stat small{margin-top:10px}
-        body #tools-page .tl-panel{padding:18px!important;border-radius:18px!important}
-        body #tools-page .tl-quick{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x proximity}
-        body #tools-page .tl-quick-btn{flex:0 0 min(250px,82vw);scroll-snap-align:start}
-        body #tools-page .tl-list-hint{display:none}
-      }
-      @media(max-width:520px){
-        body #tools-page .tl-grid{grid-template-columns:1fr!important}
-        body #tools-page .tl-open{min-height:178px}
-        body #tools-page .tl-bar{gap:14px!important}
-        body #tools-page .tl-tabs{gap:5px!important}
-        body #tools-page .tl-tab{padding:0 10px!important}
-      }
-      @media(prefers-reduced-motion:reduce){
-        body #tools-page .tl-hero,body #tools-page .tl-card,body #tools-page .tl-quick-btn{animation:none!important;transition:none!important}
-      }
-    &lt;/style&gt;
-&lt;script id="tools-script"&gt;
-/* ===== ツール (/tools) と埋め込みページ (/youtube-bata, /osero, /incari) ===== */
-const TL_KEY = 'nakayosi_tools_v1';
-const TL_TABS = [['all','すべて'], ['game','ゲーム'], ['social','動画・SNS'], ['browser','ブラウザ'], ['pinned','固定']];
-const TL_TOOLS = [
-  { id:'youtube-bata', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScfxzxa4lfiZwR2f5jCnN3Wu2_0hC5eahEiGZO3jVZrQ&amp;s=10', path:'/youtube-bata', name:'youtube bata', category:'動画・SNS', quick:true,
-    desc:'YouTube bata をサイト内で表示', color:'#1e5fbf',
-    src:'https://y-out-ubebata.hayabo0830.f5.si/',
-    icon:'&lt;rect x="3" y="6" width="18" height="13" rx="3"/&gt;&lt;path d="m10 9.5 4.5 2.5-4.5 2.5z"/&gt;' },
-  { id:'osero', img:'https://megahouse.co.jp/megahouse/othello/what/images/section2_a.png', path:'/osero', name:'オセロ', category:'ゲーム',
-    desc:'2人で遊べるオセロ', color:'#1f7a4d',
-    src:'https://nk3-osero.onrender.com/game/othello/two-player/',
-    icon:'&lt;circle cx="12" cy="12" r="8"/&gt;&lt;path d="M12 4v16"/&gt;' },
-  { id:'incari', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNWqYQ-pbcKyN1_j4goBApmYuCIcb_iZk9zuJFl1EE3ZHMElK8ZDa2cLs&amp;s=10', path:'/incari', name:'マインクラフト(26.2)', category:'ゲーム',
-    desc:'マインクラフト(26.2)をサイト内で表示', color:'#4a7a2f',
-    src:'https://mfmikakann-site-vyslo-mix-11-11-1028.onrender.com/incari-game/play/?build=fast&amp;wakeups=channel',
-    icon:'&lt;path d="M12 3 4 7v10l8 4 8-4V7z"/&gt;&lt;path d="m4 7 8 4 8-4M12 11v10"/&gt;' },
-  { id:'wakame', img:'https://yt3.googleusercontent.com/bAseQlKvNmjdLQrvYWm_q3QDp8C8YKyYI-nYJewgOkPi0JU1_3X9oFgjrEdzkOlXzLGFxFbnsw=s900-c-k-c0x00ffffff-no-rj', path:'/wakame', name:'わかめTube Plus', category:'動画・SNS', quick:true,
-    desc:'わかめTube Plus をサイト内で表示', color:'#2b7fb8',
-    src:'https://wkt-textbook.f5.si/wkt',
-    icon:'&lt;rect x="3" y="5" width="18" height="14" rx="2"/&gt;&lt;path d="m10 9 5 3-5 3z"/&gt;' },
-  { id:'tiktok', img:'https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png', path:'/tiktok', name:'TikTok', category:'動画・SNS',
-    desc:'TikTok をサイト内で表示', color:'#161823',
-    src:'https://zygote.ai.studio/tiktok/',
-    icon:'&lt;path d="M9 18V6l10-2v12"/&gt;&lt;circle cx="6" cy="18" r="3"/&gt;&lt;circle cx="16" cy="16" r="3"/&gt;' },
-  { id:'instagram', img:'https://m.media-amazon.com/images/I/71lCSZqftlL.png', path:'/instagram', name:'Instagram', category:'動画・SNS',
-    desc:'Instagram をサイト内で表示', color:'#c13584',
-    src:'https://zygote.ai.studio/instagram/',
-    icon:'&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.2" cy="6.8" r=".6"/&gt;' },
-  { id:'utopia', img:'https://zygote.ai.studio/utopia/favicon.ico', path:'/utopia', name:'Utopia (Proxy)', category:'ブラウザ', quick:true,
-    desc:'Webプロキシ（Utopia）をサイト内で表示', color:'#2a6b4f',
-    src:'https://zygote.ai.studio/utopia/',
-    icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
-,
-  { id:'line', img:'https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg?utm_source=ja.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original', path:'/line', name:'LINE', category:'動画・SNS',
-    desc:'LINE メッセンジャーをサイト内で表示', color:'#06c755',
-    src:'https://linedayo.onrender.com/',
-    icon:'&lt;path d="M12 4c4.4 0 8 2.9 8 6.5S16.4 17 12 17c-.6 0-1.1 0-1.7-.1L6 19v-3.1C4.2 14.8 4 13.2 4 10.5 4 7 7.6 4 12 4z"/&gt;' },
-  { id:'cloudmoon', img:'https://play-lh.googleusercontent.com/vI6XmreVWMjzZpKpBGuKDIYurxLRJvDRnCZy8efO9KruwIv-v3uIe92CVEpqEIg3sZOKh-OKGYP8uSp3E01NWw', path:'/cloudmoon', name:'CloudMoon', category:'ゲーム',
-    desc:'無料クラウドゲーム（CloudMoon）をサイト内で表示', color:'#1b6fb3',
-    src:'https://untitled-7100-1028608754151.us-west1.run.app/cloudmoon/',
-    icon:'&lt;path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1 0 8z"/&gt;' },
-  { id:'gn-math', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3ZvjWEruP1ngZpIN1X27L-vobzEUZ6IlcY4zwmxXagQ&amp;s', path:'/gn-math', name:'gn-math', category:'ゲーム',
-    desc:'gn-math（数学ゲーム）をサイト内で表示', color:'#7c3aed',
-    src:'https://gn-ma-th-nkys-in.duckdns.org/',
-    icon:'&lt;rect x="5" y="3" width="14" height="18" rx="2"/&gt;&lt;path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/&gt;' },
-  { id:'backshrooms', img:'https://store-images.s-microsoft.com/image/apps.4020.13693149231303056.1bb9edd5-45c3-475a-a931-6cf7a52c827e.b6ba1c39-4ade-4da6-864e-0155c47972a6', path:'/backshrooms', name:'Backshrooms', category:'ゲーム',
-    desc:'Backshrooms をサイト内で表示', color:'#8a3b2e',
-    src:'https://bbbkkkrrrmmm.lovable.app/',
-    icon:'&lt;path d="M4 12a8 6 0 0 1 16 0z"/&gt;&lt;path d="M10 12v7h4v-7"/&gt;' }
-];
-let tlTab = 'all';
-let tlPopPath = null, tlIntroTimer = null;
-function tlState(){
-  try { return Object.assign({ fav:[], recent:[], uses:{} }, JSON.parse(localStorage.getItem(TL_KEY)) || {}); }
-  catch(e) { return { fav:[], recent:[], uses:{} }; }
-}
-function tlSave(s){ try { localStorage.setItem(TL_KEY, JSON.stringify(s)); } catch(e) {} }
-function tlImg(t){ return t.img ? '&lt;img src="' + tlEsc(t.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"&gt;' : ''; }
-function tlEsc(s){ return String(s).replace(/[&amp;&lt;&gt;"']/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'})[c]); }
-function tlInTab(t, s, key){
-  if (key === 'game') return t.category === 'ゲーム';
-  if (key === 'social') return t.category === '動画・SNS';
-  if (key === 'browser') return t.category === 'ブラウザ';
-  if (key === 'pinned') return s.fav.includes(t.path);
-  return true;
-}
-function tlMatch(t, q){
-  if (!q) return true;
-  return (t.name + ' ' + t.path + ' ' + t.desc + ' ' + t.category).toLowerCase().includes(q);
-}
-function renderTools(){
-  const s = tlState();
-  const q = (document.getElementById('tlSearch').value || '').trim().toLowerCase();
-  document.getElementById('tlHeroCount').textContent = TL_TOOLS.length;
-  document.getElementById('tlTabs').innerHTML = TL_TABS.map(([k, l]) =&gt;
-    '&lt;button type="button" class="tl-tab' + (tlTab === k ? ' on' : '') + '" data-tab="' + k + '" aria-pressed="' + (tlTab === k) + '"&gt;&lt;span&gt;' + l + '&lt;/span&gt;&lt;b&gt;' +
-    TL_TOOLS.filter(t =&gt; tlInTab(t, s, k)).length + '&lt;/b&gt;&lt;/button&gt;'
-  ).join('');
-  const rec = s.recent.map(p =&gt; TL_TOOLS.find(t =&gt; t.path === p)).filter(Boolean).slice(0, 5);
-  document.getElementById('tlRecent').innerHTML = rec.length
-    ? rec.map(t =&gt; '&lt;button type="button" class="tl-chip" data-open="' + t.id + '"&gt;' + tlEsc(t.name) + '&lt;/button&gt;').join('')
-    : '&lt;span class="tl-recent-empty"&gt;まだありません&lt;/span&gt;';
-  const list = TL_TOOLS
-    .filter(t =&gt; tlInTab(t, s, tlTab) &amp;&amp; tlMatch(t, q))
-    .sort((a, b) =&gt; (s.fav.includes(b.path) ? 1 : 0) - (s.fav.includes(a.path) ? 1 : 0));
-  document.getElementById('tlResultCount').textContent = list.length + '件を表示';
-  document.getElementById('tlQuick').innerHTML = TL_TOOLS.filter(t =&gt; t.quick).map(t =&gt;
-    '&lt;button type="button" class="tl-quick-btn" data-open="' + t.id + '"&gt;&lt;span class="tl-quick-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;&lt;span class="tl-quick-label"&gt;' + tlEsc(t.name) + '&lt;/span&gt;&lt;span class="tl-quick-arrow" aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/button&gt;'
-  ).join('');
-  document.getElementById('tlGrid').innerHTML = list.map((t, i) =&gt; {
-    const fav = s.fav.includes(t.path), n = s.uses[t.path] || 0;
-    const label = fav ? '固定を解除' : '固定する';
-    return '&lt;article class="tl-card" style="--i:' + i + ';--tool-color:' + t.color + '"&gt;' +
-      '&lt;button type="button" class="tl-star' + (fav ? ' on' : '') + (t.path === tlPopPath ? ' tl-pop' : '') + '" data-star="' + tlEsc(t.path) + '" aria-pressed="' + fav + '" aria-label="' + label + '" title="' + label + '"&gt;★&lt;/button&gt;' +
-      '&lt;a class="tl-open" href="javascript:void(0)" data-open="' + t.id + '" aria-label="' + tlEsc(t.name) + 'を開く"&gt;' +
-        '&lt;div class="tl-head"&gt;&lt;span class="tl-ico" style="background:' + t.color + '"&gt;' + tlImg(t) + '&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;' + t.icon + '&lt;/svg&gt;&lt;/span&gt;' +
-        '&lt;div class="tl-titles"&gt;&lt;h3&gt;' + tlEsc(t.name) + '&lt;/h3&gt;&lt;span class="tl-cat"&gt;' + tlEsc(t.category) + '&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;' +
-        '&lt;div class="tl-row2"&gt;&lt;span class="tl-desc"&gt;' + tlEsc(t.desc) + '&lt;/span&gt;&lt;span class="tl-path"&gt;' + tlEsc(t.path) + '/&lt;/span&gt;&lt;/div&gt;' +
-        '&lt;div class="tl-row3"&gt;&lt;span class="tl-kind"&gt;&lt;i&gt;&lt;/i&gt;サイト内で開く&lt;/span&gt;&lt;span class="tl-usage"&gt;' + n + '回利用&lt;/span&gt;&lt;/div&gt;' +
-      '&lt;/a&gt;&lt;/article&gt;';
-  }).join('');
-  tlPopPath = null;
-  document.getElementById('tlEmpty').hidden = list.length &gt; 0;
-}
-function tlOpen(id){
-  const t = TL_TOOLS.find(x =&gt; x.id === id);
-  if (!t) return;
-  const s = tlState();
-  s.uses[t.path] = (s.uses[t.path] || 0) + 1;
-  s.recent = [t.path].concat(s.recent.filter(p =&gt; p !== t.path)).slice(0, 8);
-  tlSave(s);
-  showPage(t.id);
-}
-/* 読み込みゲージ: 待機中は少しずつ92%へ、iframeのloadで100%へなめらかに進める */
-function tlLoadEmbed(t){
-  const page = document.getElementById(t.id + '-page');
-  if (!page) return;
-  const f = page.querySelector('iframe'), ov = page.querySelector('.tl-load');
-  if (f.getAttribute('src')) return;
-  const fg = page.querySelector('.tl-ring-fg'), pct = page.querySelector('.tl-pct');
-  const C = 2 * Math.PI * 52;
-  let shown = 0, target = 92, loaded = false, last = performance.now(), raf = 0;
-  const paint = v =&gt; {
-    fg.style.strokeDashoffset = (C * (1 - v / 100)).toFixed(2);
-    pct.textContent = Math.floor(v) + '%';
-  };
-  ov.hidden = false; ov.classList.remove('done'); paint(0);
-  const tick = now =&gt; {
-    if (!page.classList.contains('active')) return;        // 別のページへ移ったら止める
-    const dt = Math.min(64, now - last); last = now;
-    shown += (target - shown) * (1 - Math.pow(0.04, dt / 1000));
-    if (loaded &amp;&amp; shown &gt; 99.5) {
-      paint(100);
-      setTimeout(() =&gt; ov.classList.add('done'), 480);
-      return;
-    }
-    paint(shown);
-    raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  f.addEventListener('load', () =&gt; { loaded = true; target = 100; }, { once: true });
-  f.src = t.src;
-}
-/* 別のページへ移るときは埋め込みを解放して、裏で読み込み・動作させない */
-let tlCurrent = null;
-function tlUnload(t){
-  const page = document.getElementById(t.id + '-page');
-  const f = page &amp;&amp; page.querySelector('iframe');
-  if (f &amp;&amp; f.getAttribute('src')) { f.src = 'about:blank'; f.removeAttribute('src'); }
-}
-const _tlShowPage = showPage;
-showPage = function(id){
-  const embed = TL_TOOLS.find(t =&gt; t.id === id);
-  if (tlCurrent &amp;&amp; tlCurrent.id !== id) { tlUnload(tlCurrent); tlCurrent = null; }
-  _tlShowPage(id);
-  document.body.classList.toggle('tools-active', id === 'tools' || !!embed);
-  document.body.classList.toggle('tools-app', !!embed);
-  if (id === 'tools') {
-    renderTools();
-    const g = document.getElementById('tlGrid');
-    g.classList.remove('tl-intro'); void g.offsetWidth; g.classList.add('tl-intro');
-    clearTimeout(tlIntroTimer); tlIntroTimer = setTimeout(() =&gt; g.classList.remove('tl-intro'), 1400);
-  }
-  if (embed) { tlCurrent = embed; tlLoadEmbed(embed); }
-};
-document.getElementById('tools-page').addEventListener('click', e =&gt; {
-  const star = e.target.closest('[data-star]');
-  if (star) {
-    e.preventDefault();
-    const s = tlState(), p = star.dataset.star;
-    tlPopPath = p;
-    s.fav = s.fav.includes(p) ? s.fav.filter(x =&gt; x !== p) : s.fav.concat([p]);
-    tlSave(s);
-    renderTools();
-    return;
-  }
-  const open = e.target.closest('[data-open]');
-  if (open) tlOpen(open.dataset.open);
-});
-document.getElementById('tlTabs').addEventListener('click', e =&gt; {
-  const b = e.target.closest('[data-tab]');
-  if (!b) return;
-  tlTab = b.dataset.tab;
-  renderTools();
-});
-document.getElementById('tlSearch').addEventListener('input', renderTools);
-document.addEventListener('keydown', e =&gt; {
-  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (!document.getElementById('tools-page').classList.contains('active')) return;
-  if (/INPUT|TEXTAREA/.test((document.activeElement &amp;&amp; document.activeElement.tagName) || '')) return;
-  e.preventDefault();
-  document.getElementById('tlSearch').focus();
-});
-&lt;/script&gt;
 &lt;style id="triple-style"&gt;
 /* トリプルイベント：シンプルなポップアップ */
 #nk-double{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;background:rgba(0,0,0,.45)!important}
@@ -9016,6 +7943,133 @@ body:not(.dark-mode) #nk-double .nd-close{border-color:#d5dbe4!important;color:#
 body:not(.dark-mode) #nk-double .nd-close:hover{background:#f5f7fa!important}
 @media (prefers-reduced-motion: reduce){ #nk-double *{animation:none!important;transition:none!important} }
 &lt;/style&gt;
+&lt;style id="quake-chats-v1"&gt;
+#quake-page .qk-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+#quake-page .qk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#quake-page .qk-title{margin:0;font-size:1.4rem;font-weight:800;display:flex;align-items:center;gap:10px}
+#quake-page .qk-live{font-size:.66rem;letter-spacing:.14em;padding:3px 8px;border-radius:999px;background:#e8552b;color:#fff;animation:qkPulse 1.6s ease-in-out infinite}
+@keyframes qkPulse{0%,100%{opacity:1}50%{opacity:.5}}
+#quake-page .qk-sub,#quake-page .qk-note{margin:0;font-size:.8rem;color:var(--text-muted,#6b7280)}
+#quake-page .qk-map{height:min(60vh,520px);min-height:340px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--surface-2,#eee)}
+#quake-page .qk-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.72rem}
+#quake-page .qk-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;color:#fff;font-weight:700}
+#quake-page .qk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#quake-page .qk-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+#quake-page .qk-badge{min-width:52px;text-align:center;padding:6px 8px;border-radius:10px;color:#fff;font-weight:800;font-size:.9rem}
+#quake-page .qk-place{font-weight:700}
+#quake-page .qk-meta{font-size:.76rem;color:var(--text-muted,#6b7280);margin-top:2px}
+#quake-page .qk-mag{font-weight:800;font-size:1rem;text-align:right;white-space:nowrap}
+#quake-page .qk-empty{color:var(--text-muted,#6b7280);padding:16px 0;text-align:center}
+.leaflet-popup-content{font-size:.82rem;line-height:1.5}
+#chats-page .chats-host{width:100%;max-width:1100px;margin:0 auto}
+html body #nk-chat.nk-chat-full{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:flex!important;width:100%!important;max-width:none!important;height:calc(100vh - 170px);min-height:460px;max-height:none!important;z-index:auto!important;transform:none!important;animation:none!important;box-sizing:border-box}
+html body #nk-chat.nk-chat-full .nkc-list{min-height:0!important;flex:1 1 auto}
+body.chats-active #nk-chat-open{display:none!important}
+&lt;/style&gt;
+&lt;script id="quake-js"&gt;
+(function(){
+  var QK_URL='https://www.jma.go.jp/bosai/quake/data/list.json';
+  var LEAF_JS='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+  var LEAF_CSS='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
+  var COL={'1':'#9aa4b2','2':'#5aa9e6','3':'#3fbf7f','4':'#f2d43c','5-':'#f5932f','5+':'#e8552b','6-':'#d7263d','6+':'#9b1b6a','7':'#5c1a7a'};
+  var LBL={'5-':'5弱','5+':'5強','6-':'6弱','6+':'6強'};
+  var map=null, layer=null, timer=null, busy=false, leafState=0;
+
+  function esc(s){ return String(s==null?'':s).replace(/[&amp;&lt;&gt;"']/g,function(c){return {'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'}[c];}); }
+  function setStatus(t){ var e=document.getElementById('qkStatus'); if(e) e.textContent=t; }
+  function jst(d){ return d.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+  function parseCod(cod){
+    var m=/^([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)([+-]?\d+)?/.exec(cod||'');
+    if(!m) return null;
+    return {lat:parseFloat(m[1]), lon:parseFloat(m[2]), depth:m[3]?Math.abs(parseInt(m[3],10))/1000:null};
+  }
+  function ilabel(m){ return LBL[m]||m||'—'; }
+
+  function loadLeaflet(cb){
+    if(window.L){ cb(); return; }
+    if(leafState===2){ cb(); return; }
+    if(!document.getElementById('qkLeafCss')){
+      var c=document.createElement('link'); c.id='qkLeafCss'; c.rel='stylesheet'; c.href=LEAF_CSS; document.head.appendChild(c);
+    }
+    if(leafState===1) return;
+    leafState=1;
+    var s=document.createElement('script'); s.src=LEAF_JS;
+    s.onload=function(){ leafState=2; cb(); };
+    s.onerror=function(){ leafState=0; setStatus('地図ライブラリの読み込みに失敗しました（リストは表示されます）'); };
+    document.head.appendChild(s);
+  }
+  function ensureMap(){
+    if(map || !window.L) return;
+    var el=document.getElementById('qkMap'); if(!el) return;
+    map=L.map(el,{attributionControl:true}).setView([37.5,137.5],5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:10,attribution:'&amp;copy; OpenStreetMap contributors'}).addTo(map);
+    layer=L.layerGroup().addTo(map);
+  }
+
+  function render(list){
+    var byId={}, items=[];
+    list.forEach(function(q){
+      if(!q || !q.cod) return;
+      var key=q.eid||(q.rdt+'|'+q.anm);
+      var prev=byId[key];
+      if(!prev){ byId[key]=q; items.push(key); }
+      else if(!prev.maxi &amp;&amp; q.maxi){ byId[key]=q; }
+    });
+    var quakes=items.map(function(k){ return byId[k]; });
+    quakes.sort(function(a,b){ return Date.parse(b.rdt)-Date.parse(a.rdt); });
+    quakes=quakes.slice(0,40);
+
+    var ul=document.getElementById('qkList');
+    if(ul){
+      ul.innerHTML = quakes.length ? '' : '&lt;li class="qk-empty"&gt;現在表示できる地震情報はありません&lt;/li&gt;';
+    }
+    if(map &amp;&amp; layer){ layer.clearLayers(); }
+    quakes.forEach(function(q){
+      var pos=parseCod(q.cod), col=COL[q.maxi]||'#9aa4b2', when=new Date(q.rdt);
+      var place=q.anm||'震源不明', mag=q.mag?('M'+q.mag):'M—';
+      var depth=(pos&amp;&amp;pos.depth!=null)?('深さ約'+pos.depth+'km'):'';
+      if(ul){
+        ul.insertAdjacentHTML('beforeend',
+          '&lt;li class="qk-item"&gt;'+
+            '&lt;span class="qk-badge" style="background:'+col+'"&gt;'+(q.maxi?'震度'+esc(ilabel(q.maxi)):'震度—')+'&lt;/span&gt;'+
+            '&lt;div&gt;&lt;div class="qk-place"&gt;'+esc(place)+'&lt;/div&gt;&lt;div class="qk-meta"&gt;'+esc(jst(when))+(depth?' ／ '+esc(depth):'')+'&lt;/div&gt;&lt;/div&gt;'+
+            '&lt;span class="qk-mag"&gt;'+esc(mag)+'&lt;/span&gt;'+
+          '&lt;/li&gt;');
+      }
+      if(map &amp;&amp; layer &amp;&amp; pos &amp;&amp; !isNaN(pos.lat) &amp;&amp; !isNaN(pos.lon)){
+        var r=Math.max(5,Math.min(22,(parseFloat(q.mag)||3)*2.6));
+        L.circleMarker([pos.lat,pos.lon],{radius:r,color:'#ffffff',weight:1.2,fillColor:col,fillOpacity:.88})
+          .bindPopup('&lt;b&gt;'+esc(place)+'&lt;/b&gt;&lt;br&gt;震度 '+esc(ilabel(q.maxi))+' ／ '+esc(mag)+(depth?'&lt;br&gt;'+esc(depth):'')+'&lt;br&gt;'+esc(jst(when)))
+          .addTo(layer);
+      }
+    });
+    var up=document.getElementById('qkUpdated');
+    if(up) up.textContent='最終更新 '+jst(new Date())+' ／ 地震 '+quakes.length+' 件';
+    setStatus('気象庁の発表データを約1分ごとに自動更新します。');
+  }
+
+  function load(){
+    if(busy) return; busy=true;
+    fetch(QK_URL+'?_='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(list){ render(Array.isArray(list)?list:[]); })
+      .catch(function(e){ setStatus('地震情報の取得に失敗しました（'+e.message+'）'); })
+      .then(function(){ busy=false; });
+  }
+
+  window.nkQuakeStart=function(){
+    loadLeaflet(function(){
+      ensureMap();
+      if(map) setTimeout(function(){ map.invalidateSize(); },150);
+      load();
+    });
+    if(!window.L) load();
+    clearInterval(timer);
+    timer=setInterval(function(){ if(!document.hidden) load(); },60*1000);
+  };
+  window.nkQuakeStop=function(){ clearInterval(timer); timer=null; };
+})();
+&lt;/script&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
