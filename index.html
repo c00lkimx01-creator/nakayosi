@@ -395,31 +395,10 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     // ==========================================================
     // welcome アニメーション後、自動でフェードアウトしてポータルを表示
 
-    // ===== URLルーティング (/in, /links など) =====
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','tools','youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'];
-    const TOOL_ROUTE_PAGES = ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'];
-    function pagePath(id){ return id + (TOOL_ROUTE_PAGES.includes(id) ? '/' : ''); }
-    const ROUTER = (function(){
-      const url = new URL(location.href);
-      let base, initial = '';
-      const r = url.searchParams.get('route');
-      if (r !== null) {
-        base = url.pathname.replace(/index\.html$/,'');
-        initial = r.replace(/^\/+|\/+$/g,'').split('/')[0].toLowerCase();
-        url.searchParams.delete('route');
-      } else {
-        const segs = url.pathname.split('/');
-        const i = segs.findIndex((x,k)=>k>0 && ROUTE_PAGES.includes(x.toLowerCase()));
-        if (i > 0) { base = segs.slice(0,i).join('/') + '/'; initial = segs[i].toLowerCase(); }
-        else base = url.pathname.replace(/[^\/]*$/,'');
-      }
-      if (!base.endsWith('/')) base += '/';
-      if (!ROUTE_PAGES.includes(initial)) initial = 'home';
-      const qs = url.searchParams.toString();
-      const tail = (qs ? '?' + qs : '') + url.hash;
-      history.replaceState({page:initial}, '', base + pagePath(initial) + tail);
-      return { base, initial, tail };
-    })();
+    // ===== 画面遷移ではURLを変更せず、常にルート (/) を表示 =====
+    if (location.pathname !== '/' || location.search || location.hash) {
+      history.replaceState(null, '', '/');
+    }
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
       events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', instagram:'Instagram', utopia:'Utopia', line:'LINE', cloudmoon:'CloudMoon', 'gn-math':'gn-math', backshrooms:'Backshrooms',
@@ -444,31 +423,19 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
       } catch(e) {}
       document.title = title;
     }
-    function routeUrl(id){ return ROUTER.base + pagePath(id); }
     function hookInstance(frame){
       try {
         const w = frame.contentWindow;
         const orig = w.showPage;
         if (typeof orig !== 'function') return;
-        let silent = false;
-        const wrapped = function(id){
+        w.showPage = function(id){
           const res = orig.apply(this, arguments);
           updatePageTitle(id);
-          if (!silent && ROUTE_PAGES.includes(id) && history.state?.page !== id) {
-            history.pushState({page:id}, '', routeUrl(id));
-          }
           return res;
         };
-        w.showPage = wrapped;
-        const go = (id) => { silent = true; try { orig.call(w, id); updatePageTitle(id); } finally { silent = false; } };
-        go(ROUTER.initial);
-        history.replaceState({page:ROUTER.initial}, '', routeUrl(ROUTER.initial) + ROUTER.tail);
-        window.addEventListener('popstate', (e) => {
-          let id = e.state?.page;
-          if (!id) id = 'home';
-          if (ROUTE_PAGES.includes(id)) go(id);
-        });
-      } catch (err) { console.error('router', err); }
+        orig.call(w, 'home');
+        updatePageTitle('home');
+      } catch (err) { console.error('page title', err); }
     }
     let instanceStarted = false;
     function showInstance() {
@@ -487,7 +454,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
         frame.hidden = false;
         requestAnimationFrame(() => frame.classList.add('is-shown'));
         document.body.classList.add('instance-active');
-        updatePageTitle(ROUTER.initial);
+        updatePageTitle('home');
       };
       frame.addEventListener('load', () => {
         const innerDocument = frame.contentDocument;
@@ -7954,16 +7921,17 @@ html body.christmas-mode .gnav{
 &lt;/script&gt;
 &lt;script id="nk-double-event"&gt;
 (function(){
-  /* トリプルイベント: /events では3件、それ以外のページでは開催中のイベント（現在は「VTube 2D」）だけを表示 */
+  /* トリプルイベント: イベントページでは3件、それ以外のページでは開催中のイベント（現在は「VTube 2D」）だけを表示 */
   /* 開催中（status:"live"）のイベントをEVENTSから自動で並べる。
-     eventsOnly のイベントは /events でのみ表示する */
+     eventsOnly のイベントはイベントページでのみ表示する */
   var KEY='nk_triple_seen_v1', seen=false;
   try{ seen=!!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY,'1'); }catch(e){}
   if(seen) return;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function open(url){ window.open(url,'_blank','noopener'); }
   function onEventsPage(){
-    try{ return /events/.test((parent.location.pathname||'')+(parent.location.search||'')); }catch(e){ return false; }
+    var page=document.getElementById('events-page');
+    return !!(page&amp;&amp;page.classList.contains('active'));
   }
   function liveItems(onEvents){
     var src=(typeof EVENTS!=='undefined' &amp;&amp; Array.isArray(EVENTS)) ? EVENTS : [];
