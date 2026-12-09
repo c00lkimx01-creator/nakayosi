@@ -5,19 +5,5 @@
 
 <meta charset="UTF-8"><title>Redirecting...</title>
 <script>
-(function(){
-  var PAGES=['home','ai','news','weather','events','calendar','links','games','tv','search','settings','terms','tools','call','youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math'];
-  var segs=location.pathname.split('/');
-  var i=-1;
-  for(var k=1;k<segs.length;k++){ if(PAGES.indexOf(segs[k].toLowerCase())>=0){ i=k; break; } }
-  var base, route='';
-  if(i>0){ base=segs.slice(0,i).join('/')+'/'; route=segs[i]; }
-  else {
-    var last=+sessionStorage.getItem('spa404')||0;
-    base=(location.hostname.slice(-10)==='.github.io' && segs.length>2 && Date.now()-last>3000)?'/'+segs[1]+'/':'/';
-  }
-  sessionStorage.setItem('spa404', Date.now());
-  var q=location.search.replace(/^\?/,'');
-  location.replace(base+'?route='+encodeURIComponent(route)+(q?'&'+q:'')+location.hash);
-})();
+location.replace('/');
 </script></head><body></body></html>
