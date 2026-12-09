@@ -96,7 +96,7 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
       will-change: transform;
       z-index: 0;
       pointer-events: none;
-      animation: floatGlow 14s infinite alternate ease-in-out;
+      animation:none;
     }
 
     .glow-1 { top: -20%; left: -10%; background: radial-gradient(circle, var(--g-blue) 0%, transparent 68%); }
@@ -396,8 +396,8 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     // welcome アニメーション後、自動でフェードアウトしてポータルを表示
 
     // ===== URLルーティング (/in, /links など) =====
-    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','tools','youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'];
-    const TOOL_ROUTE_PAGES = ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'];
+    const ROUTE_PAGES = ['home','ai','news','weather','events','links','games','terms','tools','youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'];
+    const TOOL_ROUTE_PAGES = ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'];
     function pagePath(id){ return id + (TOOL_ROUTE_PAGES.includes(id) ? '/' : ''); }
     const ROUTER = (function(){
       const url = new URL(location.href);
@@ -422,17 +422,17 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     })();
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', instagram:'Instagram', utopia:'Utopia', sushida:'寿司打', browser:'Browser', line:'LINE', cloudmoon:'CloudMoon', 'gn-math':'gn-math', backshrooms:'Backshrooms',
+      events:'イベント', links:'リンク集', games:'ゲーム', tools:'ツール', 'youtube-bata':'youtube bata', osero:'オセロ', incari:'マインクラフト(26.2)', wakame:'わかめTube Plus', tiktok:'TikTok', instagram:'Instagram', utopia:'Utopia', line:'LINE', cloudmoon:'CloudMoon', 'gn-math':'gn-math', backshrooms:'Backshrooms',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約'
     };
     function pageTitle(id){
       // ツールのアプリ画面はアプリ名だけ、それ以外はサイト名を付ける
-      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'];
+      var APP_PAGES=['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'];
       var t = PAGE_TITLES[id] || PAGE_TITLES.home;
       return APP_PAGES.indexOf(id) > -1 ? t : t + ' ー 仲良し ~*インスタンス*~ 3 情報ポータル';
     }
     function updatePageTitle(id){
-      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','sushida','browser','line','cloudmoon','gn-math','backshrooms'].indexOf(id) > -1);
+      document.body.classList.toggle('bata-full', ['youtube-bata','osero','incari','wakame','tiktok','instagram','utopia','line','cloudmoon','gn-math','backshrooms'].indexOf(id) > -1);
       const frame = document.getElementById('instanceFrame');
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
@@ -544,11 +544,11 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
 .notif-btn{position:relative;background:transparent;border:none;font-size:1.35rem;cursor:pointer;padding:6px 8px;border-radius:8px;color:inherit;line-height:1;transition:background .15s;display:inline-flex;align-items:center;justify-content:center}
 .notif-btn .notif-ico{width:22px;height:22px;display:block;color:currentColor;transition:transform .2s}
 .notif-btn:hover .notif-ico{transform:rotate(-12deg) scale(1.08)}
-.notif-btn.has-new .notif-ico{animation:notifShake 2.2s ease-in-out infinite;transform-origin:50% 10%}
+.notif-btn.has-new .notif-ico{animation:none;transform-origin:50% 10%}
 @keyframes notifShake{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}92%{transform:rotate(12deg)}94%{transform:rotate(-10deg)}96%{transform:rotate(8deg)}98%{transform:rotate(-4deg)}}
 .notif-btn:hover{background:color-mix(in oklab, var(--primary) 15%, transparent)}
 .notif-dot{position:absolute;top:4px;right:4px;width:10px;height:10px;background:#e11d48;border:2px solid var(--header-bg,#fff);border-radius:50%;display:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.notif-btn.has-new .notif-dot{display:block;animation:notifPulse 1.6s ease-in-out infinite}
+.notif-btn.has-new .notif-dot{display:block;animation:none}
 @keyframes notifPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
 .notif-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(340px,calc(100vw - 24px));background:var(--surface,#fff);color:var(--text,inherit);border:1px solid var(--border,#e5e7eb);border-radius:12px;box-shadow:0 12px 32px -8px rgba(0,0,0,.25);z-index:1200;display:none;overflow:hidden}
 .notif-panel.open{display:block}
@@ -1342,7 +1342,7 @@ body.dark-mode #links-page .tag-chip[data-tag]:not([data-tag="ALL"]):not(.active
 /* ── ヒーローの装飾アニメーションを全デバイスで表示 ── */
 #home-page .home-hero-deco{
   display:block !important;
-  animation:decoFloat 9s ease-in-out infinite;
+  animation:none;
 }
 @keyframes decoFloat{
   0%,100%{transform:translateY(0) rotate(0deg);opacity:.9}
@@ -1368,9 +1368,9 @@ body.dark-mode #links-page .tag-chip[data-tag]:not([data-tag="ALL"]):not(.active
   .game-card .play-badge{
     opacity:.92;
     transform:translate(-50%,-50%) scale(1);
-    animation:playPulseTouch 2.4s ease-in-out infinite;
+    animation:none;
   }
-  .cg-hero-card img{animation:kenburnsTouch 12s ease-in-out infinite alternate}
+  .cg-hero-card img{animation:none}
   .game-card:active .thumb img{transform:scale(1.08)}
   .cg-hero-card:active{transform:translateY(-3px)}
 }
@@ -1526,7 +1526,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 .ao-banner:hover img{transform:scale(1.08)}
 .ao-content{position:relative;z-index:2;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .ao-banner .tag,.ao-card .tag{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:800;letter-spacing:.12em;background:rgba(225,29,72,.18);color:#fecdd3;border:1px solid rgba(251,113,133,.5);padding:5px 10px;border-radius:99px}
-.ao-banner .tag::before,.ao-card .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fb7185;box-shadow:0 0 0 4px rgba(251,113,133,.15);animation:aoPulse 1.8s infinite}
+.ao-banner .tag::before,.ao-card .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fb7185;box-shadow:0 0 0 4px rgba(251,113,133,.15);animation:none}
 .ao-banner h2{margin:10px 0 5px;font-size:clamp(1.45rem,3vw,2rem);letter-spacing:.02em;color:#f8fafc;text-shadow:0 0 22px rgba(129,140,248,.55)}
 .ao-kicker{margin:0 0 9px;color:#67e8f9;font-size:.72rem;font-weight:800;letter-spacing:.16em}
 .ao-banner p{margin:0 0 14px;color:#cbd5e1;font-size:.92rem;line-height:1.7}
@@ -2462,15 +2462,15 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;section id="news-page" class="page"&gt;
       &lt;div class="section"&gt;
         &lt;div class="news-major" aria-label="大幅アップデート"&gt;
-          &lt;div class="nm-badge"&gt;BIG UPDATE&lt;/div&gt;
-          &lt;h2&gt;🎉 大幅アップデートを実装しました！&lt;/h2&gt;
-          &lt;p class="nm-date"&gt;2026/12/02&lt;/p&gt;
+          &lt;div class="nm-badge"&gt;UPDATE&lt;/div&gt;
+          &lt;h2&gt;🌿 サイトを軽量化しました！&lt;/h2&gt;
+          &lt;p class="nm-date"&gt;2026/12/09&lt;/p&gt;
           &lt;ul&gt;
-            &lt;li&gt;⚙️ 設定がページ移動せず、その場でポップアップ表示されるようになりました&lt;/li&gt;
-            &lt;li&gt;🔗 リンク集の上部に搭載リンクの数を表示&lt;/li&gt;
-            &lt;li&gt;🕒 Status に TIME（24時間表示）を追加&lt;/li&gt;
-            &lt;li&gt;❄️ ホームの「新着のお知らせ」「注目のゲーム」に雪が積もらないように&lt;/li&gt;
-            &lt;li&gt;🧹 統計・リアルタイム稼働状況を削除してスッキリ&lt;/li&gt;
+            &lt;li&gt;⚡ 動作を軽くするため、一部のアニメーションを削除しました&lt;/li&gt;
+            &lt;li&gt;❄️ 雪の機能を削除しました&lt;/li&gt;
+            &lt;li&gt;🧰 ツールから「寿司打」「Browser」を削除しました&lt;/li&gt;
+            &lt;li&gt;🎬 「浮気した夫に全部吐かせる」「ABEMA」イベントは終了しました&lt;/li&gt;
+            &lt;li&gt;🎨 サイトカラーをミントグリーンに変更しました&lt;/li&gt;
           &lt;/ul&gt;
         &lt;/div&gt;
         &lt;div class="section-head"&gt;&lt;h2&gt;📢 お知らせ一覧&lt;/h2&gt;&lt;/div&gt;
@@ -2741,41 +2741,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;/section&gt;
 
     
-    &lt;!-- 寿司打 (full screen embed) --&gt;
-    &lt;section id="sushida-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="寿司打" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
 
-    &lt;!-- Browser (full screen embed) --&gt;
-    &lt;section id="browser-page" class="page tl-embed"&gt;
-      &lt;div class="tl-load" hidden&gt;
-        &lt;div class="tl-loader"&gt;
-          &lt;div class="tl-ring-wrap"&gt;
-            &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
-              &lt;circle class="tl-ring-track" cx="60" cy="60" r="52"/&gt;
-              &lt;circle class="tl-ring-fg" cx="60" cy="60" r="52"/&gt;
-            &lt;/svg&gt;
-            &lt;span class="tl-pct"&gt;0%&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="tl-load-label"&gt;Loading...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;iframe class="tl-bata-frame" title="Browser" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"&gt;&lt;/iframe&gt;
-      &lt;button type="button" class="tl-hub" onclick="showPage('tools')"&gt;Gateway&lt;/button&gt;
-    &lt;/section&gt;
 
     &lt;!-- LINE (full screen embed) --&gt;
     &lt;section id="line-page" class="page tl-embed"&gt;
@@ -3221,6 +3187,7 @@ html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;v
 
 // お知らせ（新しいものを上に）
 const NEWS = [
+  { date:"2026/12/09", cat:"お知らせ", title:"🌿 サイトを軽量化！アニメーション・雪の機能を削除、寿司打・Browserを削除、ABEMA・浮気した夫に全部吐かせるイベント終了、サイトカラーを変更" },
   { date:"2026/12/02", cat:"お知らせ", title:"🎉 大幅アップデートを実装しました!! 設定がポップアップに、リンク集に搭載リンク数、StatusにTIMEを追加！" },
   { date:"2026/11/20", cat:"お知らせ", title:"サイトアップデート!!" },
   { date:"2026/11/19", cat:"更新",     title:"カレンダーと設定の見た目を変更いたしました" },
@@ -3251,9 +3218,9 @@ const EVENTS = [
     desc:"予想外の罠を乗り越えてゴールを目指そう！Level Devilイベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で遊べる","ブラウザで遊べる","終了"],
     img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1mW6GN7qtf9sRH6lE2IitpWDTO5kJAQAyqOZ5KBzTTqR591TZeqBO4ES&amp;s=10", url:"https://1v1-lolunblocked.gitlab.io/source/class-356/" },
-  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"live", hideHome:true, eventsOnly:true, type:"game", kicker:"LIMITED INTERROGATION EVENT",
-    desc:"浮気した夫に全部吐かせるイベントを再開催！期間限定で開催中です。",
-    meta:["無料で遊べる","ブラウザで遊べる","期間限定"],
+  { name:"浮気した夫に全部吐かせる", icon:"🕵️", status:"ended", hideHome:true, eventsOnly:true, type:"game", kicker:"LIMITED INTERROGATION EVENT",
+    desc:"浮気した夫に全部吐かせるイベントは終了しました。ご参加ありがとうございました！",
+    meta:["無料で遊べる","ブラウザで遊べる","終了"],
     img:"https://i.ytimg.com/vi/fOp2RuUgwTM/maxresdefault.jpg", url:"https://yoshitakeapp.com/games/uwaki-jinmon/" },
   { name:"ニコニコ動画", icon:"📺", status:"ended", type:"movie", kicker:"LIMITED NICONICO EVENT",
     desc:"ニコニコ動画イベントは終了しました。ご参加ありがとうございました！",
@@ -3263,9 +3230,9 @@ const EVENTS = [
     desc:"夫の髭を剃るイベントは終了しました。ご参加ありがとうございました！",
     meta:["無料で遊べる","ブラウザで遊べる","終了"],
     img:"https://freegames.anosaka.com/games/hige-sori.png", url:"https://yoshitakeapp.com/games/hige-sori/" },
-  { name:"ABEMA", icon:"🎬", status:"live", hideHome:true, eventsOnly:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
-    desc:"ABEMAで映画・アニメ・ドラマを楽しもう！今回はゲームではなくムービーイベント。期間限定で開催中！",
-    meta:["無料で視聴","ブラウザで観られる","期間限定"],
+  { name:"ABEMA", icon:"🎬", status:"ended", hideHome:true, eventsOnly:true, type:"movie", kicker:"LIMITED MOVIE EVENT",
+    desc:"ABEMAムービーイベントは終了しました。ご参加ありがとうございました！",
+    meta:["無料で視聴","ブラウザで観られる","終了"],
     img:"https://www.highlights.jp/wp/wp-content/uploads/2020/06/main_abematv_branding.jpg", url:"https://abema-cc.f5.si" },
   { name:"Fruit Ninja", icon:"🍉", status:"ended", kicker:"LIMITED FRUIT SLASH MISSION",
     desc:"飛び出すフルーツをスワイプで一刀両断！爆弾に気をつけてハイスコアを目指そう。期間限定イベント開催中！",
@@ -4705,7 +4672,7 @@ window.addEventListener('online', refreshAllLive);
 .site-header::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
   background:linear-gradient(120deg,transparent 0%,color-mix(in oklab,#fff 16%,transparent) 35%,transparent 60%,color-mix(in oklab,#fff 10%,transparent) 85%,transparent 100%);
-  background-size:280% 100%;animation:hdrFlow 14s ease-in-out infinite;mix-blend-mode:overlay;
+  background-size:280% 100%;animation:none;mix-blend-mode:overlay;
 }
 .site-header &gt; *{position:relative;z-index:1}
 
@@ -4727,7 +4694,7 @@ window.addEventListener('online', refreshAllLive);
 
 /* --- ピクセル時計 --- */
 @keyframes clkPop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
-.pixel-clock{animation:clkPop 1s ease-in-out infinite}
+.pixel-clock{animation:none}
 
 /* --- カード類のホバー --- */
 .link-cat,.news-card,#home-page .section{will-change:transform}
@@ -4755,7 +4722,7 @@ button:active,.gm-btn:active,.tag-chip:active,.cg-chip:active,.cg-hero-play:acti
 .live-badge{position:relative;overflow:visible}
 .live-badge::after{
   content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-4.5px;
-  border-radius:50%;border:2px solid currentColor;animation:radarRing 1.6s ease-out infinite;pointer-events:none;
+  border-radius:50%;border:2px solid currentColor;animation:none;pointer-events:none;
 }
 
 /* --- ティッカー：ホバーで一時停止 --- */
@@ -4948,7 +4915,7 @@ body.tv-active .wrap &gt; .aside{display:none}
 }
 #tv-page .tv-now-meta{display:flex;align-items:center;gap:10px;min-width:0}
 #tv-page .tv-now-dot{width:9px;height:9px;border-radius:50%;background:var(--tv-text-mute);flex-shrink:0}
-#tv-page .tv-nowbar.live .tv-now-dot{background:var(--tv-live);box-shadow:0 0 10px rgba(255,59,48,.7);animation:tv-pulse 1.6s ease-out infinite}
+#tv-page .tv-nowbar.live .tv-now-dot{background:var(--tv-live);box-shadow:0 0 10px rgba(255,59,48,.7);animation:none}
 #tv-page .tv-now-name{font-weight:700;font-size:1rem;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tv-page .tv-now-sub{font-size:.75rem;color:var(--tv-text-dim);margin-top:2px}
 #tv-page .tv-now-actions{display:flex;gap:6px;flex-shrink:0}
@@ -5672,7 +5639,6 @@ body.egg-tilt{transform:rotate(-1.5deg);transition:transform .5s}
   var EGGS = [
     { keys:['お祝い','おめでとう','パーティー','ぱーてぃー','紙吹雪','congrats','party','confetti','祝'], run:function(){ confetti(); toast('🎉 おめでとう！'); } },
     { keys:['花火','はなび','hanabi','firework','fireworks'], run:function(){ fireworks(); toast('🎆 花火だ！'); } },
-    { keys:['雪','ゆき','snow','クリスマス','christmas'], run:function(){ snow(); toast('❄️ 雪が降ってきた'); } },
     { keys:['桜','さくら','sakura','春','花見'], run:function(){ sakura(); toast('🌸 桜が舞う'); } },
     { keys:['好き','すき','愛','ハート','love','heart'], run:function(){ hearts(); toast('💗 ラブ！'); } },
     { keys:['星','ほし','star','宇宙','space','流星'], run:function(){ stars(); toast('⭐ 星が降る'); } },
@@ -6778,8 +6744,8 @@ html body.halloween-mode :is(input,select,textarea,button,a):focus-visible{outli
 html body.halloween-mode .ticker{background:linear-gradient(90deg,#14081c,#2a1236,#14081c)!important;border-color:#ff7a1a!important;color:#ffb066}
 html body.halloween-mode .muted{color:#c9a9d6!important}
 html body.halloween-mode ::selection{background:#ff7a1a;color:#1a0b05}
-html body.halloween-mode::after{content:"🦇";position:fixed;top:18%;left:-40px;font-size:28px;pointer-events:none;z-index:9999;animation:hw-bat 14s linear infinite;opacity:.85}
-html body.halloween-mode::before{content:"👻";position:fixed;bottom:26%;right:5%;font-size:30px;pointer-events:none;z-index:9999;animation:hw-ghost 5s ease-in-out infinite;opacity:.7}
+html body.halloween-mode::after{content:"🦇";position:fixed;top:18%;left:-40px;font-size:28px;pointer-events:none;z-index:9999;animation:none;opacity:.85}
+html body.halloween-mode::before{content:"👻";position:fixed;bottom:26%;right:5%;font-size:30px;pointer-events:none;z-index:9999;animation:none;opacity:.7}
 @keyframes hw-bat{0%{transform:translate(0,0)}25%{transform:translate(30vw,-6vh)}50%{transform:translate(60vw,4vh)}75%{transform:translate(90vw,-4vh)}100%{transform:translate(110vw,0)}}
 @keyframes hw-ghost{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
@@ -6810,10 +6776,10 @@ html body.miku-mode a:hover{color:#e05a8a}
 html body.miku-mode :is(input,select,textarea){background:rgba(255,255,255,.95)!important;color:#0b3b3f!important;border-color:#7ff3f3!important}
 html body.miku-mode .ticker{background:linear-gradient(90deg,#00a8b0,#22d3d8,#00a8b0)!important;border-color:#ff8fb1!important;color:#fff}
 html body.miku-mode ::selection{background:#ff8fb1;color:#fff}
-.miku-corner-gif{position:fixed;right:14px;bottom:14px;width:120px;height:120px;object-fit:contain;z-index:9998;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,90,100,.35));animation:miku-bob 3s ease-in-out infinite}
+.miku-corner-gif{position:fixed;right:14px;bottom:14px;width:120px;height:120px;object-fit:contain;z-index:9998;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,90,100,.35));animation:none}
 @media (max-width:640px){.miku-corner-gif{width:84px;height:84px;right:8px;bottom:76px}}
 @keyframes miku-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.miku-corner-gif{will-change:transform;-webkit-animation:miku-bob 3s ease-in-out infinite!important;animation:miku-bob 3s ease-in-out infinite!important}
+.miku-corner-gif{will-change:transform;-webkit-animation:none;animation:none}
 &lt;/style&gt;
 &lt;style id="christmas-teto-theme"&gt;
 /* ===== CHRISTMAS (12/25) ===== */
@@ -6901,13 +6867,13 @@ html body.ppg-mode .ticker{background:linear-gradient(90deg,#2a8a34,#3fae49,#8fd
 .season-corner-img[data-season="ppg"]{left:auto!important;right:14px}
 @media (max-width:640px){.season-corner-img[data-season="ppg"]{right:8px}}
 /* corner image (bottom-left) */
-.season-corner-img{position:fixed;left:14px;bottom:14px;width:120px;height:120px;object-fit:contain;z-index:9998;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));animation:season-bob 3s ease-in-out infinite}
+.season-corner-img{position:fixed;left:14px;bottom:14px;width:120px;height:120px;object-fit:contain;z-index:9998;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));animation:none}
 .season-corner-img[data-season="christmas"]{image-rendering:pixelated}
 .season-corner-img:is([data-season="choco"],[data-season="whitechoco"]){image-rendering:pixelated;height:auto;width:160px}
 @media (max-width:640px){.season-corner-img:is([data-season="choco"],[data-season="whitechoco"]){width:120px;height:auto}}
 @media (max-width:640px){.season-corner-img{width:84px;height:84px;left:8px;bottom:76px}}
 @keyframes season-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.season-corner-img{will-change:transform;-webkit-animation:season-bob 3s ease-in-out infinite!important;animation:season-bob 3s ease-in-out infinite!important}
+.season-corner-img{will-change:transform;-webkit-animation:none;animation:none}
 .xm-flake{will-change:transform}
 @-webkit-keyframes season-bob{0%,100%{-webkit-transform:translate3d(0,0,0)}50%{-webkit-transform:translate3d(0,-8px,0)}}
 @-webkit-keyframes miku-bob{0%,100%{-webkit-transform:translate3d(0,0,0)}50%{-webkit-transform:translate3d(0,-8px,0)}}
@@ -6953,7 +6919,7 @@ html body.cat-mode ::selection{background:#d4a63a;color:#1a1206}
 &lt;/style&gt;
 &lt;style id=\"misc-corner-fix\"&gt;
 /* chromebook corner fix */
-.season-corner-img,.miku-corner-gif{display:block!important;visibility:visible!important;opacity:1!important;filter:none!important;-webkit-filter:none!important;will-change:auto!important;image-rendering:auto!important;z-index:2147483000!important;-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:none!important;max-width:none!important}@keyframes corner-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@-webkit-keyframes corner-bob2{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}.season-corner-img,.miku-corner-gif{-webkit-animation:corner-bob2 3s ease-in-out infinite!important;animation:corner-bob2 3s ease-in-out infinite!important}html.no-motion .season-corner-img,html.no-motion .miku-corner-gif,body.no-motion .season-corner-img,body.no-motion .miku-corner-gif{-webkit-animation:none!important;animation:none!important}
+.season-corner-img,.miku-corner-gif{display:block!important;visibility:visible!important;opacity:1!important;filter:none!important;-webkit-filter:none!important;will-change:auto!important;image-rendering:auto!important;z-index:2147483000!important;-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:none!important;max-width:none!important}@keyframes corner-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@-webkit-keyframes corner-bob2{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}.season-corner-img,.miku-corner-gif{-webkit-animation:none;animation:none}html.no-motion .season-corner-img,html.no-motion .miku-corner-gif,body.no-motion .season-corner-img,body.no-motion .miku-corner-gif{-webkit-animation:none!important;animation:none!important}
 &lt;/style&gt;
 &lt;script id="xmas-flakes-script"&gt;
 (function(){
@@ -7032,10 +6998,10 @@ html body #weather-page[data-wx="rain"] &gt; .section{background:linear-gradient
 #weather-page[data-wx="cloudy"] .wx-fx,#weather-page[data-wx="rain"] .wx-fx{display:block}
 #weather-page[data-wx="rain"] .wx-clouds{display:none}
 #weather-page[data-wx="cloudy"] .wx-drops{display:none}
-.wx-clouds i{position:absolute;left:-520px;top:var(--t);width:var(--w);height:calc(var(--w)*.28);border-radius:999px;background:rgba(255,255,255,.28);filter:blur(12px);animation:wxDrift var(--d) linear var(--dl) infinite}
+.wx-clouds i{position:absolute;left:-520px;top:var(--t);width:var(--w);height:calc(var(--w)*.28);border-radius:999px;background:rgba(255,255,255,.28);filter:blur(12px);animation:none}
 .wx-clouds i:nth-child(odd){background:rgba(255,255,255,.18)}
 @keyframes wxDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2400px,0,0)}}
-.wx-drops i{position:absolute;top:-90px;left:var(--x);width:1.5px;height:var(--h);border-radius:2px;background:linear-gradient(rgba(214,234,255,0),rgba(214,234,255,.95));opacity:var(--o);animation:wxFall var(--d) linear var(--dl) infinite;will-change:transform}
+.wx-drops i{position:absolute;top:-90px;left:var(--x);width:1.5px;height:var(--h);border-radius:2px;background:linear-gradient(rgba(214,234,255,0),rgba(214,234,255,.95));opacity:var(--o);animation:none;will-change:transform}
 @keyframes wxFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-90px,1800px,0)}}
 html body #weather-page[data-wx="cloudy"] .wx-today .txt h3,html body #weather-page[data-wx="rain"] .wx-today .txt h3,html body #weather-page[data-wx="cloudy"] .wx-today .txt p,html body #weather-page[data-wx="rain"] .wx-today .txt p,html body #weather-page[data-wx="cloudy"] .wx-today .txt .temps,html body #weather-page[data-wx="rain"] .wx-today .txt .temps{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 html body #weather-page[data-wx="cloudy"] .wx-today .hi,html body #weather-page[data-wx="rain"] .wx-today .hi{color:#ffd0dc!important}
@@ -7140,12 +7106,12 @@ body.dark-mode #links-page .links-hero,body.dark-mode #news-page .section-head{b
 &lt;/style&gt;
 &lt;style id="nkys-2026-winter"&gt;
 #xmasCountdown{border-radius:26px;padding:24px 22px 22px;isolation:isolate;animation:xcIn .6s cubic-bezier(.2,.8,.2,1)}
-#xmasCountdown::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.25) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.2) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.18) 0 2px,transparent 3px);background-size:120px 120px;animation:xcSnow 12s linear infinite;opacity:.8}
+#xmasCountdown::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.25) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.2) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.18) 0 2px,transparent 3px);background-size:120px 120px;animation:none;opacity:.8}
 #xmasCountdown.xc-ny{background:linear-gradient(135deg,#1b1340,#8a1538 60%,#d4a017)}
 #xmasCountdown.xc-hny{background:linear-gradient(135deg,#b3122e,#e0602a 55%,#e8b923);box-shadow:0 18px 40px -18px rgba(224,96,42,.85)}
 #xmasCountdown .xc-n div{backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);min-width:68px}
 #xmasCountdown .xc-n b{font-variant-numeric:tabular-nums}
-#xmasCountdown .xc-big{font-size:clamp(1.8rem,7vw,2.8rem);letter-spacing:.04em;text-shadow:0 3px 0 rgba(0,0,0,.18);animation:xcPop 1.6s ease-in-out infinite alternate}
+#xmasCountdown .xc-big{font-size:clamp(1.8rem,7vw,2.8rem);letter-spacing:.04em;text-shadow:0 3px 0 rgba(0,0,0,.18);animation:none}
 #xmasCountdown .xc-sub{margin-top:12px;font-size:.82rem;font-weight:700;opacity:.92}
 @keyframes xcIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes xcSnow{to{background-position:0 120px,0 120px,0 120px}}
@@ -7162,7 +7128,7 @@ body.dark-mode #links-page .links-hero,body.dark-mode #news-page .section-head{b
 .nk-meta{display:flex;gap:6px;align-items:center}
 .nk-cat{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;background:color-mix(in oklab,var(--primary) 14%,transparent);color:var(--primary)}
 .nk-news.is-update .nk-cat{background:rgba(192,57,43,.12);color:#e0533f}
-.nk-new{font-size:.62rem;font-weight:900;letter-spacing:.08em;padding:2px 7px;border-radius:6px;background:#ffcf33;color:#3a2a00;animation:nkBlink 1.4s ease-in-out infinite}
+.nk-new{font-size:.62rem;font-weight:900;letter-spacing:.08em;padding:2px 7px;border-radius:6px;background:#ffcf33;color:#3a2a00;animation:none}
 .nk-news .title{font-weight:700;font-size:.92rem;line-height:1.45;color:var(--text)!important;word-break:break-word}
 body.dark-mode .news-list li.nk-news{background:var(--surface-2)!important}
 @keyframes nkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -7212,7 +7178,7 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.96)}
 @keyframes evIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .ao-banner .tag{display:inline-flex!important;align-items:center;gap:6px;border-radius:999px!important;padding:4px 12px!important;font-weight:700;letter-spacing:.06em;font-size:.72rem}
 .ao-banner:not(.ev-ended) .tag{background:linear-gradient(135deg,#ff4d6d,#ff8a3d)!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(255,77,109,.7)}
-.ao-banner:not(.ev-ended) .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:evPulse 1.4s infinite}
+.ao-banner:not(.ev-ended) .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:none}
 @keyframes evPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
 .ao-banner.ev-ended .tag{background:rgba(100,116,139,.85)!important;color:#fff!important}
 #events-page #eventsPast .ao-banner img{filter:grayscale(.65) brightness(.9);transition:filter .3s,transform .6s}
@@ -7444,8 +7410,8 @@ kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--b
 })();
 &lt;/script&gt;
 &lt;style id="nk-redesign-2026"&gt;/* ===== 動くブルーグラデーション背景 ===== */
-.nk-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(120deg,color-mix(in oklab,var(--primary) 18%,var(--bg)),var(--bg) 38%,color-mix(in oklab,var(--primary) 28%,var(--bg)),var(--bg) 80%,color-mix(in oklab,var(--primary) 18%,var(--bg)));background-size:240% 240%;animation:nkAuroraShift 9s ease-in-out infinite}
-.nk-aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.38;background:radial-gradient(circle,var(--primary) 0%,transparent 65%);animation:nkBlob 11s ease-in-out infinite alternate}
+.nk-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(120deg,color-mix(in oklab,var(--primary) 18%,var(--bg)),var(--bg) 38%,color-mix(in oklab,var(--primary) 28%,var(--bg)),var(--bg) 80%,color-mix(in oklab,var(--primary) 18%,var(--bg)));background-size:240% 240%;animation:none}
+.nk-aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.38;background:radial-gradient(circle,var(--primary) 0%,transparent 65%);animation:none}
 .nk-aurora i:nth-child(1){top:-20vmax;left:-15vmax}
 .nk-aurora i:nth-child(2){bottom:-25vmax;right:-15vmax;animation-duration:14s;animation-delay:-4s;background:radial-gradient(circle,color-mix(in oklab,var(--primary) 70%,#38bdf8) 0%,transparent 65%)}
 .nk-aurora i:nth-child(3){top:30%;left:35%;width:45vmax;height:45vmax;opacity:.22;animation-duration:17s;animation-delay:-7s}
@@ -7486,7 +7452,7 @@ html body #home-page .home-quick a svg{width:42px!important;height:42px!importan
 .ao-banner{display:none!important}
 .evx{container-type:inline-size;min-width:0;position:relative;margin:0 0 22px;border-radius:26px;overflow:hidden;isolation:isolate;color:#f8fafc;background:#060b1d;box-shadow:0 30px 60px -36px color-mix(in oklab,var(--primary) 80%,#000);border:1px solid rgba(255,255,255,.08)}
 .evx-ring{position:absolute;inset:0;padding:1.5px;border-radius:inherit;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:3;pointer-events:none}
-.evx-ring::before{content:"";position:absolute;inset:-200%;background:conic-gradient(from 0deg,#38bdf8,#2563eb,#a5f3fc,#1d4ed8,#38bdf8);animation:evxSpin 6s linear infinite}
+.evx-ring::before{content:"";position:absolute;inset:-200%;background:conic-gradient(from 0deg,#38bdf8,#2563eb,#a5f3fc,#1d4ed8,#38bdf8);animation:none}
 @keyframes evxSpin{to{transform:rotate(360deg)}}
 .evx-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.4) brightness(.55);transform:scale(1.1);z-index:-2}
 .evx::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 0%,rgba(56,189,248,.35),transparent 50%),radial-gradient(circle at 0% 100%,rgba(37,99,235,.4),transparent 55%),linear-gradient(180deg,rgba(6,11,29,.2),rgba(6,11,29,.75));background-image:radial-gradient(circle at 80% 0%,rgba(56,189,248,.35),transparent 50%),radial-gradient(circle at 0% 100%,rgba(37,99,235,.4),transparent 55%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 28px),linear-gradient(180deg,rgba(6,11,29,.2),rgba(6,11,29,.78))}
@@ -7499,7 +7465,7 @@ html body #home-page .home-quick a svg{width:42px!important;height:42px!importan
 .evx-stamp{position:absolute;right:-10px;bottom:-12px;padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.2em;transform:rotate(6deg);box-shadow:0 10px 20px -8px #2563eb}
 .evx-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
 .evx-status{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(239,68,68,.18);border:1px solid rgba(248,113,113,.5);color:#fecaca;font-size:.75rem;font-weight:800}
-.evx-status i{width:8px;height:8px;border-radius:50%;background:#f87171;box-shadow:0 0 0 0 rgba(248,113,113,.7);animation:evxPulse 1.6s infinite}
+.evx-status i{width:8px;height:8px;border-radius:50%;background:#f87171;box-shadow:0 0 0 0 rgba(248,113,113,.7);animation:none}
 @keyframes evxPulse{70%{box-shadow:0 0 0 8px rgba(248,113,113,0)}100%{box-shadow:0 0 0 0 rgba(248,113,113,0)}}
 .evx-kicker{font-size:.72rem;font-weight:800;letter-spacing:.28em;color:#a5f3fc}
 .evx-title{margin:0 0 8px!important;font-size:clamp(2rem,4.4vw,3.2rem)!important;line-height:1!important;font-weight:900!important;letter-spacing:-.02em;color:#fff!important;background:linear-gradient(90deg,#fff 30%,#a5f3fc 70%,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -7707,1527 +7673,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
   setTimeout(function(){nkChat('ようこそ！ T で履歴を表示できます')},600);
 })();
 &lt;/script&gt;
-&lt;style id="winter-snow-season"&gt;
-/* ===== WINTER SNOW (11/25〜1/31) — テーマに依存せず動作 ===== */
-:root{--ws-grain-fill:#f4faff;--ws-grain-shadow:rgba(70,110,150,.22)}
-.ws-grain{position:fixed;z-index:955;pointer-events:none;border-radius:35%;background:var(--ws-grain-fill);box-shadow:0 1px 1px var(--ws-grain-shadow)}
-.ws-remnant{pointer-events:none;cursor:default;border-radius:0;box-shadow:inset -2px -3px 5px var(--ws-grain-shadow)}
-#ws-snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:940}
-.ws-ball{position:fixed;z-index:950;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffffff 0,#f4faff 50%,#d2e4f4 100%);box-shadow:inset -3px -4px 7px rgba(70,110,150,.22),0 2px 5px rgba(50,80,110,.22);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:width .25s ease,height .25s ease,opacity 1.2s ease}
-.ws-ball.dragging{transition:none;cursor:grabbing;z-index:960}
-.ws-ball.ws-melt{opacity:0;pointer-events:none}
-.ws-ball.ws-drop{animation:ws-drop .4s ease-out}
-.ws-ball.ws-wiggle{animation:ws-wiggle .4s ease-in-out}
-.ws-ball.ws-pop{animation:ws-pop .3s ease}
-.ws-ball .ws-face{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:.55em;line-height:1;font-weight:900;color:#1e2a3a;pointer-events:none;letter-spacing:.3em;text-indent:.3em}
-.ws-ball .ws-nose{position:absolute;left:50%;top:44%;transform:translateX(-50%) rotate(-10deg);font-size:.42em;line-height:1;pointer-events:none}
-.ws-ball .ws-hat{position:absolute;left:50%;top:-18%;transform:translateX(-50%);width:62%;height:26%;background:#1e2a3a;border-radius:4px 4px 2px 2px;pointer-events:none}
-.ws-ball .ws-hat::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-18%;height:18%;background:#1e2a3a;border-radius:3px}
-#ws-toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-10px);opacity:0;transition:opacity .25s ease,transform .25s ease;z-index:970;background:rgba(20,40,64,.9);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem;pointer-events:none;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
-#ws-toast.show{opacity:1;transform:translate(-50%,0)}
-#ws-plow{position:fixed;left:0;top:0;width:96px;height:36px;z-index:945;pointer-events:none;will-change:transform}
-#ws-plow svg{display:block;width:96px;height:36px}
-@keyframes ws-drop{0%{transform:translateY(-20px)}60%{transform:translateY(3px)}100%{transform:translateY(0)}}
-@keyframes ws-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-@keyframes ws-pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-.ws-surf-snow{filter:drop-shadow(0 1px 1.5px rgba(70,110,150,.3))}
-.widget:has(#siteToday){margin-top:32px}
-@media (max-width:640px){#ws-toast{top:64px;font-size:.82rem}}
-@media (prefers-reduced-motion: reduce){.ws-ball,#ws-toast{transition:none!important}.ws-ball.ws-drop,.ws-ball.ws-wiggle,.ws-ball.ws-pop{animation:none!important}}
-&lt;/style&gt;
-&lt;script id="winter-snow-script"&gt;
-(function(){
-  'use strict';
-  /* ---------- 設定（軽さ優先） ---------- */
-  var MAX_BALLS = 14, MELT_AFTER_MS = 180000, MELT_SWEEP_MS = 15000;
-  var TIER_PX = [0, 26, 40, 54];
-  var MAX_BALL_PX = 160; // 転がして育てられる直径の上限
-  var SURF_SEL = '.gnav,.home-hero,footer,.card,.section,.news-card,.widget,.setting-row,.btn,.nk-card,.mini-tool-card,.stat-tile,.calendar-item,.home-info-item,.news-list &gt; li,.game-grid &gt; *,img,picture,[class*="banner"],[class*="thumb"]';
-  var MAX_SURF = 160;
-  var FRAME_MS = 4;             // 60fps（スクロールとのズレを減らす）
-  var SNOW_FREE_TOP = 220;              // ページ上端からこの高さ(px)までは雪を出さない（上の部分）
-  var SPILL_AT = 13;                     // 面の雪がこの高さ(px)を超えると端からこぼれ落ちる
-  var SPILL_RATE = 2.5;                 // こぼれる速さ(px/秒)
-  var SHARD_MAX = 320;                  // 同時に飛ぶ雪のかけらの上限
-  var GRAV = 1100, MAX_FALL = 1100;     // 重力(px/s²)
-  var SNOW_BREAK_V = 420;              // この速さ以上で着地すると雪だるまが崩れる(px/s)
-  var REST_SLOPE = 3, EDGE_MAX = 5, BREAK_V = 560;   // 雪が崩れ始める傾き(px/列) / 端から落ちる厚さ / 落ちて割れる速さ(px/s)
-  var BASE = 6, BIN = 10;                // 地面の基本の雪の厚さ / 地面の列幅
-  var ELEM_MAX = 16, FLOOR_MAX = 16;     // 積もる上限(px)
-  var FLOOR_INIT = 7, ELEM_INIT = 7;
-  var SNOW = 'rgba(248,251,255,0.96)';
-  var SLOPE_G = 900, ROLL_FRICTION = 1.6;     // 斜面で転がる加速度・転がりの摩擦
-  var PLOW_W = 96, PLOW_H = 36, PLOW_SPEED = 170;
-  var PLOW_FIRST_MS = 6000, PLOW_EVERY_MS = 30000;
-  var PLOW_SVG = '&lt;svg viewBox="0 0 96 36" width="96" height="36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient id="wp-body" x1="0" y1="0" x2="0" y2="1"&gt;&lt;stop offset="0" stop-color="#ffd54a"/&gt;&lt;stop offset="1" stop-color="#f59e0b"/&gt;&lt;/linearGradient&gt;&lt;linearGradient id="wp-blade" x1="0" y1="0" x2="1" y2="0"&gt;&lt;stop offset="0" stop-color="#9fb2c6"/&gt;&lt;stop offset=".55" stop-color="#e8f0f8"/&gt;&lt;stop offset="1" stop-color="#b6c6d8"/&gt;&lt;/linearGradient&gt;&lt;linearGradient id="wp-beam" x1="0" y1="0" x2="1" y2="0"&gt;&lt;stop offset="0" stop-color="#fff6b0" stop-opacity=".55"/&gt;&lt;stop offset="1" stop-color="#fff6b0" stop-opacity="0"/&gt;&lt;/linearGradient&gt;&lt;radialGradient id="wp-glow"&gt;&lt;stop offset="0" stop-color="#ffb02e" stop-opacity=".9"/&gt;&lt;stop offset="1" stop-color="#ffb02e" stop-opacity="0"/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;&lt;ellipse cx="46" cy="35" rx="40" ry="1.6" fill="#000" opacity=".18"/&gt;&lt;polygon points="79,19 96,12 96,28" fill="url(#wp-beam)"/&gt;&lt;rect x="10" y="22" width="68" height="6" rx="2" fill="#2f343c"/&gt;&lt;path d="M12 11h34v13H12z" fill="url(#wp-body)" stroke="#8a5a00" stroke-width="1.1" stroke-linejoin="round"/&gt;&lt;path d="M12 11h34" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/&gt;&lt;path d="M17 14v8M23 14v8M29 14v8M35 14v8M41 14v8" stroke="#8a5a00" stroke-width="1" opacity=".35"/&gt;&lt;path d="M46 8h14c2 0 3 1 4 3l4 6h6c2 0 3 1 3 3v6H46z" fill="url(#wp-body)" stroke="#8a5a00" stroke-width="1.1" stroke-linejoin="round"/&gt;&lt;path d="M50 11h9c1 0 2 .6 2.6 1.6L64 17H50z" fill="#bfe6ff" stroke="#5a7a95" stroke-width=".9" stroke-linejoin="round"/&gt;&lt;path d="M52 12.5l5-.1-4 4z" fill="#fff" opacity=".6"/&gt;&lt;path d="M46 20h30" stroke="#d1291f" stroke-width="1.6"/&gt;&lt;rect x="73" y="18.5" width="4" height="3" rx="1" fill="#fff3a0" stroke="#8a5a00" stroke-width=".6"/&gt;&lt;rect x="53" y="4.5" width="7" height="3.5" rx="1" fill="#ff8a00" stroke="#7a4300" stroke-width=".7"/&gt;&lt;circle cx="56.5" cy="5" r="6" fill="url(#wp-glow)"&gt;&lt;animate attributeName="opacity" values="1;.1;1" dur=".9s" repeatCount="indefinite"/&gt;&lt;/circle&gt;&lt;path d="M13 10.5q5-4 11-1.4 4-2 9 .4 4-1.6 9 .6l3 .4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".95"/&gt;&lt;path d="M76 24h5l2 3h-7z" fill="#2f343c"/&gt;&lt;path d="M80.5 9.5q9-.5 12 2.5l2 3-2 17.5h-8l-4 1.5z" fill="url(#wp-blade)" stroke="#5b6b7c" stroke-width="1.1" stroke-linejoin="round"/&gt;&lt;path d="M82.5 12q6 .5 9 3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"/&gt;&lt;path d="M84 17v12" stroke="#5b6b7c" stroke-width=".8" opacity=".5"/&gt;&lt;path d="M80 30.5h12.6l-.2 2.3H79z" fill="#3a3f47"/&gt;&lt;path d="M82.5 9.6l-2.5 4M86.5 9.4l-3 5M90.5 10.2l-3.2 4.8" stroke="#d1291f" stroke-width="1.4" stroke-linecap="round"/&gt;&lt;g&gt;&lt;circle cx="26" cy="29" r="6.2" fill="#1d2025"/&gt;&lt;circle cx="26" cy="29" r="3.2" fill="#aab4be"/&gt;&lt;g&gt;&lt;path d="M26 25.8v6.4M22.8 29h6.4" stroke="#59636e" stroke-width="1"/&gt;&lt;animateTransform attributeName="transform" type="rotate" from="0 26 29" to="360 26 29" dur=".7s" repeatCount="indefinite"/&gt;&lt;/g&gt;&lt;circle cx="26" cy="29" r="1" fill="#2f343c"/&gt;&lt;/g&gt;&lt;g&gt;&lt;circle cx="62" cy="29" r="6.2" fill="#1d2025"/&gt;&lt;circle cx="62" cy="29" r="3.2" fill="#aab4be"/&gt;&lt;g&gt;&lt;path d="M62 25.8v6.4M58.8 29h6.4" stroke="#59636e" stroke-width="1"/&gt;&lt;animateTransform attributeName="transform" type="rotate" from="0 62 29" to="360 62 29" dur=".7s" repeatCount="indefinite"/&gt;&lt;/g&gt;&lt;circle cx="62" cy="29" r="1" fill="#2f343c"/&gt;&lt;/g&gt;&lt;path d="M18.8 28a7.2 7.2 0 0 1 14.4 0M54.8 28a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="#8a5a00" stroke-width="1.2"/&gt;&lt;/svg&gt;';
-  var SLEIGH_SVG = '&lt;svg viewBox="0 0 96 36" width="96" height="36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient id="sl-body" x1="0" y1="0" x2="0" y2="1"&gt;&lt;stop offset="0" stop-color="#e63946"/&gt;&lt;stop offset="1" stop-color="#9b1c24"/&gt;&lt;/linearGradient&gt;&lt;linearGradient id="sl-gold" x1="0" y1="0" x2="1" y2="0"&gt;&lt;stop offset="0" stop-color="#b8860b"/&gt;&lt;stop offset=".5" stop-color="#ffe08a"/&gt;&lt;stop offset="1" stop-color="#c9971c"/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;ellipse cx="48" cy="35" rx="40" ry="1.6" fill="#000" opacity=".18"/&gt;&lt;path d="M6 31h70c8 0 12-3 13-8" fill="none" stroke="url(#sl-gold)" stroke-width="2.6" stroke-linecap="round"/&gt;&lt;path d="M20 26v5M44 26v5M66 26v5" stroke="#b8860b" stroke-width="2"/&gt;&lt;ellipse cx="30" cy="10" rx="14" ry="9" fill="#8a5a2b" stroke="#5a3a1a" stroke-width="1"/&gt;&lt;path d="M22 6q8-5 16 0" fill="none" stroke="#5a3a1a" stroke-width="1.2"/&gt;&lt;rect x="34" y="4" width="8" height="7" rx="1" fill="#2a9d4b" stroke="#145a2a" stroke-width=".8"/&gt;&lt;path d="M38 4v7M34 7.5h8" stroke="#ffd54a" stroke-width="1.2"/&gt;&lt;path d="M8 12h52c6 0 10 3 12 8l2 6H14c-4 0-6-3-6-7z" fill="url(#sl-body)" stroke="#5c0f14" stroke-width="1.1" stroke-linejoin="round"/&gt;&lt;path d="M60 12q12-6 16 4" fill="none" stroke="url(#sl-gold)" stroke-width="2.4" stroke-linecap="round"/&gt;&lt;path d="M12 15h46" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/&gt;&lt;path d="M14 22h56" stroke="url(#sl-gold)" stroke-width="1.6"/&gt;&lt;circle cx="24" cy="18" r="1.4" fill="#ffe08a"/&gt;&lt;circle cx="40" cy="18" r="1.4" fill="#ffe08a"/&gt;&lt;circle cx="56" cy="18" r="1.4" fill="#ffe08a"/&gt;&lt;circle cx="80" cy="12" r="2.2" fill="#ffd54a" stroke="#8a5a00" stroke-width=".6"&gt;&lt;animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/&gt;&lt;/circle&gt;&lt;/svg&gt;';
-  var REINDEER_IMAGE = "https://image-bridge-cors.lovable.app/?url=0241253253249252195184184000000000183252182238182249251248243238236253183236248246184000249182236248247253238247253184254249245248234237252184187185187187184186185184217242001238245234251253182188185185182225246234252232251238242247237238238251183249247240";
-  var reindeer = null;
-  var reduceMotion = false; // 端末の「動きを減らす」設定でも雪玉の重力・転がりを動かす
-
-  var active = false, loopId = 0, lastT = 0, lastScan = 0, scrollDirty = true;
-  var sweepTimer = null, syncTimer = null;
-  var W = 0, H = 0, DPR = 1;
-  var cvs = null, ctx = null, sprite = null, flakes = [], puffs = [];
-  var gust = 0, gustTarget = 0, gustUntil = 0, nextGust = 0;
-  var surfMap = new WeakMap(), surfaces = [], bins = null, balls = [], snowmen = 0;
-  var tracked = [], lastAlive = 0, switchAt = -1e9;   // 画面に出ている面の一覧（画面切り替えの確認用）
-  var surfaceCandidates = [], lastStyleScan = -Infinity;
-  var plow = null, plowTimer = null, roll = null;
-
-  /* 冬期間: 11/25〜1/31（テーマ設定とは無関係） */
-  /* 冬期間: 11月25日 0:00 〜 1月31日 23:59:59（ローカル時刻） */
-  var SEASON_START = {m: 11, d: 25}, SEASON_END_MONTH = 1, SEASON_END_DAY = 31;
-  function isWinter(d){
-    var m = d.getMonth() + 1, day = d.getDate();
-    if(m === 11) return day &gt;= SEASON_START.d;
-    if(m === 12) return true;
-    if(m === 1) return day &lt;= SEASON_END_DAY;
-    return false;
-  }
-  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-  function rnd(a, b){ return a + Math.random() * (b - a); }
-  function size(b){ return b.px || TIER_PX[b.tier]; }
-  function binIndex(x){ return clamp(Math.floor(x / BIN), 0, bins.length - 1); }
-  function floorY(x){ return H - BASE - bins[binIndex(x)]; }
-
-  /* ---------- 面（要素の上の雪）は列ごとの厚さで持つ：転がした場所だけ減らせる ---------- */
-  function colCount(s){ return Math.max(1, Math.ceil((s.x1 - s.x0) / BIN)); }
-  function refreshDepth(s){
-    var m = 0;
-    if(s.cols) for(var i = 0; i &lt; s.cols.length; i++) if(s.cols[i] &gt; m) m = s.cols[i];
-    s.depth = m; s.ver = (s.ver || 0) + 1;
-  }
-  function ensureCols(s){
-    var n = colCount(s);
-    if(s.cols &amp;&amp; s.cols.length === n) return;
-    var old = s.cols, nc = new Float32Array(n);
-    for(var i = 0; i &lt; n; i++){
-      nc[i] = old ? old[Math.min(old.length - 1, Math.floor(i * old.length / n))] : (s.depth || 0);
-    }
-    s.cols = nc;
-    refreshDepth(s);
-  }
-  function colIndex(s, x){ return clamp(Math.floor((x - s.x0) / BIN), 0, s.cols.length - 1); }
-  /* その位置の面の雪の厚さ */
-  function surfDepthAt(s, x){ return s.cols ? s.cols[colIndex(s, x)] : s.depth; }
-  /* その位置の列だけ雪を足す／減らす */
-  function addSurfAt(s, x, amt){
-    if(!s.cols) return;
-    var i = colIndex(s, x);
-    s.cols[i] = Math.min(ELEM_MAX, s.cols[i] + amt);
-    refreshDepth(s);
-  }
-  function takeSurfAt(s, x, amt){
-    if(!s.cols) return;
-    var i = colIndex(s, x);
-    s.cols[i] = Math.max(0, s.cols[i] - amt);
-    refreshDepth(s);
-  }
-
-  function toast(msg){ return; // 雪のお知らせ表示はしない
-    var t = document.getElementById('ws-toast');
-    if(!t){
-      t = document.createElement('div');
-      t.id = 'ws-toast';
-      t.setAttribute('role', 'status');
-      document.body.appendChild(t);
-    }
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._h);
-    t._h = setTimeout(function(){ t.classList.remove('show'); }, 1800);
-  }
-
-  /* ---------- 積もる面：ページ上の要素の上端 ---------- */
-  function scan(){
-    var now = performance.now(), refreshStyles = now - lastStyleScan &gt;= 250;
-    if(refreshStyles){
-      surfaceCandidates = document.querySelectorAll(SURF_SEL);
-      lastStyleScan = now;
-    }
-    var els = surfaceCandidates, list = [], prev = surfaces;
-    for(var i = 0; i &lt; els.length &amp;&amp; list.length &lt; MAX_SURF; i++){
-      var el = els[i];
-      if(el.closest &amp;&amp; el.closest('#ws-toast,#ws-surf,#ws-reindeer,#ws-plow,.ws-ball,.season-corner-img,.miku-corner-gif,[class*="corner"]')) continue;
-      if(el.classList &amp;&amp; el.classList.contains('gnav') &amp;&amp; document.body.classList.contains('nav-at-bottom')){ var oldS = surfMap.get(el); if(oldS) departSurface(oldS, true); continue; }
-      if(el.closest &amp;&amp; el.closest('#settings-page,#games-page,#news-page,#home-page .home-info-item,.no-snow')){ var setOld = surfMap.get(el); if(setOld) departSurface(setOld, true); continue; }
-      var r = el.getBoundingClientRect();
-      if(r.width &lt; 40 || r.height &lt; 10 || r.bottom &lt; 0 || r.top &gt; H) continue;
-      var s = surfMap.get(el);
-      if(!s){
-        s = {el: el, depth: 0, x0: 0, x1: 0, y: 0, docTop: 0, visible: false, spill: 0};
-        surfMap.set(el, s);
-        tracked.push(s);
-        s.chrome = !!el.closest('.site-header');
-        s.depth = (performance.now() - switchAt &lt; 1500) ? 0 : (el.tagName === 'FOOTER' ? 2 : ELEM_INIT);   // ページ切り替え直後に出た面だけ雪0から積もり始める
-      }
-      // 角丸の分だけ雪の範囲を内側に寄せる（角の空中に雪が浮かないようにする）
-      if(refreshStyles || !s.metrics){
-        var cs = getComputedStyle(el), op = 1, an = el, dp = 0;
-        while(an &amp;&amp; an !== document.body &amp;&amp; dp &lt; 4){ var ov = parseFloat(getComputedStyle(an).opacity); if(ov === ov) op *= ov; an = an.parentElement; dp++; }
-        s.metrics = {rl: parseFloat(cs.borderTopLeftRadius) || 0, rr: parseFloat(cs.borderTopRightRadius) || 0};
-        s.op = op;
-      }
-      var w = r.width;
-      var rl = Math.min(s.metrics.rl, w / 2);
-      var rr = Math.min(s.metrics.rr, w / 2);
-      s.x0 = Math.max(0, r.left + rl);
-      s.x1 = Math.min(W, r.right - rr);
-      s.y = r.top;
-      s.docTop = r.top + window.pageYOffset;
-      s.rl = rl; s.rr = rr; s.ew = r.width;
-      ensureCols(s);
-      if(topFree(s) &amp;&amp; (s.depth &gt; 0 || s.spill)){ s.cols.fill(0); refreshDepth(s); s.spill = 0; }   // 上の方には積もらない
-      s.visible = r.top &gt;= 0 &amp;&amp; r.top &lt; H - BASE - 4 &amp;&amp; s.op &gt; 0.25;
-      list.push(s);
-    }
-    for(var j = 0; j &lt; prev.length; j++){
-      if(list.indexOf(prev[j]) &lt; 0) prev[j].visible = false;
-    }
-    surfaces = list;
-  }
-
-  /* ---------- 雪玉（重力・積み上げ・溶ける） ---------- */
-  function createBall(left, top, tier, falling){
-    var el = document.createElement('div');
-    el.className = 'ws-ball ws-drop';
-    el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', '雪玉（タップで大きく、ドラッグで積み上げ）');
-    el.style.width = el.style.height = TIER_PX[tier] + 'px';
-    document.body.appendChild(el);
-    var b = {el: el, tier: tier, px: TIER_PX[tier], above: null, below: null, left: NaN, top: NaN,
-             vy: 0, vx: 0, rot: 0, falling: !!falling, support: null, dragging: false, melting: false, born: Date.now()};
-    setPos(b, clamp(left, 0, W - TIER_PX[tier]), top);
-    balls.push(b);
-    bindBall(b);
-    return b;
-  }
-  function removeBall(b){
-    var i = balls.indexOf(b);
-    if(i &gt;= 0) balls.splice(i, 1);
-    if(b.el.parentNode) b.el.parentNode.removeChild(b.el);
-  }
-  function setPos(b, l, t){
-    b.left = l; b.top = t;
-    if(b._dl !== l){ b._dl = l; b.el.style.left = l + 'px'; }   // 画面に書いた値と比べて必要な時だけ書く
-    if(b._dt !== t){ b._dt = t; b.el.style.top = t + 'px'; }
-  }
-  function setVis(b, v){
-    var h = v ? '' : 'hidden';
-    if(b.el.style.visibility !== h) b.el.style.visibility = h;
-  }
-  function layoutAbove(b){
-    var a = b.above;
-    while(a){
-      var sa = size(a);
-      setPos(a, b.left + (size(b) - sa) / 2, b.top - sa * 0.82);
-      b = a; a = a.above;
-    }
-  }
-  function root(b){ while(b.below) b = b.below; return b; }
-  function chainLen(b){ var n = 0; while(b){ n++; b = b.above; } return n; }
-  function chainOf(b){ var out = []; while(b){ out.push(b); b = b.above; } return out; }
-  function unlink(b){
-    if(b.below){ b.below.above = null; b.below = null; }
-  }
-  function lastOf(b){ while(b.above) b = b.above; return b; }
-
-  /* 雪玉の上に重ねられるか（雪だるまは3段まで、頭には乗れない） */
-  function canStackOn(b, t){
-    return !t.above &amp;&amp; chainLen(root(t)) + chainLen(b) &lt;= 3 &amp;&amp; size(b) &lt;= size(t);
-  }
-
-  /* 落下中の雪玉が、どの面（地面・要素の上端・他の雪玉）に乗るかを探す */
-  function findLanding(b, prevBottom, newBottom, instant){
-    var cx = b.left + size(b) / 2, best = null, bestY = Infinity;
-    function ok(ty){
-      return instant ? ty &gt;= prevBottom - 2 : (prevBottom &lt;= ty + 2 &amp;&amp; newBottom &gt;= ty);
-    }
-    var fy = floorY(cx);
-    if(ok(fy)){ best = {kind: 'floor'}; bestY = fy; }
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var k = surfaces[i];
-      if(!k.visible || cx &lt; k.x0 || cx &gt; k.x1) continue;
-      var ty = k.y - surfDepthAt(k, cx) + 2;
-      if(ty &lt; bestY &amp;&amp; ok(ty)){ best = {kind: 'el', s: k}; bestY = ty; }
-    }
-    var mine = chainOf(b);
-    for(var j = 0; j &lt; balls.length; j++){
-      var t = balls[j];
-      if(t === b || t.dragging || t.melting || t.above || mine.indexOf(t) &gt;= 0) continue;
-      if(chainLen(root(t)) &gt;= 3) continue;
-      if(b.thrownAt &amp;&amp; performance.now() - b.thrownAt &lt; 2000) continue;   // 投げてばらけた雪玉は空中で再び積み重ならない          // 雪だるまの頭には乗らない（横にずらす）
-      if(cx &lt; t.left || cx &gt; t.left + size(t)) continue;
-      if(t.top &lt; bestY &amp;&amp; ok(t.top)){ best = {kind: 'ball', t: t}; bestY = t.top; }
-    }
-    return best;
-  }
-
-  function land(b, c){
-    if(b.vy &gt; 150) puff(b.left + size(b) / 2, b.top + size(b), 8, size(b) / 2, 90);
-    b.falling = false; b.vy = 0;
-    var sz = size(b), cx = b.left + sz / 2;
-    if(c.kind === 'ball'){
-      var t = c.t;
-      if(canStackOn(b, t)){
-        b.vx = 0;
-        t.above = b; b.below = t; b.support = null;
-        var rr = root(t);
-        layoutAbove(rr);
-        if(chainLen(rr) === 3) celebrate(rr);
-        updateFaces();
-        return;
-      }
-      b.vx *= 0.5;
-      b.support = {kind: 'ball', t: t};
-      setPos(b, b.left, t.top - sz + 2);
-      layoutAbove(b);
-      return;
-    }
-    b.vx *= 0.5;                                    // 着地で少し減速して転がり続ける
-    if(c.kind === 'el'){
-      b.support = {kind: 'el', s: c.s};
-      setPos(b, b.left, c.s.y - surfDepthAt(c.s, cx) + 2 - sz);
-    } else {
-      b.support = {kind: 'floor'};
-      setPos(b, b.left, floorY(cx) - sz);
-    }
-    layoutAbove(b);
-  }
-
-  /* 手を離したとき：雪玉の上にのせたら積み上げ、それ以外は重力で落下 */
-  function dropBall(b){
-    var sz = size(b), cx = b.left + sz / 2, cy = b.top + sz / 2;
-    var mine = chainOf(b);
-    for(var j = 0; j &lt; balls.length; j++){
-      var t = balls[j];
-      if(t === b || t.dragging || t.melting || mine.indexOf(t) &gt;= 0) continue;
-      if(cx &lt; t.left || cx &gt; t.left + size(t)) continue;
-      if(cy &gt; t.top - sz * 0.6 &amp;&amp; cy &lt; t.top + size(t) * 0.35 &amp;&amp; canStackOn(b, t)){
-        land(b, {kind: 'ball', t: t});
-        return;
-      }
-    }
-    var fy = floorY(cx);
-    if(b.top + sz &gt; fy + 2) setPos(b, b.left, fy - sz);      // 床の下で離したら床の上へ持ち上げる
-    b.falling = true; b.vy = 0; b.support = null;
-    if(reduceMotion){ b.vx = 0; settleNow(b); separate(); }
-  }
-
-  /* 崩れた雪だるま：3つの雪玉がばらばらに転がり落ちる */
-  /* 転がる（横の速さ・摩擦・回転） */
-  function rollBall(b, s){
-    var sz = size(b);
-    b.vx *= Math.exp(-ROLL_FRICTION * s);
-    if(Math.abs(b.vx) &lt; 3) b.vx = 0;
-    var nl = clamp(b.left + b.vx * s, 0, W - sz);
-    if(nl !== b.left + b.vx * s){
-      if(Math.abs(b.vx) &gt; WALL_V &amp;&amp; !b.above &amp;&amp; !b.below &amp;&amp; !b.melting){ shatter(b, SQUASH_V + Math.abs(b.vx) - WALL_V, b.vx &lt; 0 ? 'left' : 'right', b.vx * 0.3); return; }
-      b.vx = 0;
-    }
-    var moved = nl - b.left;
-    if(nl !== b.left){
-      b.rot += moved / (sz / 2) * 57.3;
-      b.el.style.transform = 'rotate(' + b.rot.toFixed(1) + 'deg)';
-    }
-    b.left = nl;
-    // 吹っ飛ばした・投げた玉も、雪の上を転がるほど大きくなる（まわりの雪は減る）
-    if(moved !== 0 &amp;&amp; !b.above &amp;&amp; !b.below){
-      var cx = nl + sz / 2, gy = groundUnder(cx, b.top + sz);
-      if(gy !== null){
-        b.dist = (b.dist || 0) + Math.abs(moved);
-        consumeSnow(cx, gy - 1, Math.min(1.5, Math.abs(moved) * 0.15));
-        growBall(b, b);
-      }
-    }
-  }
-  /* 斜面（雪の積もり方の違い）を転がり落ちる */
-  function rollOnFloor(b, s){
-    var cx = b.left + size(b) / 2;
-    var slope = (floorY(cx + 6) - floorY(cx - 6)) / 12;
-    if(Math.abs(slope) &gt; 0.02) b.vx += SLOPE_G * slope * s;
-    rollBall(b, s);
-  }
-
-  /* 高いところから落ちた雪玉はつぶれて飛び散る */
-  var WALL_V = 420;     // この速さ以上で画面の端にぶつかると雪玉がつぶれる(px/s)
-  var HIT_POWER = 1.35; // 当てたときの威力の倍率
-  var SQUASH_V = 780;   // この速さ以上で着地すると雪玉がつぶれる(px/s) ≒ 約28cm(280px)以上の高さ
-  /* 衝撃が弱ければ芯が残り、強ければ全体が粒になる */
-  function fractureProfile(impact){
-    var damage = clamp((impact - SQUASH_V) / 320 + 0.42, 0.32, 1);
-    return {damage: damage, retained: damage &lt; 0.85 ? 0.72 * (1 - damage) : 0};
-  }
-  function grainFloor(x, y){
-    var gy = floorY(x);
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var su = surfaces[i], sy = su.y - surfDepthAt(su, x) + 2;
-      if(su.visible &amp;&amp; x &gt;= su.x0 &amp;&amp; x &lt;= su.x1 &amp;&amp; sy &gt;= y - 2) gy = Math.min(gy, sy);
-    }
-    return gy;
-  }
-  /* ---------- 雪のかけら（キャンバス上で物理計算。スクロールしても面からずれない） ---------- */
-  var CORE_PTS = [[0,1],[.02,.49],[.09,.29],[.2,.13],[.35,.03],[.48,0],[.56,.14],[.49,.28],[.66,.33],[.59,.49],[.79,.54],[.7,.7],[.91,.78],[1,1]];
-  function addShard(x, y, vx, vy, sz, mass, dep, kind, extra){
-    if(shards.length &gt;= SHARD_MAX) return null;
-    var p = {x: x, y: y, vx: vx, vy: vy, s: sz, w: sz, h: sz, rot: rnd(0, 6.28), vr: rnd(-9, 9),
-             mass: mass || 0, dep: !!dep, kind: kind || 'chip', flip: false,
-             landed: false, rest: 0, bounces: 0, tgt: null, life: 0};
-    if(extra) for(var k in extra){ if(Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k]; }
-    shards.push(p);
-    return p;
-  }
-  /* 落下先（雪の積もった面・地面）を探す。下にある一番近い面を返す */
-  function snowTarget(x, y){
-    var best = {kind: 'floor', y: floorY(x)};
-    var hb = hitBallTop(x, y);
-    if(hb &amp;&amp; hb.y &lt; best.y) best = hb;
-    if(plow &amp;&amp; x &gt;= plow.x &amp;&amp; x &lt;= plow.x + PLOW_W &amp;&amp; H - PLOW_H + 8 &gt;= y - 2 &amp;&amp; H - PLOW_H + 8 &lt; best.y) best = {kind: 'plow', y: H - PLOW_H + 8};
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var su = surfaces[i], sy = su.y - surfDepthAt(su, x) + 2;
-      if(su.visible &amp;&amp; x &gt;= su.x0 &amp;&amp; x &lt;= su.x1 &amp;&amp; sy &gt;= y - 2 &amp;&amp; sy &lt; best.y){
-        best = {kind: 'el', s: su, y: sy};
-      }
-    }
-    return best;
-  }
-  /* 着地した雪のかけらが、こぼれ落ちた分として積もる */
-  function finishShard(p){
-    if(!p.dep || !p.mass || !p.tgt) return;
-    var t = p.tgt;
-    if(t.kind === 'ball') return;
-    if(t.kind === 'plow'){ if(plow) plow.load += p.mass; return; }
-    if(t.kind === 'floor'){
-      var bi = binIndex(p.x);
-      bins[bi] = Math.min(FLOOR_MAX, bins[bi] + p.mass);
-    } else {
-      addSurfAt(t.s, p.x, p.mass);
-    }
-  }
-  /* 雪玉・雪だるまの上面（円）の高さ。y より下で一番近いものを返す */
-  function hitBallTop(x, y){
-    var best = null;
-    for(var i = 0; i &lt; balls.length; i++){
-      var b = balls[i];
-      if(b.dragging || b.melting) continue;
-      var r = size(b) / 2, dx = x - (b.left + r);
-      if(dx &lt;= -r || dx &gt;= r) continue;
-      var ty = b.top + r - Math.sqrt(r * r - dx * dx);
-      if(ty &gt;= y - 2 &amp;&amp; (!best || ty &lt; best.y)) best = {kind: 'ball', b: b, y: ty};
-    }
-    return best;
-  }
-  function updateShards(s){
-    for(var i = shards.length - 1; i &gt;= 0; i--){
-      var p = shards[i];
-      p.life += s;
-      if(p.life &gt; 12){ shards.splice(i, 1); continue; }
-      if(p.landed){
-        p.rest += s;
-        if(p.kind === 'core') p.y += 4 * s;               // 溶けるように沈んで消える
-        if(p.rest &gt; (p.kind === 'core' ? 1.6 : 0.6)){ finishShard(p); shards.splice(i, 1); }
-        continue;
-      }
-      var half = p.kind === 'core' ? p.h / 2 : p.s / 2;
-      var prevBottom = p.y + half;
-      p.vy = Math.min(MAX_FALL, p.vy + GRAV * s);
-      p.vx *= Math.exp(-1.6 * s);
-      p.vr *= Math.exp(-2 * s);
-      p.x += p.vx * s; p.y += p.vy * s; p.rot += p.vr * s;
-      if(p.x &lt; -20 || p.x &gt; W + 20){ shards.splice(i, 1); continue; }
-      var hit = snowTarget(p.x, prevBottom);
-      if(p.y + half &lt; hit.y) continue;
-      p.y = hit.y - half;
-      if(p.bounces &lt; 1 &amp;&amp; (p.kind === 'chip' || p.kind === 'core') &amp;&amp; p.vy &gt; 220){
-        p.vy = -p.vy * 0.22; p.vx *= 0.5; p.vr *= 0.4; p.bounces++;   // 一度だけ小さく跳ねる
-        continue;
-      }
-      p.landed = true; p.vx = 0; p.vy = 0; p.vr = 0; p.tgt = hit;
-    }
-  }
-  function drawShards(){
-    for(var i = 0; i &lt; shards.length; i++){
-      var p = shards[i];
-      if(p.kind === 'core'){
-        ctx.globalAlpha = p.landed ? clamp(1 - p.rest / 1.6, 0, 1) : 1;
-        ctx.save(); ctx.translate(p.x, p.y); if(p.flip) ctx.scale(-1, 1);
-        ctx.beginPath();
-        for(var k = 0; k &lt; CORE_PTS.length; k++){
-          var px = (CORE_PTS[k][0] - 0.5) * p.w, py = (CORE_PTS[k][1] - 0.5) * p.h;
-          if(k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-        }
-        ctx.closePath(); ctx.fillStyle = SNOW; ctx.fill(); ctx.restore();
-        continue;
-      }
-      ctx.globalAlpha = p.landed ? clamp(1 - p.rest / 0.6, 0, 1) * 0.95 : 0.95;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      var r = p.s * 0.5;
-      ctx.beginPath();
-      ctx.moveTo(-r, -r * 0.6); ctx.lineTo(r * 0.9, -r); ctx.lineTo(r, r * 0.7); ctx.lineTo(-r * 0.4, r);
-      ctx.closePath(); ctx.fillStyle = SNOW; ctx.fill(); ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-  }
-  /* 面の雪が高くなりすぎたら、端からこぼれ落ちて下に積もる */
-  /* 面の雪：端からはみ出した分と、高くなりすぎた分は重力で落ちる */
-  function spillSurfaces(s){
-    if(reduceMotion) return;
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var k = surfaces[i];
-      if(!k.visible || topFree(k) || !k.cols) continue;
-      var n = k.cols.length, got = 0, c;
-      var excess = k.depth - SPILL_AT;
-      if(excess &gt; 0){
-        var take = Math.min(excess, SPILL_RATE * s * (0.6 + excess * 0.15)), sumOver = 0;
-        for(c = 0; c &lt; n; c++) if(k.cols[c] &gt; SPILL_AT) sumOver += k.cols[c] - SPILL_AT;
-        if(sumOver &gt; 0){
-          for(c = 0; c &lt; n; c++){
-            var over = k.cols[c] - SPILL_AT;
-            if(over &gt; 0){ var dd = take * over / sumOver; k.cols[c] -= dd; got += dd; }
-          }
-        }
-      }
-      var ends = [0, n - 1];
-      for(var e = 0; e &lt; 2; e++){
-        var ov = k.cols[ends[e]] - EDGE_MAX;
-        if(ov &gt; 0){ var te = ov * Math.min(1, 5 * s); k.cols[ends[e]] -= te; got += te; }
-      }
-      if(got &lt;= 0) continue;
-      refreshDepth(k);
-      k.spill = (k.spill || 0) + got;
-      if(k.spill &lt; 0.9) continue;
-      var mass = k.spill; k.spill = 0;
-      for(var dir = -1; dir &lt;= 1; dir += 2){
-        var ex = dir &lt; 0 ? k.x0 : k.x1;
-        for(var j = 0; j &lt; 2; j++){
-          addShard(ex + dir * rnd(1, 3), k.y - surfDepthAt(k, ex) + rnd(-2, 2), dir * rnd(30, 90), rnd(-20, 20),
-                   rnd(1.6, 2.8), mass / 4, true, 'chip');
-        }
-      }
-    }
-  }
-  /* 積もった雪は、急な所から重力で横へ流れる（崩れて平らになる） */
-  function slumpSurfaces(s){
-    if(reduceMotion) return;
-    var rate = Math.min(1, 4 * s);
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var k = surfaces[i];
-      if(!k.visible || !k.cols || topFree(k)) continue;
-      var c = k.cols, n = c.length, moved = false;
-      for(var j = 0; j &lt; n - 1; j++){
-        var d = c[j] - c[j + 1];
-        if(d &gt; REST_SLOPE){ var f = (d - REST_SLOPE) * 0.5 * rate; c[j] -= f; c[j + 1] += f; moved = true; }
-        else if(d &lt; -REST_SLOPE){ var g = (-d - REST_SLOPE) * 0.5 * rate; c[j] += g; c[j + 1] -= g; moved = true; }
-      }
-      if(moved) refreshDepth(k);
-    }
-  }
-
-  /* ---------- 画面の切り替え：消えた面の雪は床へ落ちて、乗っていた雪玉も落ちる ---------- */
-  /* 雪を出さない場所：上の部分（SNOW_FREE_TOP まで）と、ヘッダー（メニューの上には出す） */
-  function topFree(k){ return k.chrome || k.docTop &lt; SNOW_FREE_TOP; }
-  function alive(el){ return el.isConnected &amp;&amp; el.getClientRects().length &gt; 0; }
-  function checkAlive(){
-    var gone = tracked.filter(function(s){ return !alive(s.el); });
-    var mass = gone.length &gt; 3;   // ページ切り替えなどで一度に消えたときは地面に雪を落とさない
-    if(mass) switchAt = performance.now();
-    gone.forEach(function(s){ departSurface(s, mass); });
-  }
-  function departSurface(s, mass){
-    if(s.cols &amp;&amp; bins &amp;&amp; !mass){
-      var n = s.cols.length, step = Math.max(1, Math.ceil(n / 16));
-      for(var i = 0; i &lt; n; i++){
-        var v = s.cols[i];
-        if(v &lt;= 0) continue;
-        var x = s.x0 + (i + 0.5) * BIN;
-        if(x &gt;= 0 &amp;&amp; x &lt;= W){ var j = binIndex(x); bins[j] = Math.min(FLOOR_MAX, bins[j] + v * 0.8); }
-        if(i % step === 0 &amp;&amp; v &gt; 0.5) addShard(s.x0 + i * BIN, s.y - v, rnd(-25, 25), rnd(-40, 5), rnd(1.6, 2.8), 0, false, 'chip');
-      }
-    }
-    balls.forEach(function(b){
-      if(b.support &amp;&amp; b.support.kind === 'el' &amp;&amp; b.support.s === s){ b.support = null; b.falling = true; b.vy = 0; }
-    });
-    if(s.snow &amp;&amp; s.snow.parentNode) s.snow.parentNode.removeChild(s.snow);
-    snowDivs = snowDivs.filter(function(d){ return d !== s.snow; });
-    surfaces = surfaces.filter(function(x){ return x !== s; });
-    tracked = tracked.filter(function(x){ return x !== s; });
-    surfMap.delete(s.el);
-  }
-
-  /* ---------- 雪玉が割れる：ひびが入り、大小の欠片が飛び散る ---------- */
-  function depositAt(sup, cx, amt, sz){
-    if(sup &amp;&amp; sup.kind === 'el' &amp;&amp; sup.s){
-      var hk = Math.ceil(sz * 0.9 / BIN);
-      for(var kk = -hk; kk &lt;= hk; kk++){ addSurfAt(sup.s, cx + kk * BIN, amt * 0.6 * (1 - Math.abs(kk) / (hk + 1))); }
-    } else if(bins){
-      var half = Math.ceil(sz * 0.9 / BIN), c = binIndex(cx);
-      for(var k = -half; k &lt;= half; k++){
-        var j = c + k;
-        if(j &lt; 0 || j &gt;= bins.length) continue;
-        bins[j] = Math.min(FLOOR_MAX, bins[j] + amt * (1 - Math.abs(k) / (half + 1)));
-      }
-    }
-  }
-  function shatter(b, impact, side, kick, delay){
-    if(b.melting) return;
-    unlink(b);
-    var sz = size(b), str = fractureProfile(impact).damage;
-    b.melting = true; b.vx = 0; b.vy = 0; b.falling = false;
-    b.el.classList.remove('ws-drop', 'ws-wiggle', 'ws-pop');
-    b.el.querySelectorAll('.ws-face,.ws-nose,.ws-hat').forEach(function(n){ n.remove(); });
-    var wait = reduceMotion ? 0 : (delay || 0);
-    setTimeout(function(){ breakBall(b, sz, str, impact, side, kick || 0); }, wait);
-  }
-  function breakBall(b, sz, str, impact, side, kick){
-    var cx = b.left + sz / 2, by = b.top + sz;
-    depositAt(b.support, cx, sz / 3.5 * 0.3, sz);           // 割れても足元に残る雪
-    removeBall(b);
-    if(reduceMotion) return;
-    var dir = side === 'left' ? -1 : (side === 'right' ? 1 : (Math.random() &lt; 0.5 ? -1 : 1));
-    var n = 3 + Math.round(str * 4), fly = 60 + Math.max(0, impact) * 0.2;
-    for(var i = 0; i &lt; n; i++){
-      var big = i &lt; 2;                                       // 大きめの欠片は最初の2つ
-      var cs = sz * (big ? rnd(0.26, 0.4) : rnd(0.1, 0.22)) * (1.05 - str * 0.3);
-      var a = rnd(-Math.PI * 0.85, -Math.PI * 0.15), sp = fly * rnd(0.5, 1.1);
-      var vx = Math.cos(a) * sp * 0.7 + dir * rnd(10, 60) * str + kick * rnd(0.6, 1);
-      var vy = Math.sin(a) * sp * 0.9;
-      addShard(cx + rnd(-sz * 0.25, sz * 0.25), by - sz * rnd(0.2, 0.6), vx, vy, cs, cs * 0.2, true, 'core',
-               {w: cs, h: cs * rnd(0.55, 0.8), flip: Math.random() &lt; 0.5});
-    }
-    burst(cx, by - sz / 2, sz, 0.4 + str * 0.6, side === 'left' || side === 'right' ? side : null);
-  }
-  /* 崩れた雪だるま：頭が先にちぎれて飛び、胴体が割れ、一番下はひびだけ入って残る */
-  function collapse(r, impact){
-    var parts = chainOf(r);                                  // parts[0] が一番下
-    parts.forEach(function(m){ m.below = null; m.above = null; });
-    updateFaces();
-    var top = parts.length - 1, dirTop = Math.random() &lt; 0.5 ? -1 : 1;
-    var sideTop = dirTop &lt; 0 ? 'left' : 'right', sideMid = dirTop &lt; 0 ? 'right' : 'left';
-    parts.forEach(function(m, i){
-      if(i === 0){
-        m.falling = false; m.vy = 0; m.vx = 0;
-        return;
-      }
-      if(i === top) shatter(m, impact * 1.1, sideTop, dirTop * rnd(120, 220), 0);
-      else shatter(m, impact * 0.9, sideMid, -dirTop * rnd(40, 100), 70);
-    });
-  }
-
-  /* 割れた雪玉から、粒がはじけ飛ぶ */
-  function burst(cx, cy, sz, power, side){
-    var n = Math.min(SHARD_MAX - shards.length, Math.round(sz * (0.9 + power * 1.1)));
-    for(var i = 0; i &lt; n; i++){
-      var a = rnd(0, Math.PI * 2), r = Math.sqrt(Math.random()) * sz * 0.42;
-      var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.8;
-      var dir = side === 'left' ? -1 : (side === 'right' ? 1 : (Math.cos(a) &lt; 0 ? -1 : 1));
-      var vx = dir * rnd(20, 60 + power * 150) + Math.cos(a) * rnd(0, 40);
-      var vy = -rnd(30, 80 + power * 160);
-      addShard(x, y, vx, vy, rnd(1.4, 3.6) * (0.7 + power * 0.5), 0, false, 'chip');
-    }
-  }
-  function updateBall(b, s){
-    if(b.dragging || b.below || b.melting) return;
-    var sz = size(b), single = !b.above;
-    if(b.falling){
-      b.vy = Math.min(MAX_FALL, b.vy + GRAV * s);
-      b.vx *= Math.exp(-2.5 * s);
-      var nl = b.left + b.vx * s;
-      if((nl &lt; 0 || nl &gt; W - sz) &amp;&amp; single &amp;&amp; Math.abs(b.vx) &gt; WALL_V){ b.left = clamp(nl, 0, W - sz); shatter(b, SQUASH_V + Math.abs(b.vx) - WALL_V, nl &lt; 0 ? 'left' : 'right', b.vx * 0.3); return; }
-      if(nl &lt; 0){ nl = 0; b.vx = Math.abs(b.vx) * 0.4; }
-      if(nl &gt; W - sz){ nl = W - sz; b.vx = -Math.abs(b.vx) * 0.4; }
-      var prevBottom = b.top + sz;
-      var newTop = b.top + b.vy * s;
-      b.left = nl;
-      var hit = findLanding(b, prevBottom, newTop + sz, false);
-      if(hit){
-        var impact = b.vy;
-        land(b, hit);
-        if(single &amp;&amp; impact &gt; BREAK_V){ shatter(b, impact, null, 0); return; }
-        var r = root(b);
-        if(!reduceMotion &amp;&amp; chainLen(r) &gt;= 3 &amp;&amp; impact &gt; SNOW_BREAK_V) collapse(r, impact);
-      } else {
-        setPos(b, nl, newTop);
-        layoutAbove(b);
-      }
-      return;
-    }
-    var sup = b.support;
-    if(!sup) return;
-    if(sup.kind === 'ball' &amp;&amp; (balls.indexOf(sup.t) &lt; 0 || sup.t.melting)){
-      b.support = null; b.falling = true; b.vy = 0; return;   // 下の雪玉が消えたら落ちる
-    }
-    if(sup.kind === 'floor'){
-      if(single) rollOnFloor(b, s);
-      sz = size(b);
-      setPos(b, b.left, floorY(b.left + sz / 2) - sz);
-      setVis(b, true);
-    } else if(sup.kind === 'el'){
-      if(single) rollBall(b, s);
-      sz = size(b);
-      var cx = b.left + sz / 2;
-      if(cx &lt; sup.s.x0 || cx &gt; sup.s.x1){ b.support = null; b.falling = true; b.vy = 0; return; }
-      setPos(b, b.left, sup.s.y - surfDepthAt(sup.s, cx) + 2 - sz);
-      setVis(b, sup.s.visible);
-    } else if(sup.kind === 'ball'){
-      var t = sup.t, st = size(t);
-      b.left = t.left + (st - sz) / 2;               // 下の雪玉に乗ったまま一緒に動く（浮かない）
-      setPos(b, b.left, t.top - sz + 2);
-      setVis(b, true);
-    }
-    layoutAbove(b);
-  }
-
-  /* 除雪機：一番下を走り、雪を取り除いて雪玉を押していく */
-  function startPlow(){
-    plowTimer = null;
-    if(!active || reduceMotion || plow) return;
-    var el = document.createElement('div');
-    el.id = 'ws-plow';
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = (new Date().getMonth() === 11) ? SLEIGH_SVG : PLOW_SVG;   // 12月は除雪機の代わりにソリ
-    document.body.appendChild(el);
-    var dir = Math.random() &lt; 0.5 ? 1 : -1;
-    plow = {el: el, dir: dir, x: dir &gt; 0 ? -PLOW_W - 10 : W + 10, svg: el.firstChild, load: 0};
-    placePlow();
-  }
-  function placePlow(){
-    plow.el.style.left = plow.x + 'px';
-    plow.el.style.top = (H - PLOW_H) + 'px';
-    plow.svg.style.transform = plow.dir &lt; 0 ? 'scaleX(-1)' : '';
-  }
-  function schedulePlow(ms){
-    if(plowTimer) clearTimeout(plowTimer);
-    plowTimer = setTimeout(startPlow, ms);
-  }
-  var PLOW_CAP = 30, PLOW_LOAD_MAX = 90; // 刃の前に積む雪の山の高さの上限(px) / 押せる雪の量の上限
-  function updatePlow(s){
-    if(!plow) return;
-    plow.x += plow.dir * PLOW_SPEED * s;
-    var L = plow.x, R = plow.x + PLOW_W;
-    var i0 = binIndex(Math.max(0, L)), i1 = binIndex(Math.min(W, R));
-    // 刃の下の雪はすくい取る（消さずに、刃に載せて運ぶ）
-    var got = 0;
-    for(var i = i0; i &lt;= i1; i++){
-      if(bins[i] &gt; 0){ got += bins[i]; bins[i] = 0; }   // 刃が通った所の雪は全部かき取る
-    }
-    if(got &gt; 1 &amp;&amp; Math.random() &lt; 0.4) puff(plow.dir &gt; 0 ? R : L, H - BASE - 2, 2, 4, 90);
-    plow.load += got;
-    // 積みすぎた分は刃の横へ吹き飛ばして消す
-    if(plow.load &gt; PLOW_LOAD_MAX){
-      plow.load = PLOW_LOAD_MAX;
-      if(Math.random() &lt; 0.6) puff(plow.dir &gt; 0 ? R : L, H - BASE - 4, 3, 6, 110);
-    }
-    // 運んでいる雪は刃の前の山として見せる。壁の奥まで出たら、外へ落として消す
-    var front = plow.dir &gt; 0 ? R + 2 : L - 2;
-    if(!(front &gt;= 0 &amp;&amp; front &lt; W) &amp;&amp; plow.load &gt; 0){
-      var dump = Math.min(plow.load, 300 * s);
-      plow.load -= dump;
-      if(Math.random() &lt; 0.5) puff(plow.dir &gt; 0 ? W - 4 : 4, H - BASE - 6, 2, 3, 80);
-    }
-    // 刃の高さに重なる雪玉は押し出す
-    var plowTop = H - PLOW_H;
-    balls.slice().forEach(function(b){
-      if(b.dragging || b.melting || b.below) return;
-      var sz = size(b);
-      if(b.top + sz &lt;= plowTop || b.top &gt;= H) return;
-      if(b.left + sz &lt;= L || b.left &gt;= R) return;
-      var nl = plow.dir &gt; 0 ? R + 2 : L - sz - 2;
-      if(nl &gt; W || nl + sz &lt; 0){ removeBall(b); return; }
-      setPos(b, nl, b.top);
-      b.vx = 0;
-      layoutAbove(b);
-    });
-    placePlow();
-    if(((plow.dir &gt; 0 &amp;&amp; L &gt; W + 4) || (plow.dir &lt; 0 &amp;&amp; R &lt; -4)) &amp;&amp; plow.load &lt; 1){
-      if(plow.el.parentNode) plow.el.parentNode.removeChild(plow.el);
-      plow = null;
-      schedulePlow(PLOW_EVERY_MS + Math.random() * 10000);
-    }
-  }
-
-  /* 雪だるま・雪玉同士が重ならないように横に押し分ける */
-  function chainBox(r){
-    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, m = r;
-    while(m){
-      var sz = size(m);
-      x0 = Math.min(x0, m.left); x1 = Math.max(x1, m.left + sz);
-      y0 = Math.min(y0, m.top); y1 = Math.max(y1, m.top + sz);
-      m = m.above;
-    }
-    return {root: r, x0: x0, x1: x1, y0: y0, y1: y1};
-  }
-  function nudge(r, dx){
-    var old = r.left;
-    setPos(r, clamp(r.left + dx, 0, W - size(r)), r.top);
-    layoutAbove(r);
-    return r.left - old;                 // 実際に動いた量（画面の端で止まることがある）
-  }
-  function separate(){
-    var roots = balls.filter(function(b){ return !b.below &amp;&amp; !b.melting; });
-    if(roots.length &lt; 2) return;
-    var boxes = roots.map(chainBox);
-    for(var i = 0; i &lt; boxes.length; i++){
-      for(var j = i + 1; j &lt; boxes.length; j++){
-        var A = boxes[i], B = boxes[j];
-        var ox = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0);
-        var oy = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0);
-        if(ox &lt;= 0 || oy &lt;= 3) continue;
-        if(A.root.dragging &amp;&amp; B.root.dragging) continue;
-        if(A.root.dragging || B.root.dragging){
-          // 持ち上げている雪玉にも当たり判定：相手を押しのけて弾く（真上から重ねるときは押さない）
-          var D = A.root.dragging ? A : B, O = D === A ? B : A;
-          if(D.y1 &lt; O.y0 + (O.y1 - O.y0) * 0.35) continue;
-          var dd = (D.x0 + D.x1) / 2 &lt; (O.x0 + O.x1) / 2 ? 1 : -1;
-          var mv = nudge(O.root, dd * ox);
-          if(!O.root.above &amp;&amp; !O.root.below){
-            var sp = Math.abs(D.root.dragV || 0);
-            var push = dd * Math.max(sp * HIT_POWER * clamp(sp / 500, 0.6, 1.8), 120);
-            if(O.root.vx * dd &lt; Math.abs(push)) O.root.vx = push;
-          }
-          if(Math.abs(mv) &lt; ox - 0.5 &amp;&amp; D.root.el){ /* 端で動けない場合はそのまま */ }
-          boxes[i] = chainBox(A.root); boxes[j] = chainBox(B.root);
-          continue;
-        }
-        var dir = (A.x0 + A.x1) / 2 &lt; (B.x0 + B.x1) / 2 ? -1 : 1;
-        var aMoved = nudge(A.root, dir * ox / 2);
-        nudge(B.root, aMoved - dir * ox);        // Aが端で止まった分はBが多く押し出す
-        // ぶつかった玉は、相手に向かう速さを跳ね返す（転がりの衝突）
-        // ぶつかった玉同士で勢いを受け渡す（当てられた玉が転がる）
-        var aS = !A.root.above &amp;&amp; !A.root.below, bS = !B.root.above &amp;&amp; !B.root.below;
-        var rel = (A.root.vx - B.root.vx) * (-dir);   // 近づく速さ
-        if(rel &gt; 0 &amp;&amp; aS &amp;&amp; bS){
-          var ma = Math.pow(size(A.root), 2), mb = Math.pow(size(B.root), 2), e = clamp(0.5 + rel / 1500, 0.5, 0.95);
-          var va = A.root.vx, vb = B.root.vx;
-          A.root.vx = (ma * va + mb * vb - mb * e * (va - vb)) / (ma + mb);
-          B.root.vx = (ma * va + mb * vb + ma * e * (va - vb)) / (ma + mb);
-          // 速く当てるほど威力が上がる（当てられた側を強く弾く）
-          var boost = HIT_POWER * clamp(rel / 600, 0.6, 1.8);
-          if(Math.abs(A.root.vx) &lt; Math.abs(B.root.vx)) B.root.vx *= boost; else A.root.vx *= boost;
-        } else {
-          if(aS &amp;&amp; A.root.vx * (-dir) &gt; 0) A.root.vx *= -0.3;
-          if(bS &amp;&amp; B.root.vx * dir &gt; 0) B.root.vx *= -0.3;
-        }
-        boxes[i] = chainBox(A.root);
-        boxes[j] = chainBox(B.root);
-      }
-    }
-  }
-
-  function settleNow(b){
-    b.falling = false;
-    var hit = findLanding(b, b.top + size(b), 0, true);
-    if(hit) land(b, hit);
-  }
-
-  function updateFaces(){
-    balls.forEach(function(b){
-      b.el.querySelectorAll(':scope &gt; .ws-face,:scope &gt; .ws-nose,:scope &gt; .ws-hat').forEach(function(n){ n.remove(); });
-    });
-    balls.forEach(function(b){
-      if(b.below || chainLen(b) &lt; 3) return;
-      var head = lastOf(b);
-      var face = document.createElement('span'); face.className = 'ws-face'; face.textContent = '• •';
-      var nose = document.createElement('span'); nose.className = 'ws-nose'; nose.textContent = '🥕';
-      var hat = document.createElement('span'); hat.className = 'ws-hat';
-      head.el.appendChild(face); head.el.appendChild(nose); head.el.appendChild(hat);
-    });
-  }
-  function celebrate(r){
-    snowmen++;
-    toast('⛄ 雪だるまができた！（' + snowmen + '体目）');
-    var head = lastOf(r);
-    head.el.classList.remove('ws-pop'); void head.el.offsetWidth; head.el.classList.add('ws-pop');
-    updateFaces();
-  }
-
-  function tap(b){
-    b.el.classList.remove('ws-wiggle'); void b.el.offsetWidth; b.el.classList.add('ws-wiggle');
-    if(b.below) toast('上にのせると雪だるまになるよ');
-    else toast('雪の上で転がすと大きくなるよ');
-  }
-
-  function bindBall(b){
-    var el = b.el, drag = null;
-    el.addEventListener('pointerdown', function(e){
-      if(e.button !== undefined &amp;&amp; e.button !== 0) return;
-      e.preventDefault();
-      drag = {x: e.clientX, y: e.clientY, left: b.left, top: b.top, moved: false, id: e.pointerId,
-              hist: [{t: performance.now(), x: e.clientX}]};
-      b.dragging = true;                 // 押した瞬間から「掴んでいる」扱い（押し分けの対象外）
-      try { el.setPointerCapture(e.pointerId); } catch(_){}
-    });
-    el.addEventListener('pointermove', function(e){
-      if(!drag || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      drag.hist.push({t: performance.now(), x: e.clientX});
-      if(drag.hist.length &gt; 6) drag.hist.shift();
-      if(drag.hist.length &gt;= 2){ var h0 = drag.hist[0], h1 = drag.hist[drag.hist.length-1]; b.dragV = clamp((h1.x - h0.x) / Math.max(16, h1.t - h0.t) * 1000, -900, 900); }
-      if(!drag.moved){
-        if(Math.hypot(dx, dy) &lt; 6) return;
-        drag.moved = true;
-        unlink(b);
-        b.support = null; b.falling = false; b.vy = 0; b.vx = 0;
-        el.classList.add('dragging');
-      }
-      var s = size(b);
-      var nl = clamp(drag.left + dx, 0, W - s), nt = clamp(drag.top + dy, 0, H - s);
-      var step = Math.abs(nl - b.left), gy = groundUnder(nl + s / 2, nt + s);
-      if(!b.above &amp;&amp; !b.below &amp;&amp; gy !== null &amp;&amp; step &gt; 0){
-        nt = gy - s;
-        b.dist = Math.max(b.dist || 0, (s - TIER_PX[1]) / 0.06) + step;
-        consumeSnow(nl + s / 2, gy - 1, Math.min(1.5, step * 0.15));
-        setPos(b, nl, nt);
-        growBall(b, b);
-        drag.left += b.left - nl;
-        drag.top += b.top - clamp(drag.top + dy, 0, H - s);
-      } else setPos(b, nl, nt);
-      layoutAbove(b);
-    });
-    function end(e){
-      if(!drag || e.pointerId !== drag.id) return;
-      var moved = drag.moved, h = drag.hist;
-      drag = null;
-      b.dragging = false;
-      if(!moved){ tap(b); return; }
-      el.classList.remove('dragging');
-      // 手を離す直前の速さで投げる（一人の雪玉だけ。雪だるまは投げない）
-      var throwV = 0;
-      if(h.length &gt;= 2){
-        var a = h[0], z = h[h.length - 1], dt = Math.max(16, z.t - a.t);
-        if(performance.now() - z.t &lt; 120) throwV = clamp((z.x - a.x) / dt * 1000 * 0.7, -900, 900);
-      }
-      if(b.above &amp;&amp; Math.abs(throwV) &gt; 180){
-        // 雪だるまを投げたら形を保てずにばらばらになる
-        var parts = chainOf(b), now2 = performance.now();
-        parts.forEach(function(m){ m.below = null; m.above = null; });
-        updateFaces();
-        parts.forEach(function(m, i){
-          m.support = null; m.falling = true; m.thrownAt = now2;
-          m.vx = throwV * rnd(0.7, 1.15) + rnd(-60, 60) * i;
-          m.vy = -rnd(20, 90) * i;
-        });
-        puff(b.left + size(b) / 2, b.top, 6, size(b) / 2, 60);
-        return;
-      }
-      b.vx = (!b.above &amp;&amp; !b.below) ? throwV : 0;
-      dropBall(b);
-    }
-    el.addEventListener('pointerup', end);
-    el.addEventListener('pointercancel', end);
-  }
-
-  /* 床や面に転がっているだけの雪玉は、しばらくすると溶けて消える（底から沈みながら） */
-  function meltSweep(){
-    var now = Date.now();
-    balls.slice().forEach(function(b){
-      if(b.melting || b.falling || b.below || b.above || b.dragging || !b.support) return;
-      if(now - b.born &lt; MELT_AFTER_MS) return;
-      b.melting = true;
-      b.el.style.transformOrigin = '50% 100%';
-      b.el.style.transform = 'none';
-      b.el.animate([
-        {transform:'scale(1,1)', opacity:1},
-        {transform:'scale(1.06,0.8)', opacity:0.95, offset:0.5},
-        {transform:'scale(1.12,0.35)', opacity:0}
-      ], {duration:1600, fill:'forwards', easing:'ease-in'});
-      setTimeout(function(){ removeBall(b); }, 1650);
-    });
-  }
-
-  /* 雪玉の毎フレーム更新：重力で落下、支えのある雪玉は支えに追従 */
-
-
-  /* ---------- 雪（薄く上から降る・突風・面に積もる） ---------- */
-  function makeFlake(init){
-    var z = Math.random();
-    return {
-      x: Math.random() * W,
-      y: init ? Math.random() * H : -8 - Math.random() * 40,
-      z: z,
-      r: (0.35 + z * 1.0) * (0.8 + Math.random() * 0.4),
-      vy: 28 + z * 55 + Math.random() * 12,
-      amp: 4 + Math.random() * 6,
-      ph: Math.random() * 6.283,
-      fr: 0.35 + Math.random() * 0.5,
-      a: 0.45 + z * 0.45
-    };
-  }
-  function respawn(f){ f.x = Math.random() * W; f.y = -8 - Math.random() * 40; }
-  /* 粉雪の舞い上がり */
-  function puff(x, y, n, spread, up){
-    for(var i = 0; i &lt; n &amp;&amp; puffs.length &lt; 400; i++){
-      puffs.push({x: x + rnd(-spread, spread), y: y + rnd(-3, 3), vx: rnd(-60, 60), vy: -rnd(20, up),
-                  r: rnd(0.3, 1.1), life: rnd(0.6, 1.4), t: 0});
-    }
-  }
-  function updatePuffs(s){
-    for(var i = puffs.length - 1; i &gt;= 0; i--){
-      var q = puffs[i];
-      q.t += s;
-      if(q.t &gt;= q.life){ puffs.splice(i, 1); continue; }
-      q.vy += 140 * s; q.vx += gust * 0.8 * s; q.vx *= Math.exp(-1.5 * s);
-      q.x += q.vx * s; q.y += q.vy * s;
-    }
-  }
-  /* 積もった雪も風で流れてならされる */
-  function driftSnow(s){
-    var n = bins.length, k = Math.min(0.5, 0.35 * s), sh = gust * s * 0.02;
-    var nb = new Float32Array(n);
-    for(var i = 0; i &lt; n; i++){
-      var l = bins[Math.max(0, i - 1)], r = bins[Math.min(n - 1, i + 1)], c = bins[i];
-      var v = c + k * ((l + r) / 2 - c);
-      if(sh &gt; 0) v += (l - c) * Math.min(0.3, sh); else if(sh &lt; 0) v += (r - c) * Math.min(0.3, -sh);
-      nb[i] = Math.max(0, v);
-    }
-    bins = nb;
-    if(Math.abs(gust) &gt; 30 &amp;&amp; Math.random() &lt; s * 3){
-      var x = Math.random() * W; puff(x, floorY(x), 4, 6, 50);
-    }
-  }
-  var shards = [];
-  function makeSprite(){
-    var c = document.createElement('canvas');
-    c.width = c.height = 32;
-    var g = c.getContext('2d');
-    var grd = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    grd.addColorStop(0, 'rgba(255,255,255,1)');
-    grd.addColorStop(0.5, 'rgba(255,255,255,0.75)');
-    grd.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grd;
-    g.fillRect(0, 0, 32, 32);
-    return c;
-  }
-
-  function resize(){
-    if(!cvs) return;
-    W = window.innerWidth; H = window.innerHeight;
-    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-    cvs.width = Math.round(W * DPR);
-    cvs.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var nb = Math.ceil(W / BIN) + 1, nbins = new Float32Array(nb);
-    for(var i = 0; i &lt; nb; i++){ nbins[i] = (bins &amp;&amp; bins[i] !== undefined) ? bins[i] : FLOOR_INIT; }
-    bins = nbins;
-    var n = clamp(Math.round(W * H / 6500), 50, 200);
-    while(flakes.length &lt; n) flakes.push(makeFlake(true));
-    flakes.length = n;
-  }
-
-  function updateFlakes(s, t){
-    for(var i = 0; i &lt; flakes.length; i++){
-      var f = flakes[i], py = f.y;
-      if(f.px || f.py){ f.x += f.px * s; f.y += f.py * s; var dk = Math.exp(-3 * s); f.px *= dk; f.py *= dk; if(Math.abs(f.px) &lt; 2 &amp;&amp; Math.abs(f.py) &lt; 2){ f.px = 0; f.py = 0; } }
-      f.y += f.vy * s;
-      f.x += (gust * (0.3 + f.z) + Math.cos(t * f.fr + f.ph) * f.amp) * s;
-      if(f.x &lt; -10) f.x = W + 5;
-      if(f.x &gt; W + 10) f.x = -5;
-      var landed = false, fy = floorY(f.x);
-      if(py &lt;= fy &amp;&amp; f.y &gt;= fy){
-        var bi = binIndex(f.x);
-        bins[bi] = Math.min(FLOOR_MAX, bins[bi] + 0.2);
-        landed = true;
-      }
-      for(var k = 0; !landed &amp;&amp; k &lt; surfaces.length; k++){
-        var su = surfaces[k];
-        if(!su.visible || topFree(su) || f.x &lt; su.x0 || f.x &gt; su.x1) continue;
-        var ty = su.y - surfDepthAt(su, f.x);
-        if(py &lt;= ty &amp;&amp; f.y &gt;= ty){
-          addSurfAt(su, f.x, 0.2);
-          landed = true;
-        }
-      }
-      if(!landed){
-        for(var bb = 0; bb &lt; balls.length; bb++){
-          var ba = balls[bb];
-          if(ba.melting) continue;
-          var br = size(ba) / 2, bdx = f.x - (ba.left + br);
-          if(bdx &lt;= -br || bdx &gt;= br) continue;
-          var bty = ba.top + br - Math.sqrt(br * br - bdx * bdx);
-          if(py &lt;= bty + 2 &amp;&amp; f.y &gt;= bty){ landed = true; break; }
-        }
-      }
-      if(!landed &amp;&amp; plow &amp;&amp; f.x &gt;= plow.x &amp;&amp; f.x &lt;= plow.x + PLOW_W &amp;&amp; f.y &gt;= H - PLOW_H + 8){
-        plow.load += 0.05; landed = true;
-      }
-      if(landed) respawn(f);
-    }
-  }
-
-  /* 面の雪は、ページと一緒にスクロールするDOM要素として描く（キャンバスだと少し遅れて見えるため） */
-  var surfLayer = null;
-  var snowDivs = [];
-  var MOUND_SVG = '&lt;svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" style="display:block;overflow:visible"&gt;&lt;path d="M0 100 Z" fill="url(#ws-mound-g)"/&gt;&lt;/svg&gt;';
-  var MOUND_DEFS = '&lt;svg width="0" height="0" style="position:absolute;left:0;top:0" aria-hidden="true"&gt;&lt;defs&gt;&lt;linearGradient id="ws-mound-g" x1="0" y1="0" x2="0" y2="1"&gt;&lt;stop offset="0" stop-color="#ffffff"/&gt;&lt;stop offset=".55" stop-color="#f4faff"/&gt;&lt;stop offset="1" stop-color="#cfe2f3"/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;/svg&gt;';
-  /* 列ごとの高さで、面の雪の上面を描く（転がした場所だけくぼむ） */
-  /* 面の雪の上面：列ごとの高さを、端ほど薄くなめらかにつないで描く（丸みのある積もり方） */
-  function setMound(k, w, h){
-    var cols = k.cols || [h], n = cols.length, pts = [];
-    for(var i = 0; i &lt; n; i++){
-      var x = Math.min(w, (i + 0.5) * BIN), edge = Math.max(0, Math.min(x, w - x));
-      var f = edge &gt;= 12 ? 1 : Math.max(0.35, Math.sqrt(edge / 12));
-      pts.push([x, h - cols[i] * f]);
-    }
-    var d = 'M0 ' + h.toFixed(2) + ' L0 ' + pts[0][1].toFixed(2);
-    for(var j = 0; j &lt; n - 1; j++){
-      d += ' Q' + pts[j][0].toFixed(1) + ' ' + pts[j][1].toFixed(2) + ' ' +
-           ((pts[j][0] + pts[j + 1][0]) / 2).toFixed(1) + ' ' + ((pts[j][1] + pts[j + 1][1]) / 2).toFixed(2);
-    }
-    var L = pts[n - 1];
-    d += ' Q' + L[0].toFixed(1) + ' ' + L[1].toFixed(2) + ' ' + w.toFixed(1) + ' ' + L[1].toFixed(2) +
-         ' L' + w.toFixed(1) + ' ' + h.toFixed(2) + ' Z';
-    k.svg.setAttribute('viewBox', '0 0 ' + w.toFixed(1) + ' ' + h.toFixed(2));
-    k.path.setAttribute('d', d);
-  }
-  function drawSurfaces(){
-    if(!surfLayer){
-      surfLayer = document.createElement('div');
-      surfLayer.id = 'ws-surf';
-      surfLayer.setAttribute('aria-hidden', 'true');
-      surfLayer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40;';
-      surfLayer.innerHTML = MOUND_DEFS;
-      document.body.appendChild(surfLayer);
-    }
-    var sx = window.pageXOffset || 0;
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var k = surfaces[i];
-      if(!k.snow){
-        // 固定・追従（sticky）・相対配置の要素は、その要素の中に雪を置く（要素と一緒に動くのでずれない）
-        // それ以外は、ページ座標に置いた雪のレイヤーに描く
-        var cs = getComputedStyle(k.el);
-        var inEl = /^(sticky|fixed|relative|absolute)$/.test(cs.position) &amp;&amp; cs.overflow === 'visible' &amp;&amp; !/^(IMG|PICTURE|IFRAME|CANVAS|VIDEO)$/.test(k.el.tagName);
-        k.inEl = inEl;
-        k.snow = document.createElement('div');
-        k.snow.className = 'ws-surf-snow';
-        k.snow.style.cssText = 'position:absolute;pointer-events:none;display:none';
-        k.snow.innerHTML = MOUND_SVG;
-        k.svg = k.snow.firstChild; k.path = k.svg.querySelector('path');
-        (inEl ? k.el : surfLayer).appendChild(k.snow);
-        snowDivs.push(k.snow);
-        k.geo = '';
-      }
-      var h = k.depth, w = k.x1 - k.x0, show, geo, st = k.snow.style;
-      if(k.inEl){
-        var iw = k.ew - k.rl - k.rr;
-        show = h &gt;= 0.3 &amp;&amp; iw &gt;= 8;
-        geo = show ? [k.ver, k.rl, iw, h].join(',') : 'off';
-        if(geo === k.geo) continue;
-        k.geo = geo;
-        if(!show){ st.display = 'none'; continue; }
-        st.display = '';
-        st.left = k.rl + 'px';
-        st.top = (1 - h) + 'px';   // 要素の上端（少し内側）を底にする（メニューは余白の中に雪を乗せる）
-        st.width = iw + 'px';
-        st.height = h + 'px';
-        setMound(k, iw, h);
-      } else {
-        show = h &gt;= 0.3 &amp;&amp; w &gt;= 8;
-        geo = show ? [k.ver, k.x0, k.docTop, w, h, (k.op === undefined ? 1 : k.op).toFixed(2)].join(',') : 'off';
-        if(geo === k.geo) continue;
-        k.geo = geo;
-        if(!show){ st.display = 'none'; continue; }
-        st.display = '';
-        st.opacity = k.op === undefined ? 1 : k.op;
-        st.left = (k.x0 + sx) + 'px';
-        st.top = (k.docTop + 1 - h) + 'px';
-        st.width = w + 'px';
-        st.height = h + 'px';
-        setMound(k, w, h);
-      }
-    }
-  }
-  /* サイト情報の雪の上にトナカイ */
-  function drawReindeer(){
-    var st = document.getElementById('siteToday'), w = st &amp;&amp; st.closest ? st.closest('.widget') : null;
-    var k = w ? surfMap.get(w) : null;
-    var show = !!(k &amp;&amp; k.visible &amp;&amp; k.depth &gt;= 1 &amp;&amp; surfaces.indexOf(k) &gt;= 0);
-    if(!show){ if(reindeer) reindeer.style.display = 'none'; return; }
-    if(!reindeer){
-      reindeer = document.createElement('img');
-      reindeer.id = 'ws-reindeer';
-      reindeer.setAttribute('aria-hidden', 'true');
-      reindeer.style.cssText = 'position:absolute;width:48px;height:48px;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:45';
-      reindeer.alt = '';
-      reindeer.src = REINDEER_IMAGE;
-      surfLayer.appendChild(reindeer);
-    }
-    var x = k.x0 + (k.x1 - k.x0) * 0.72;
-    var top = k.y + 1 - surfDepthAt(k, x) - 48;
-    var nav = document.querySelector('.gnav'), nr = nav ? nav.getBoundingClientRect() : null;
-    // 頭だけメニューに隠れる状態を避け、画像全体が重なる時だけ非表示にする。
-    if(top &lt; 0 || (nr &amp;&amp; nr.height &gt; 0 &amp;&amp; top &lt; nr.bottom &amp;&amp; top + 48 &gt; nr.top &amp;&amp; x + 24 &gt; nr.left &amp;&amp; x - 24 &lt; nr.right)){
-      reindeer.style.display = 'none'; return;
-    }
-    reindeer.style.display = '';
-    reindeer.style.opacity = k.op === undefined ? 1 : k.op;
-    reindeer.style.left = (x - 24 + window.pageXOffset) + 'px';
-    reindeer.style.top = (k.docTop + 1 - surfDepthAt(k, x) - 48) + 'px';
-  }
-  function drawFloor(){
-    var n = bins.length, grd = ctx.createLinearGradient(0, H - 24, 0, H);
-    grd.addColorStop(0, 'rgba(255,255,255,0.98)');
-    grd.addColorStop(1, 'rgba(214,232,247,0.96)');
-    ctx.beginPath();
-    var px = 0, py = H - BASE - bins[0];
-    ctx.moveTo(0, H);
-    ctx.lineTo(0, py);
-    for(var i = 1; i &lt; n; i++){
-      var cx = i * BIN, cy = H - BASE - bins[i];
-      ctx.quadraticCurveTo(px, py, (px + cx) / 2, (py + cy) / 2);
-      px = cx; py = cy;
-    }
-    ctx.quadraticCurveTo(px, py, W, py);
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fillStyle = grd;
-    ctx.fill();
-  }
-  // ツール画面（body.tools-active）では雪を積もらせない
-  function noPile(){ return document.body.classList.contains('tools-active'); }
-  function draw(){
-    if(!ctx) return;
-    ctx.clearRect(0, 0, W, H);
-    if(!noPile()){ drawFloor(); drawSurfaces(); }
-    drawReindeer();
-    drawShards();
-    if(plow &amp;&amp; plow.load &gt; 0.5 &amp;&amp; !noPile()){
-      // 除雪機が運んでいる雪の山（運んでいる量に応じて大きくなる）
-      var dir = plow.dir, fx = dir &gt; 0 ? plow.x + PLOW_W + 2 : plow.x - 2;
-      var hh = Math.min(PLOW_CAP, 4 + Math.sqrt(plow.load) * 2.6), ww = Math.min(72, 30 + plow.load * 0.2);
-      var base = H - BASE;
-      ctx.beginPath();
-      ctx.moveTo(fx, base);
-      ctx.bezierCurveTo(fx + dir * ww * 0.15, base - hh * 1.3, fx + dir * ww * 0.7, base - hh * 1.3, fx + dir * ww, base);
-      ctx.closePath();
-      ctx.fillStyle = SNOW;
-      ctx.fill();
-    }
-    if(!reduceMotion){
-      for(var i = 0; i &lt; flakes.length; i++){
-        var f = flakes[i], d = f.r * 7;
-        var edge = Math.min(f.y / 160, (H - f.y) / 160, 1); ctx.globalAlpha = f.a * Math.max(0.15, edge);
-        ctx.drawImage(sprite, f.x - d / 2, f.y - d / 2, d, d);
-      }
-      for(var j = 0; j &lt; puffs.length; j++){
-        var q = puffs[j], dd = q.r * 7;
-        ctx.globalAlpha = 0.85 * (1 - q.t / q.life);
-        ctx.drawImage(sprite, q.x - dd / 2, q.y - dd / 2, dd, dd);
-      }
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  function frame(now){
-    loopId = requestAnimationFrame(frame);
-    var dt = now - lastT;
-    if(dt &lt; FRAME_MS &amp;&amp; !scrollDirty) return;
-    lastT = now;
-    var s = Math.min(dt, 100) / 1000, t = now / 1000;
-    scrollDirty = false; lastScan = now; scan();   // 毎フレーム位置を取り直して、面と雪がずれないようにする
-    if(now &gt; nextGust){
-      gustTarget = (Math.random() &lt; 0.5 ? -1 : 1) * (25 + Math.random() * 55);
-      gustUntil = now + 2200;
-      nextGust = now + 7000 + Math.random() * 8000;
-    }
-    if(now &gt; gustUntil) gustTarget = 0;
-    gust += (gustTarget - gust) * Math.min(1, s * 1.2);
-    updateFlakes(s, t);
-    driftSnow(s);
-    updatePuffs(s);
-    updatePlow(s);
-    updateShards(s);
-    spillSurfaces(s);
-    slumpSurfaces(s);
-    if(now - lastAlive &gt; 150){ lastAlive = now; checkAlive(); }
-    for(var i = 0; i &lt; balls.length; i++) updateBall(balls[i], s);
-    separate();
-    draw();
-  }
-
-  /* 画面クリック：雪の上（地面・要素の上端の雪）に触れると雪玉ができて落ちる */
-  /* 雪の上にあるか（雪が積もっている場所だけ転がして雪玉を作れる） */
-  function snowAt(x, y){
-    if(!bins) return null;
-    var fy = floorY(x);
-    if(y &gt;= fy - 6 &amp;&amp; y &lt;= H &amp;&amp; bins[binIndex(x)] &gt;= 0.8) return {kind: 'floor'};
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var k = surfaces[i];
-      if(!k.visible || x &lt; k.x0 || x &gt; k.x1) continue;
-      var dk = surfDepthAt(k, x);
-      if(dk &gt;= 0.8 &amp;&amp; Math.abs(y - (k.y - dk)) &lt;= 8) return {kind: 'el', s: k};
-    }
-    return null;
-  }
-  /* 転がった場所の雪を少し取り込む */
-  function consumeSnow(x, y, amount){
-    var sn = snowAt(x, y);
-    if(!sn) return false;
-    // 転がした場所（真ん中）を減らし、両隣は少しだけ。離れた所の雪は減らさない
-    for(var d = -1; d &lt;= 1; d++){
-      var f = d === 0 ? 1 : 0.35, xx = x + d * BIN;
-      if(sn.kind === 'floor'){
-        var bi = binIndex(xx);
-        bins[bi] = Math.max(0, bins[bi] - amount * f);
-      } else {
-        takeSurfAt(sn.s, xx, amount * f);
-      }
-    }
-    return true;
-  }
-  /* 転がした距離に応じて雪玉が大きくなる（150pxで中、400pxで大） */
-  /* 玉の真下にある雪面の高さ（近くに雪がなければ null） */
-  function groundUnder(x, bottom){
-    if(!bins) return null;
-    var fy = floorY(x);
-    if(bottom &gt;= fy - 28 &amp;&amp; bins[binIndex(x)] &gt;= 0.2) return fy;
-    for(var i = 0; i &lt; surfaces.length; i++){
-      var k = surfaces[i];
-      if(!k.visible || x &lt; k.x0 || x &gt; k.x1 || surfDepthAt(k, x) &lt; 0.2) continue;
-      var sy = k.y - surfDepthAt(k, x);
-      if(Math.abs(bottom - sy) &lt;= 28) return sy;
-    }
-    return null;
-  }
-  function grownDiameter(distance, width, height){
-    return Math.min(MAX_BALL_PX, Math.min(width, height) * 0.45, TIER_PX[1] + distance * 0.06);
-  }
-  function growBall(b, g){
-    // 転がした距離に応じて少しずつ大きくなる（見た目は連続的に変化）
-    var px = grownDiameter(g.dist, W, H);
-    if(px &lt;= (b.px || TIER_PX[1])) return;
-    var old = size(b);
-    b.px = px;
-    b.tier = px &gt;= 46 ? 3 : (px &gt;= 33 ? 2 : 1);
-    b.el.style.width = b.el.style.height = px + 'px';
-    setPos(b, b.left - (px - old) / 2, b.top - (px - old));
-  }
-
-  /* 雪の上を押さえて動かす（転がす）と雪玉ができる。押すだけ・雪のない所では作れない */
-  /* 押したまま素早く動かすと、雪を吹っ飛ばせる（軽い処理：近くの粒だけ動かす） */
-  var blow = null;
-  function onBlowDown(e){
-    if(!active) return;
-    if(e.button !== undefined &amp;&amp; e.button !== 0) return;
-    var tg = e.target;
-    if(tg &amp;&amp; tg.closest &amp;&amp; tg.closest('.ws-ball')) return;
-    blow = {id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now()};
-  }
-  function onBlowMove(e){
-    if(!blow || e.pointerId !== blow.id) return;
-    var now = performance.now(), dt = Math.max(8, now - blow.t);
-    var dx = e.clientX - blow.x, dy = e.clientY - blow.y;
-    var vx = dx / dt * 1000, vy = dy / dt * 1000, sp = Math.hypot(vx, vy);
-    blow.x = e.clientX; blow.y = e.clientY; blow.t = now;
-    if(sp &lt; 500 || (roll &amp;&amp; roll.ball)) return;          // ゆっくりは雪玉づくり、素早くは吹っ飛ばす
-    if(roll &amp;&amp; !roll.ball){ roll = null; detachRoll(); }
-    var x = e.clientX, y = e.clientY, R = 70, k = Math.min(1.6, sp / 900);
-    for(var i = 0; i &lt; flakes.length; i++){
-      var f = flakes[i], ox = f.x - x, oy = f.y - y;
-      if(ox * ox + oy * oy &gt; R * R) continue;
-      f.px = (f.px || 0) + vx * 0.6 * k;
-      f.py = (f.py || 0) + vy * 0.6 * k - 40;
-    }
-    // 地面の雪を巻き上げる
-    if(bins &amp;&amp; y &gt; floorY(x) - 40){
-      var i0 = binIndex(x - 20), i1 = binIndex(x + 20);
-      for(var j = i0; j &lt;= i1; j++){
-        if(bins[j] &gt; 0.3){
-          var take = Math.min(bins[j], 0.6);
-          bins[j] -= take;
-          if(puffs.length &lt; 400) puffs.push({x: j * BIN, y: H - BASE - bins[j], vx: vx * 0.5 * rnd(0.6, 1.2), vy: -rnd(60, 200),
-                                             r: rnd(0.4, 1.2), life: rnd(0.7, 1.5), t: 0});
-        }
-      }
-    }
-    // 要素の上の雪も吹き飛ぶ
-    for(var m = 0; m &lt; surfaces.length; m++){
-      var su = surfaces[m];
-      if(!su.visible || x &lt; su.x0 || x &gt; su.x1 || Math.abs(y - su.y) &gt; 30 || surfDepthAt(su, x) &lt; 0.5) continue;
-      takeSurfAt(su, x, 0.5);
-      puff(x, su.y - surfDepthAt(su, x), 4, 10, 120);
-      for(var q = puffs.length - 4; q &lt; puffs.length; q++) if(q &gt;= 0) puffs[q].vx += vx * 0.5;
-    }
-  }
-  function onBlowUp(e){ if(blow &amp;&amp; e.pointerId === blow.id) blow = null; }
-  function onSnowDown(e){
-    if(!active || roll) return;
-    if(e.button !== undefined &amp;&amp; e.button !== 0) return;
-    var tg = e.target;
-    if(tg &amp;&amp; tg.closest &amp;&amp; tg.closest('.ws-ball,#ws-toast,#ws-plow')) return;
-    var x = e.clientX, y = e.clientY;
-    if(!snowAt(x, y)) return;
-    roll = {id: e.pointerId, x0: x, y0: y, lastX: x, lastY: y, ball: null, dist: 0,
-            hist: [{t: performance.now(), x: x}]};
-    window.addEventListener('pointermove', onRollMove);
-    window.addEventListener('pointerup', onRollUp);
-    window.addEventListener('pointercancel', onRollUp);
-  }
-  function onRollMove(e){
-    var g = roll;
-    if(!g || e.pointerId !== g.id) return;
-    g.hist.push({t: performance.now(), x: e.clientX});
-    if(g.hist.length &gt; 6) g.hist.shift();
-    if(!g.ball){
-      if(Math.hypot(e.clientX - g.x0, e.clientY - g.y0) &lt; 8) return;
-      if(balls.length &gt;= MAX_BALLS){
-        toast('雪玉がいっぱい！ 雪だるまを作ってみよう');
-        roll = null;
-        detachRoll();
-        return;
-      }
-      var nb = createBall(g.x0 - TIER_PX[1] / 2, g.y0 - TIER_PX[1] / 2, 1, false);
-      nb.dragging = true;
-      nb.el.classList.remove('ws-drop');
-      nb.el.classList.add('dragging');
-      g.ball = nb;
-    }
-    var b = g.ball, sz = size(b);
-    var nl = clamp(b.left + (e.clientX - g.lastX), 0, W - sz);
-    var nt = clamp(b.top + (e.clientY - g.lastY), 0, H - sz);
-    var cxr = nl + sz / 2, gy = groundUnder(cxr, nt + sz);
-    if(gy !== null) nt = gy - sz;                     // 雪の上では玉を雪面に沿わせて転がす
-    var step = Math.abs(nl - b.left);
-    if(gy !== null &amp;&amp; step &gt; 0){
-      g.dist += step;                                 // 雪の上を転がした距離だけ大きくなる
-      consumeSnow(cxr, gy - 1, Math.min(1.5, step * 0.15));
-      b.rot += step / (sz / 2) * 57.3 * (nl &gt; b.left ? 1 : -1);
-      b.el.style.transform = 'rotate(' + b.rot.toFixed(1) + 'deg)';
-    }
-    setPos(b, nl, nt);
-    g.lastX = e.clientX; g.lastY = e.clientY;
-    growBall(b, g);
-  }
-  function detachRoll(){
-    window.removeEventListener('pointermove', onRollMove);
-    window.removeEventListener('pointerup', onRollUp);
-    window.removeEventListener('pointercancel', onRollUp);
-  }
-  function onRollUp(e){
-    var g = roll;
-    if(!g || e.pointerId !== g.id) return;
-    roll = null;
-    detachRoll();
-    if(!g.ball){
-      if(Math.hypot(e.clientX - g.x0, e.clientY - g.y0) &lt; 8) toast('雪の上で転がすと雪玉ができるよ');
-      return;
-    }
-    var b = g.ball;
-    b.dist = g.dist;
-    b.dragging = false;
-    b.el.classList.remove('dragging');
-    var throwV = 0, h = g.hist;
-    if(h.length &gt;= 2){
-      var a = h[0], z = h[h.length - 1], dt = Math.max(16, z.t - a.t);
-      if(performance.now() - z.t &lt; 120) throwV = clamp((z.x - a.x) / dt * 1000 * 0.7, -900, 900);
-    }
-    b.vx = throwV;
-    dropBall(b);
-  }
-
-
-  function onScroll(){
-    scrollDirty = true;
-    // 描画は既存のanimation frameにまとめ、同じフレームで二重に測定・描画しない。
-    if(active &amp;&amp; reduceMotion &amp;&amp; !loopId){
-      loopId = requestAnimationFrame(function(){ loopId = 0; redrawStatic(); });
-    }
-  }
-  function onResize(){
-    lastStyleScan = -Infinity;
-    resize();
-    scan();
-    if(reduceMotion) redrawStatic();
-    else scrollDirty = true;
-  }
-  function redrawStatic(){
-    if(!active) return;
-    scan();
-    balls.forEach(function(b){ if(!b.dragging &amp;&amp; !b.below &amp;&amp; !b.melting) updateBall(b, 0); });
-    separate();
-    draw();
-  }
-  function onVis(){
-    if(!document.hidden) sync();
-    if(!active || reduceMotion) return;
-    if(document.hidden){
-      if(loopId){ cancelAnimationFrame(loopId); loopId = 0; }
-    } else if(!loopId){
-      lastT = performance.now();
-      loopId = requestAnimationFrame(frame);
-    }
-  }
-
-  /* ---------- ライフサイクル ---------- */
-  function activate(){
-    if(active) return;
-    active = true;
-    document.body.classList.add('winter-snow');
-    cvs = document.createElement('canvas');
-    cvs.id = 'ws-snow';
-    cvs.setAttribute('aria-hidden', 'true');
-    ctx = cvs.getContext('2d');
-    sprite = makeSprite();
-    document.body.appendChild(cvs);
-    resize();
-    scan();
-    lastScan = performance.now();
-    document.addEventListener('pointerdown', onSnowDown);
-    document.addEventListener('pointerdown', onBlowDown);
-    window.addEventListener('pointermove', onBlowMove, {passive: true});
-    window.addEventListener('pointerup', onBlowUp);
-    window.addEventListener('pointercancel', onBlowUp);
-    window.addEventListener('resize', onResize);
-    window.addEventListener('scroll', onScroll, {passive: true});
-    document.addEventListener('visibilitychange', onVis);
-    sweepTimer = setInterval(meltSweep, MELT_SWEEP_MS);
-    if(reduceMotion){
-      redrawStatic();
-    } else {
-      lastT = performance.now();
-      nextGust = lastT + 3000;
-      loopId = requestAnimationFrame(frame);
-      schedulePlow(PLOW_FIRST_MS);
-    }
-  }
-  function deactivate(){
-    if(!active) return;
-    active = false;
-    document.body.classList.remove('winter-snow');
-    if(loopId){ cancelAnimationFrame(loopId); loopId = 0; }
-    if(sweepTimer){ clearInterval(sweepTimer); sweepTimer = null; }
-    if(plowTimer){ clearTimeout(plowTimer); plowTimer = null; }
-    if(plow &amp;&amp; plow.el.parentNode) plow.el.parentNode.removeChild(plow.el);
-    plow = null;
-    if(reindeer &amp;&amp; reindeer.parentNode) reindeer.parentNode.removeChild(reindeer);
-    reindeer = null;
-    document.removeEventListener('pointerdown', onSnowDown);
-    document.removeEventListener('pointerdown', onBlowDown);
-    window.removeEventListener('pointermove', onBlowMove);
-    window.removeEventListener('pointerup', onBlowUp);
-    window.removeEventListener('pointercancel', onBlowUp);
-    detachRoll();
-    roll = null;
-    window.removeEventListener('resize', onResize);
-    window.removeEventListener('scroll', onScroll);
-    document.removeEventListener('visibilitychange', onVis);
-    balls.slice().forEach(removeBall);
-    if(cvs &amp;&amp; cvs.parentNode) cvs.parentNode.removeChild(cvs);
-    cvs = null; ctx = null; flakes = []; surfaces = []; bins = null; shards = [];
-    if(surfLayer &amp;&amp; surfLayer.parentNode) surfLayer.parentNode.removeChild(surfLayer);
-    surfLayer = null; surfMap = new WeakMap(); tracked = []; switchAt = -1e9;
-    surfaceCandidates = []; lastStyleScan = -Infinity;
-    snowDivs.forEach(function(d){ if(d.parentNode) d.parentNode.removeChild(d); }); snowDivs = [];
-    var t = document.getElementById('ws-toast');
-    if(t) t.remove();
-    snowmen = 0;
-  }
-  function sync(){
-    if(isWinter(new Date())) activate(); else deactivate();
-  }
-  sync();
-  syncTimer = setInterval(sync, 60000);
-})();
-&lt;/script&gt;
+&lt;style&gt;.widget:has(#siteToday){margin-top:32px}&lt;/style&gt;
 
 &lt;style id="readability-header-fix"&gt;
 /* ===== 見やすさ改善 + ヘッダー浮き修正 ===== */
@@ -10002,7 +8448,7 @@ body.tools-app #nk-chat{top:64px!important;bottom:auto!important;left:auto!impor
 #tools-page .tl-tab,#tools-page .tl-chip{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
 #tools-page .tl-tab:active,#tools-page .tl-chip:active{transform:scale(.96)}
 #tools-page .tl-search{transition:border-color .2s ease,box-shadow .2s ease}
-#tools-page .tl-search:focus-within{animation:tlGlow 1.8s ease-in-out infinite}
+#tools-page .tl-search:focus-within{animation:none}
 #tools-page .tl-star{transition:color .2s ease,transform .15s ease}
 #tools-page .tl-star:active{transform:scale(.85)}
 #tools-page .tl-star.tl-pop{animation:tlPop .4s cubic-bezier(.3,1.5,.5,1)}
@@ -10017,9 +8463,9 @@ body.tools-app #nk-chat{top:64px!important;bottom:auto!important;left:auto!impor
 .tl-hub{transition:transform .15s ease,filter .15s ease}
 .tl-hub:active{transform:scale(.96)}
 .tl-hub:hover{transform:translateY(-2px)}
-.tl-load{background:radial-gradient(circle at 50% 50%,#1d2a66 0%,#080a14 55%,#000 100%);background-size:200% 200%;animation:tlAura 9s ease-in-out infinite alternate}
-.tl-ring{animation:tlRingGlow 2.4s ease-in-out infinite}
-.tl-pct{animation:tlPulse 2s ease-in-out infinite}
+.tl-load{background:radial-gradient(circle at 50% 50%,#1d2a66 0%,#080a14 55%,#000 100%);background-size:200% 200%;animation:none}
+.tl-ring{animation:none}
+.tl-pct{animation:none}
 .tl-ring-fg{transition:stroke-dashoffset .2s linear,stroke .4s ease}
 
 @media (prefers-reduced-motion: reduce){
@@ -10067,10 +8513,10 @@ body:not(.dark-mode) .tl-hub{background:#2f6fe0;color:#fff}
 .tl-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
 .tl-ring-fg{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;filter:drop-shadow(0 0 6px rgba(120,160,255,.55));transition:none}
 .tl-ring-dot{fill:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
-.tl-orbit{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(127,170,255,.32);animation:tlSpin 18s linear infinite}
+.tl-orbit{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(127,170,255,.32);animation:none}
 .tl-orbit::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#7fb0ff;box-shadow:0 0 10px #7fb0ff}
 .tl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:2.5rem;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(120,160,255,.5);animation:tlPctIn .5s cubic-bezier(.2,.8,.2,1) both}
-.tl-load-label{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.42em;color:rgba(255,255,255,.7);text-indent:.42em;animation:tlLabel 1.8s ease-in-out infinite}
+.tl-load-label{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.42em;color:rgba(255,255,255,.7);text-indent:.42em;animation:none}
 @media (max-width:480px){.tl-ring-wrap{width:150px;height:150px}.tl-pct{font-size:2rem}}
 /* ライト */
 body:not(.dark-mode) .tl-ring-track{stroke:rgba(31,45,74,.1)}
@@ -10409,14 +8855,6 @@ const TL_TOOLS = [
     src:'https://zygote.ai.studio/utopia/',
     icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="m15 9-2 5-4 2 2-5z"/&gt;' }
 ,
-  { id:'sushida', img:'https://game.watch.impress.co.jp/img/gmw/list/1462/007/1.jpg', path:'/sushida', name:'寿司打', category:'ゲーム',
-    desc:'寿司打（タイピングゲーム）をサイト内で表示', color:'#d9485f',
-    src:'https://happy-deployer-pro.lovable.app/',
-    icon:'&lt;rect x="3" y="7" width="18" height="10" rx="2"/&gt;&lt;path d="M7 11h.01M11 11h.01M15 11h.01M8 14h8"/&gt;' },
-  { id:'browser', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE1TfE8vZaJ-fVhq3Jk7MGOrMMEqwrnJkIqb0V8VkJbA&amp;s', path:'/browser', name:'Browser', category:'ブラウザ',
-    desc:'Webブラウザ（Browser）をサイト内で表示', color:'#2b5fd9',
-    src:'https://cheerful-logic-forge.lovable.app/browser.html',
-    icon:'&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/&gt;' },
   { id:'line', img:'https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg?utm_source=ja.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original', path:'/line', name:'LINE', category:'動画・SNS',
     desc:'LINE メッセンジャーをサイト内で表示', color:'#06c755',
     src:'https://linedayo.onrender.com/',
@@ -10623,5 +9061,16 @@ body:not(.dark-mode) #nk-double .nd-close:hover{background:#f5f7fa!important}
   document.head.appendChild(st);
 })();
 </script>
+<style id="tag-image-polish">
+#links-page .link-tag-bar{gap:8px;padding:4px 2px 6px}
+#links-page .tag-chip{border-radius:999px!important;padding:7px 15px!important;font-size:.78rem!important;font-weight:700;letter-spacing:.02em;border:1px solid color-mix(in oklab,var(--tag-color,var(--primary)) 28%,transparent)!important;background:color-mix(in oklab,var(--tag-color,var(--primary)) 10%,var(--surface))!important;box-shadow:inset 0 1px 0 color-mix(in oklab,#fff 8%,transparent);transition:background .15s,border-color .15s,color .15s}
+#links-page .tag-chip:hover{border-color:color-mix(in oklab,var(--tag-color,var(--primary)) 60%,transparent)!important;background:color-mix(in oklab,var(--tag-color,var(--primary)) 18%,var(--surface))!important}
+#links-page .tag-chip.active{background:var(--tag-color,var(--primary))!important;border-color:var(--tag-color,var(--primary))!important;color:#fff!important;box-shadow:0 4px 14px -6px color-mix(in oklab,var(--tag-color,var(--primary)) 70%,transparent)!important}
+#links-page .tag-chip[data-tag="ALL"]{--tag-color:var(--primary)}
+#links-page .lk-tag{border-radius:999px!important;padding:2px 8px!important;font-weight:700;background:color-mix(in oklab,var(--tag-color,var(--primary)) 18%,transparent)!important;color:var(--tag-color,var(--primary))!important;border:1px solid color-mix(in oklab,var(--tag-color,var(--primary)) 35%,transparent)}
+#links-page .link-cat li a::before{width:38px!important;height:38px!important;border-radius:12px!important;font-size:.9rem!important;font-weight:800;color:var(--primary)!important;background:linear-gradient(145deg,color-mix(in oklab,var(--primary) 22%,var(--surface)),color-mix(in oklab,var(--primary) 6%,var(--surface)))!important;border:1px solid color-mix(in oklab,var(--primary) 30%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in oklab,#fff 12%,transparent),0 3px 10px -6px color-mix(in oklab,var(--primary) 60%,transparent)}
+#links-page .link-cat li a{grid-template-columns:40px minmax(0,1fr) auto!important}
+.game-card img,.cg-hero-card img,.news-card img{border-radius:12px;object-fit:cover;box-shadow:0 6px 18px -10px rgba(0,0,0,.55)}
+</style>
 </body>
 </html>
