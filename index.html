@@ -8266,11 +8266,11 @@ html body #nk-chat.closing:not(.nk-chat-full){animation:nkChatToBtn .24s ease-in
 html body #settings-page .settings-nav{position:relative!important;top:auto!important}
 &lt;/style&gt;
 &lt;style id="perf-tune"&gt;
-html[data-perf] *{animation-iteration-count:1!important}
-html[data-perf] *::before,html[data-perf] *::after{animation-iteration-count:1!important}
+html[data-perf] *:not(#news-page *):not(#links-page *):not(.home-info-band *):not(#news-page):not(#links-page):not(.home-info-band){animation-iteration-count:1!important}
+html[data-perf] *:not(#news-page *):not(#links-page *):not(.home-info-band *):not(#news-page):not(#links-page):not(.home-info-band)::before,html[data-perf] *:not(#news-page *):not(#links-page *):not(.home-info-band *):not(#news-page):not(#links-page):not(.home-info-band)::after{animation-iteration-count:1!important}
 html[data-perf] .ticker-move,html[data-perf] .cf-spinner,html[data-perf] .nm-full-status.loading:before{animation-iteration-count:infinite!important}
-html[data-perf=lite] *:not(.ticker-move):not(.cf-spinner){animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html[data-perf=lite] *:not(.nm-full-status):not(.ticker-move):not(.cf-spinner)::before,html[data-perf=lite] *:not(.nm-full-status):not(.ticker-move):not(.cf-spinner)::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
+html[data-perf=lite] *:not(#news-page *):not(#links-page *):not(.home-info-band *):not(#news-page):not(#links-page):not(.home-info-band):not(.ticker-move):not(.cf-spinner){animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-perf=lite] *:not(#news-page *):not(#links-page *):not(.home-info-band *):not(#news-page):not(#links-page):not(.home-info-band):not(.nm-full-status):not(.ticker-move):not(.cf-spinner)::before,html[data-perf=lite] *:not(#news-page *):not(#links-page *):not(.home-info-band *):not(#news-page):not(#links-page):not(.home-info-band):not(.nm-full-status):not(.ticker-move):not(.cf-spinner)::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
 html[data-perf=lite] body{background-attachment:scroll!important}
 html[data-perf=lite] .xm-flake{display:none!important}
 #links-page .link-cat li.is-starred a{box-shadow:inset 3px 0 0 var(--favorite)}
