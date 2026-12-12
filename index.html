@@ -4,7 +4,7 @@
 <style id="intro-splash-style">
 #intro-splash{position:fixed!important;inset:0!important;z-index:2147483647!important;background:#f4f6f9!important;opacity:1;transition:opacity .5s ease;margin:0!important;padding:0!important;border:0!important;display:block!important;visibility:visible!important;will-change:opacity}
 #intro-splash.is-hide{opacity:0;pointer-events:none}
-#intro-splash iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;background:#f4f6f9}
+#intro-splash iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;background:#f4f6f9;transform:scaleX(-1)!important;transform-origin:center}
 </style>
 <script>
 (function(){
@@ -390,20 +390,24 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
   <canvas id="particleCanvas" hidden></canvas>
 
   <style id="wg-style">
-    .wg{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,12,22,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#eef2f8;opacity:0;transition:opacity .4s ease}
+    .wg{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,rgba(59,130,246,.38),rgba(8,12,22,.8) 62%);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);font-family:"Hiragino Sans","Yu Gothic UI",system-ui,-apple-system,sans-serif;color:#eef2f8;opacity:0;transition:opacity .45s ease}
     .wg.show{opacity:1}
     .wg[hidden]{display:none}
-    .wg-card{width:min(440px,100%);padding:36px 28px 30px;border-radius:24px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
-    .wg-word{margin:0 0 10px;font-size:52px;font-weight:900;letter-spacing:.03em;line-height:1.1;font-family:"Segoe UI",system-ui,sans-serif}
-    .wg-sub{margin:0 0 10px;font-size:20px;font-weight:700}
-    .wg-lead{margin:0 0 24px;font-size:14px;line-height:1.7;color:#eef2f8;opacity:.9}
-    .wg-btn{width:100%;padding:14px 18px;border:0;border-radius:999px;font-size:15px;font-weight:700;color:#fff;background:#3b82f6;cursor:pointer;transition:filter .15s}
+    .wg-card{position:relative;overflow:hidden;width:min(420px,100%);padding:40px 28px 30px;border-radius:28px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 70px -24px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35);transform:translateY(16px) scale(.97);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.1),opacity .5s ease}
+    .wg.show .wg-card{transform:none;opacity:1}
+    .wg-card::before{content:"";position:absolute;top:-80px;left:50%;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.55),transparent 70%);pointer-events:none}
+    .wg-badge{position:relative;display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26)}
+    .wg-word{position:relative;margin:0 0 8px;font-size:56px;font-weight:900;letter-spacing:.02em;line-height:1.05;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(120deg,#ffffff 0%,#93c5fd 48%,#f9a8d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(59,130,246,.35))}
+    .wg-sub{position:relative;margin:0 0 12px;font-size:20px;font-weight:700}
+    .wg-lead{position:relative;margin:0 0 26px;font-size:14px;line-height:1.8;color:#e2e8f0;opacity:.92}
+    .wg-btn{position:relative;width:100%;padding:15px 18px;border:0;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:.04em;color:#fff;background:linear-gradient(180deg,#60a5fa,#2563eb);box-shadow:0 10px 24px -8px rgba(37,99,235,.7),inset 0 1px 0 rgba(255,255,255,.4);cursor:pointer;transition:filter .15s,transform .15s}
     .wg-btn:hover{filter:brightness(1.08)}
     .wg-btn:active{transform:scale(.98)}
     .wg-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
   </style>
   <div id="welcomeGate" class="wg" hidden role="dialog" aria-modal="true" aria-labelledby="wgSub">
     <div class="wg-card">
+      <span class="wg-badge">NAKAYOSI 3 PORTAL</span>
       <p class="wg-word">Welcome</p>
       <p class="wg-sub" id="wgSub">ようこそ、サイトへ</p>
       <p class="wg-lead" id="wgLead">仲良し ~*インスタンス*~ 3 情報ポータルへ。</p>
@@ -8277,5 +8281,31 @@ html body #settings-page .settings-nav{position:relative!important;top:auto!impo
 .game-card img,.cg-hero-card img,.news-card img{border-radius:12px;object-fit:cover;box-shadow:0 6px 18px -10px rgba(0,0,0,.55)}
 </style>
 
+<style id="xmas-top-right-style">
+.xmas-top-right{position:fixed;top:10px;right:14px;width:110px;height:auto;image-rendering:pixelated;z-index:9998;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+@media (max-width:640px){.xmas-top-right{width:72px;top:8px;right:8px}}
+</style>
+<script id="xmas-top-right-script">
+(function(){
+  var SRC='https://www.s-e-project.com/wp-content/uploads/2022/10/Pixelart-302-Xmas_snowman.png';
+  function sync(){
+    var isDec=new Date().getMonth()===11;
+    var el=document.querySelector('.xmas-top-right');
+    if(isDec){
+      if(!el){
+        el=document.createElement('img');
+        el.className='xmas-top-right';
+        el.alt='';
+        el.setAttribute('aria-hidden','true');
+        el.decoding='async';
+        el.src=SRC;
+        document.body.appendChild(el);
+      }
+    } else if(el){ el.remove(); }
+  }
+  sync();
+  setInterval(sync,60000);
+})();
+</script>
 </body>
 </html>
