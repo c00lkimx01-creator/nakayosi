@@ -2179,7 +2179,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;a class="brand" href="javascript:void(0)" onclick="showPage('home')"&gt;
       &lt;div class="brand-logo"&gt;&lt;img loading="lazy" decoding="async" src="/Site-logo.png" width="256" height="256" alt="仲良し ~*インスタンス*~ 3 ロゴ"&gt;&lt;/div&gt;
       &lt;div&gt;
-        &lt;div class="brand-title"&gt;仲良し ~*インスタンス*~ 3 &lt;img class="brand-counter" src="https://count.getloli.com/@nkys-instance?theme=green&amp;amp;padding=7&amp;amp;offset=0&amp;amp;align=bottom&amp;amp;scale=2&amp;amp;pixelated=1&amp;amp;darkmode=0&amp;amp;prefix=0" alt="アクセスカウンター" loading="lazy" decoding="async"&gt;&lt;/div&gt;
+        &lt;div class="brand-title"&gt;仲良し ~*インスタンス*~ 3 &lt;img class="brand-counter" src="https://count.getloli.com/@nkys-instance?theme=gelbooru&amp;amp;padding=7&amp;amp;offset=0&amp;amp;align=bottom&amp;amp;scale=2&amp;amp;pixelated=1&amp;amp;darkmode=0&amp;amp;prefix=0" alt="アクセスカウンター" loading="lazy" decoding="async"&gt;&lt;/div&gt;
         &lt;div class="brand-sub"&gt;NAKAYOSI IN 3 ／ Information Portal&lt;/div&gt;
       &lt;/div&gt;
     &lt;/a&gt;
@@ -2245,7 +2245,137 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
         &lt;div class="home-hero-deco" aria-hidden="true"&gt;&lt;/div&gt;
       &lt;/div&gt;
 
-      &lt;div class="section"&gt;
+                        &lt;section class="home-note" aria-labelledby="homeNoteTitle"&gt;
+        &lt;div class="home-note-head"&gt;
+          &lt;h2 id="homeNoteTitle"&gt;💬 一言メッセージ&lt;/h2&gt;
+          &lt;button type="button" class="home-note-edit" id="homeNoteEditBtn"&gt;編集&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p class="home-note-text" id="homeNoteText"&gt;メッセージはまだ設定されていません。&lt;/p&gt;
+        &lt;div class="home-note-form" id="homeNoteForm" hidden&gt;
+          &lt;input type="text" id="homeNoteInput" maxlength="120" placeholder="ひとことを入力（120字まで）"&gt;
+          &lt;button type="button" class="btn" id="homeNoteSaveBtn"&gt;保存&lt;/button&gt;
+          &lt;button type="button" class="btn btn-ghost" id="homeNoteCancelBtn"&gt;キャンセル&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class="home-stats" aria-labelledby="homeStatsTitle"&gt;
+        &lt;div class="home-stats-head"&gt;
+          &lt;h2 id="homeStatsTitle"&gt;📊 アクセス統計&lt;/h2&gt;
+          &lt;span class="home-stats-note"&gt;この端末での集計&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="home-stats-grid"&gt;
+          &lt;div class="home-stats-card"&gt;&lt;span class="home-stats-label"&gt;今日のアクセス&lt;/span&gt;&lt;strong class="home-stats-value" id="homeStatsToday"&gt;—&lt;/strong&gt;&lt;/div&gt;
+          &lt;div class="home-stats-card"&gt;&lt;span class="home-stats-label"&gt;昨日のアクセス&lt;/span&gt;&lt;strong class="home-stats-value" id="homeStatsYesterday"&gt;—&lt;/strong&gt;&lt;/div&gt;
+          &lt;div class="home-stats-card"&gt;&lt;span class="home-stats-label"&gt;直近7日の合計&lt;/span&gt;&lt;strong class="home-stats-value" id="homeStatsWeek"&gt;—&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="home-stats-chart" id="homeStatsChart" aria-label="直近7日のアクセス"&gt;&lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;style&gt;
+        .home-note{margin:18px 0 0;padding:16px 18px;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:14px;background:var(--surface-2)}
+        .home-note-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+        .home-note h2{margin:0;font-size:1rem}
+        .home-note-text{margin:0;font-size:1.05rem;font-weight:700;color:var(--text)}
+        .home-note-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+        .home-note-form input{flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font:inherit;background:var(--surface);color:var(--text)}
+        .home-note-edit{font:inherit;font-size:.8rem;padding:5px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--primary);cursor:pointer}
+        .home-stats{margin:18px 0 0;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+        .home-stats-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+        .home-stats h2{margin:0;font-size:1rem}
+        .home-stats-note{font-size:.75rem;color:var(--text-muted)}
+        .home-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+        .home-stats-card{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+        .home-stats-label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:4px}
+        .home-stats-value{font-size:1.4rem;font-weight:700;color:var(--primary)}
+        .home-stats-chart{display:flex;align-items:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+        .home-stats-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+        .home-stats-bar{width:100%;max-width:38px;background:var(--primary);border-radius:4px 4px 0 0;opacity:.85}
+        .home-stats-bar-label{font-size:.68rem;color:var(--text-muted)}
+        .home-stats-bar-value{font-size:.7rem;font-weight:700;color:var(--text)}
+        @media(max-width:600px){.home-stats-value{font-size:1.1rem}.home-stats-bar-value{font-size:.62rem}}
+      &lt;/style&gt;
+
+      &lt;script&gt;
+      (function(){
+        var NOTE_KEY = 'nakayosi_home_note_v1';
+        var DAY_KEY = 'nakayosi_daily_visits_v1';
+
+        function dayKey(d){
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function loadDays(){
+          try { return JSON.parse(localStorage.getItem(DAY_KEY) || '{}') || {}; } catch (e) { return {}; }
+        }
+        function saveDays(o){ try { localStorage.setItem(DAY_KEY, JSON.stringify(o)); } catch (e) {} }
+        function loadNote(){ try { return localStorage.getItem(NOTE_KEY) || ''; } catch (e) { return ''; } }
+
+        var noteText = document.getElementById('homeNoteText');
+        var noteForm = document.getElementById('homeNoteForm');
+        var noteInput = document.getElementById('homeNoteInput');
+        var editBtn = document.getElementById('homeNoteEditBtn');
+        var saveBtn = document.getElementById('homeNoteSaveBtn');
+        var cancelBtn = document.getElementById('homeNoteCancelBtn');
+
+        function renderNote(){
+          var v = loadNote();
+          if (noteText !== null) noteText.textContent = v || 'メッセージはまだ設定されていません。';
+        }
+
+        if (editBtn !== null &amp;&amp; noteForm !== null &amp;&amp; noteInput !== null) {
+          editBtn.addEventListener('click', function(){
+            noteForm.hidden = false;
+            noteInput.value = loadNote();
+            noteInput.focus();
+          });
+          if (cancelBtn !== null) cancelBtn.addEventListener('click', function(){ noteForm.hidden = true; });
+          if (saveBtn !== null) saveBtn.addEventListener('click', function(){
+            try { localStorage.setItem(NOTE_KEY, noteInput.value.trim()); } catch (e) {}
+            noteForm.hidden = true;
+            renderNote();
+          });
+        }
+        renderNote();
+
+        var days = loadDays();
+        var today = new Date();
+        var tk = dayKey(today);
+        days[tk] = (Number(days[tk]) || 0) + 1;
+        saveDays(days);
+
+        var yest = new Date(today.getTime() - 86400000);
+        var yk = dayKey(yest);
+
+        var todayEl = document.getElementById('homeStatsToday');
+        var yestEl = document.getElementById('homeStatsYesterday');
+        var weekEl = document.getElementById('homeStatsWeek');
+        var chartEl = document.getElementById('homeStatsChart');
+
+        if (todayEl !== null) todayEl.textContent = (Number(days[tk]) || 0).toLocaleString('ja-JP');
+        if (yestEl !== null) yestEl.textContent = (Number(days[yk]) || 0).toLocaleString('ja-JP');
+
+        var bars = [];
+        var max = 1;
+        var weekTotal = 0;
+        for (var i = 6; i &gt;= 0; i--) {
+          var d = new Date(today.getTime() - i * 86400000);
+          var v = Number(days[dayKey(d)]) || 0;
+          weekTotal += v;
+          if (v &gt; max) max = v;
+          bars.push({ label: (d.getMonth() + 1) + '/' + d.getDate(), value: v });
+        }
+
+        if (weekEl !== null) weekEl.textContent = weekTotal.toLocaleString('ja-JP');
+
+        if (chartEl !== null) {
+          chartEl.innerHTML = bars.map(function(b){
+            var h = Math.max(4, Math.round(b.value / max * 72));
+            return '&lt;div class="home-stats-bar-wrap"&gt;&lt;span class="home-stats-bar" style="height:' + h + 'px"&gt;&lt;/span&gt;&lt;span class="home-stats-bar-label"&gt;' + b.label + '&lt;/span&gt;&lt;span class="home-stats-bar-value"&gt;' + b.value + '&lt;/span&gt;&lt;/div&gt;';
+          }).join('');
+        }
+      })();
+      &lt;/script&gt;
+
+&lt;div class="section"&gt;
         &lt;div class="section-head"&gt;&lt;h2&gt;⚡ クイックアクセス&lt;/h2&gt;&lt;/div&gt;
         &lt;div class="section-body"&gt;
           &lt;div class="home-quick"&gt;
