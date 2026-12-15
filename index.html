@@ -3088,8 +3088,8 @@ const EVENTS = [
 const LINK_CATEGORIES = [
   { title:"イベント集", items: EVENTS.filter(e=&gt;!e.eventsOnly).map(e =&gt; ({ name:e.name+(e.status==='live'?' 【開催中】':' 【終了】'), tag:"EVENT", url:e.url })) },
   { title:"Youtube集", items:[
-    { name:"なかよしTube Pro",          tag:"ようつべ",   url:"https://xn--u8jya7ctg.hayabo0830.f5.si/" },
-    { name:"しあTube",                  tag:"ようつべ",   url:"https://script.google.com/macros/s/AKfycbxTQ9Wrrsd5jkcOUupl04cos54iqENH1eRtBlrKg301o-mmh_aVVOArIiu9HjPSxuil/exec" },
+    { name:"なかよしTube Pro",          tag:"ようつべ",    url:"https://xn--u8jya7ctg.hayabo0830.f5.si/" },
+    { name:"しあTube",                  tag:"しあわせOK", url:"https://script.google.com/macros/s/AKfycbxTQ9Wrrsd5jkcOUupl04cos54iqENH1eRtBlrKg301o-mmh_aVVOArIiu9HjPSxuil/exec" },
     { name:"チョコTube+",               tag:"ようつべ",   url:"https://ccplnkjkpl.onrender.com/" },
     { name:"わかめTube+ 1",             tag:"ようつべ",   url:"https://support-edu.sytes.net/" },
     { name:"わかめTube+ 2",             tag:"ようつべ",   url:"https://digital-jpn.hopto.org/" },
@@ -3126,8 +3126,9 @@ const LINK_CATEGORIES = [
   ]},
   { title:"その他集", items:[
     { name:"LINE 本家",     tag:"チャット",   url:"https://linedayo.onrender.com" },
-    { name:"ABEMA 本家 1",   tag:"ムービー",   url:"https://abema-cc.f5.si" },
-    { name:"ABEMA 本家 2",   tag:"ムービー",   url:"https://abema.okano.dpdns.org/" },
+    { name:"しあChat",      tag:"しあわせOK",       url:"https://siawaseok.f5.si/" },
+    { name:"ABEMA 本家 1",  tag:"ムービー",   url:"https://abema-cc.f5.si" },
+    { name:"ABEMA 本家 2"   tag:"ムービー",   url:"https://abema.okano.dpdns.org/" },
     { name:"漫画rw",        tag:"漫画",      url:"https://ma-n-g-a-rw-nkys.lovable.app/" },
     { name:"YOSHITAKE app",tag:"ゲーム",     url:"https://yoshitakeapp.lovable.app/" },
     { name:"オセロ",        tag:"ゲーム",     url:"https://zawawahoge-osero.lovable.app/game/othello/two-player/" },
