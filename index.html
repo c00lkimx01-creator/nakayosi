@@ -2248,6 +2248,26 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       }
     &lt;/style&gt;
     &lt;nav class="sw-sidenav" id="swSidenav" aria-label="メニュー"&gt;&lt;/nav&gt;
+    &lt;button type="button" class="sw-side-open" id="swSideOpen" onclick="swToggleSide()" aria-label="メニューを開く" title="メニューを開く"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M4 6h16M4 12h16M4 18h16"/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;style id="shiawase-side-style-2"&gt;
+      html body.shiawase-active .aside{display:none!important}
+      html body.shiawase-active .wrap{grid-template-columns:minmax(0,1fr)!important}
+      html body.shiawase-active .sw-sidenav{transition:transform .25s ease}
+      html body.shiawase-active.sw-side-closed .sw-sidenav{transform:translateX(-110%)}
+      .sw-side-close{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;margin:0 0 6px;border:0;border-radius:12px;background:none;color:var(--text-muted,#667);font:600 .8rem inherit;font-family:inherit;cursor:pointer;width:100%}
+      .sw-side-close:hover{background:var(--tag-bg,rgba(0,0,0,.05))}
+      .sw-side-close svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .sw-side-open{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border,#e5e7eb);border-radius:12px;background:var(--surface,#fff);color:var(--text,#1d2330);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+      .sw-side-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+      html body.shiawase-active.sw-side-closed .sw-side-open{display:flex;position:fixed;top:12px;left:12px;z-index:61}
+      html body.shiawase-active.sw-side-closed .wrap{padding-left:72px!important}
+      @media(max-width:700px){
+        html body.shiawase-active.sw-side-closed .wrap{padding-left:66px!important}
+        .sw-side-close{justify-content:center;padding:0;min-height:40px}
+        .sw-side-close .sw-lbl{display:none}
+        html body.shiawase-active.sw-side-closed .sw-side-open{top:10px;left:10px}
+      }
+    &lt;/style&gt;
 &lt;!-- ───── 本体 ───── --&gt;
 &lt;div class="wrap"&gt;
   &lt;main class="main"&gt;
@@ -3788,9 +3808,16 @@ function swUnload(){
     if(f &amp;&amp; f.getAttribute('src')) f.removeAttribute('src');
   });
 }
+function swToggleSide(){
+  var on=document.body.classList.toggle('sw-side-closed');
+  var o=document.getElementById('swSideOpen'); if(o) o.setAttribute('aria-expanded', on?'false':'true');
+}
 function buildSwSide(){
   var box=document.getElementById('swSidenav');
   if(!box || box.childElementCount) return;
+  var cb=document.createElement('button'); cb.type='button'; cb.className='sw-side-close'; cb.setAttribute('aria-label','メニューを閉じる'); cb.setAttribute('title','メニューを閉じる'); cb.onclick=swToggleSide;
+  cb.innerHTML='&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M15 6l-6 6 6 6"/&gt;&lt;/svg&gt;&lt;span class="sw-lbl"&gt;閉じる&lt;/span&gt;';
+  box.appendChild(cb);
   var t=document.createElement('div'); t.className='sw-title'; t.textContent='MENU';
   box.appendChild(t);
   document.querySelectorAll('#gnavLinks &gt; a.nav-link').forEach(function(a){
