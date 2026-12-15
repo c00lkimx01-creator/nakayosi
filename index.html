@@ -410,7 +410,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     }
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
-      events:'イベント', links:'リンク集', games:'ゲーム', quake:'地震', chats:'チャット',
+      events:'イベント', links:'リンク集', games:'ゲーム', quake:'地震', chats:'チャット', shiawase:'しあわせOK',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約'
     };
     function pageTitle(id){
@@ -2213,6 +2213,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;a href="javascript:void(0)" onclick="showPage('weather')" class="nav-link" data-page="weather"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="8.5" cy="8" r="3.2"/&gt;&lt;path d="M17 19H8a4 4 0 0 1 0-8 5.2 5.2 0 0 1 9.9 1.4A3.4 3.4 0 0 1 17 19Z"/&gt;&lt;/svg&gt;天気&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('quake')" class="nav-link" data-page="quake"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M2 12h4l2-6 3 12 3-9 2 3h6"/&gt;&lt;/svg&gt;地震&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('events')" class="nav-link" data-page="events"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/&gt;&lt;/svg&gt;イベント&lt;/a&gt;
+      &lt;a href="javascript:void(0)" onclick="showPage('shiawase')" class="nav-link" data-page="shiawase"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/&gt;&lt;/svg&gt;しあわせOK&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('links')" class="nav-link" data-page="links"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('ai')" class="nav-link" data-page="ai"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/&gt;&lt;path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/&gt;&lt;/svg&gt;AI&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('games')" class="nav-link" data-page="games"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
@@ -2223,6 +2224,30 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
   &lt;/div&gt;
 &lt;/nav&gt;
 
+    &lt;style id="shiawase-side-style"&gt;
+      html body.shiawase-active .site-header,
+      html body.shiawase-active #ticker,
+      html body.shiawase-active .topbar,
+      html body.shiawase-active .gnav{display:none!important}
+      html body.shiawase-active .mnav,html body.shiawase-active .header-search,html body.shiawase-active .safari-menu-btn{display:none!important}
+      .sw-sidenav{display:none}
+      html body.shiawase-active .sw-sidenav{display:flex;position:fixed;top:0;left:0;bottom:0;width:188px;flex-direction:column;gap:4px;padding:18px 10px;box-sizing:border-box;overflow-y:auto;background:var(--surface,#fff);border-right:1px solid var(--border,#e5e7eb);z-index:60}
+      .sw-sidenav .sw-title{font-size:.72rem;letter-spacing:.12em;color:var(--text-muted,#667);padding:4px 10px 10px;font-weight:700}
+      .sw-sidenav a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:12px;color:var(--text,#1d2330);text-decoration:none;font-weight:600;font-size:.92rem;background:none}
+      .sw-sidenav a:hover{background:var(--tag-bg,rgba(0,0,0,.05))}
+      .sw-sidenav a.active{background:var(--primary,#4f46e5);color:#fff}
+      .sw-sidenav .nav-ic{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      html body.shiawase-active .wrap{max-width:none!important;margin:0!important;padding:16px 16px 24px 204px!important}
+      html body.shiawase-active .sw-frame{height:calc(100vh - 200px);min-height:560px}
+      @media(max-width:700px){
+        html body.shiawase-active .sw-sidenav{width:60px;padding:10px 6px}
+        .sw-sidenav .sw-title,.sw-sidenav .sw-lbl{display:none}
+        .sw-sidenav a{justify-content:center;padding:0;min-height:48px}
+        html body.shiawase-active .wrap{padding:12px 10px 24px 72px!important}
+        html body.shiawase-active .sw-frame{height:calc(100vh - 150px);min-height:480px}
+      }
+    &lt;/style&gt;
+    &lt;nav class="sw-sidenav" id="swSidenav" aria-label="メニュー"&gt;&lt;/nav&gt;
 &lt;!-- ───── 本体 ───── --&gt;
 &lt;div class="wrap"&gt;
   &lt;main class="main"&gt;
@@ -2450,6 +2475,35 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;div class="ai-frame-wrap"&gt;&lt;iframe id="aiFrame" title="仲良し AI" data-src="https://nakayosi-ai.lovable.app/" allow="clipboard-write; microphone" loading="lazy"&gt;&lt;/iframe&gt;&lt;/div&gt;
     &lt;/section&gt;
     
+
+    &lt;!-- しあわせOKシリーズ（しあChat / しあTube） --&gt;
+    &lt;style id="shiawase-page-style"&gt;
+      .sw-hero{padding:22px 26px;border-radius:16px;background:linear-gradient(135deg,var(--primary,#4f46e5),var(--accent,#7c3aed));color:#fff;margin-bottom:16px}
+      .sw-hero .tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;opacity:.85}
+      .sw-hero h2{margin:6px 0 6px;font-size:1.3rem;color:#fff}
+      .sw-hero p{margin:0;opacity:.92;font-size:.92rem;line-height:1.7}
+      .sw-tabs{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+      .sw-tab{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--primary,#4f46e5);background:transparent;color:var(--primary,#4f46e5);font-weight:700;font-size:.95rem;cursor:pointer}
+      .sw-tab.active{background:var(--primary,#4f46e5);color:#fff}
+      .sw-frame{display:block;width:100%;height:calc(100vh - 300px);min-height:560px;border:0;border-radius:14px;background:#0b0d12}
+      .sw-frame[hidden]{display:none}
+      @media(max-width:700px){.sw-frame{height:calc(100vh - 260px);min-height:480px}.sw-hero{padding:18px}}
+    &lt;/style&gt;
+    &lt;section id="shiawase-page" class="page"&gt;
+      &lt;div class="section"&gt;
+        &lt;div class="sw-hero"&gt;
+          &lt;span class="tag"&gt;SHIAWASE OK SERIES&lt;/span&gt;
+          &lt;h2&gt;しあわせOKシリーズ 開催中&lt;/h2&gt;
+          &lt;p&gt;チャットで語らって、動画でしあわせを共有しよう。しあChatとしあTubeをここから楽しめます。&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="sw-tabs" role="tablist"&gt;
+          &lt;button class="sw-tab active" role="tab" aria-selected="true" data-sw="chat" onclick="swSelect('chat')"&gt;しあChat&lt;/button&gt;
+          &lt;button class="sw-tab" role="tab" aria-selected="false" data-sw="tube" onclick="swSelect('tube')"&gt;しあTube&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;iframe id="swChatFrame" class="sw-frame" title="しあChat" data-src="siachat.html" allow="clipboard-write; microphone" loading="lazy"&gt;&lt;/iframe&gt;
+        &lt;iframe id="swTubeFrame" class="sw-frame" title="しあTube" data-src="https://script.google.com/macros/s/AKfycbxTQ9Wrrsd5jkcOUupl04cos54iqENH1eRtBlrKg301o-mmh_aVVOArIiu9HjPSxuil/exec" allow="clipboard-write; fullscreen" loading="lazy" hidden&gt;&lt;/iframe&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
 
     &lt;!-- 利用規約（メニュー非表示・/terms で直接表示・初回訪問時は同意画面として表示） --&gt;
     &lt;style id="terms-page-style"&gt;
@@ -3717,6 +3771,36 @@ function exportCalendarIcs(){
 }
 
 // ページ切替
+var swCur='chat';
+function swSelect(k){
+  swCur=k;
+  document.querySelectorAll('.sw-tab').forEach(function(b){var on=b.dataset.sw===k;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
+  var show=document.getElementById(k==='chat'?'swChatFrame':'swTubeFrame');
+  var hide=document.getElementById(k==='chat'?'swTubeFrame':'swChatFrame');
+  if(!show) return;
+  if(hide){ hide.hidden=true; }
+  show.hidden=false;
+  if(!show.getAttribute('src')) show.src=show.dataset.src;
+}
+function swUnload(){
+  ['swChatFrame','swTubeFrame'].forEach(function(fid){
+    var f=document.getElementById(fid);
+    if(f &amp;&amp; f.getAttribute('src')) f.removeAttribute('src');
+  });
+}
+function buildSwSide(){
+  var box=document.getElementById('swSidenav');
+  if(!box || box.childElementCount) return;
+  var t=document.createElement('div'); t.className='sw-title'; t.textContent='MENU';
+  box.appendChild(t);
+  document.querySelectorAll('#gnavLinks &gt; a.nav-link').forEach(function(a){
+    var svg=a.querySelector('svg');
+    var c=a.cloneNode(false);
+    c.innerHTML=(svg?svg.outerHTML:'')+'&lt;span class="sw-lbl"&gt;'+a.textContent.trim()+'&lt;/span&gt;';
+    c.setAttribute('title',a.textContent.trim());
+    box.appendChild(c);
+  });
+}
 function showPage(id){
   if(id==='search') id='home';
   if(parent !== window &amp;&amp; typeof parent.updatePageTitle === 'function') parent.updatePageTitle(id);
@@ -3724,6 +3808,9 @@ function showPage(id){
   if(id==='calendar') id='home';
   if(id==='links' &amp;&amp; !document.getElementById('linkCats').children.length) renderLinks();
   if(id==='games') renderGames();
+  if(id==='shiawase') swSelect(swCur); else swUnload();
+  document.body.classList.toggle('shiawase-active', id==='shiawase');
+  if(id==='shiawase') buildSwSide();
   [['ai','aiFrame']].forEach(([pid,fid])=&gt;{ const f=document.getElementById(fid); if(!f) return;
     if(id===pid){ if(!f.getAttribute('src')) f.src=f.dataset.src; }
     else if(f.getAttribute('src')){ f.removeAttribute('src'); try{ f.contentWindow &amp;&amp; f.contentWindow.location.replace('about:blank'); }catch(_){ } f.removeAttribute('src'); }
@@ -7334,7 +7421,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
     nkChat('「'+nameOf(a,a.href)+'」のリンクを開きました');
   },true);
   // ページ切り替え
-  var PAGES={home:'ホーム',news:'お知らせ',weather:'天気',events:'イベント',links:'リンク集',ai:'AI',games:'ゲーム',settings:'設定',terms:'利用規約'};
+  var PAGES={home:'ホーム',news:'お知らせ',weather:'天気',events:'イベント',links:'リンク集',ai:'AI',games:'ゲーム',shiawase:'しあわせOK',settings:'設定',terms:'利用規約'};
   function hookPage(){
     var orig=window.showPage;if(typeof orig!=='function'||orig.__mch)return false;
     var cur='home';
