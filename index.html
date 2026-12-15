@@ -11,15 +11,22 @@
 #intro-splash.is-bot,#intro-splash.is-bot iframe{background:#0f0f11!important}
 </style>
 <style id="title-card-style">
-#title-card{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle at 22% 25%,#13334a 0%,rgba(19,51,74,0) 45%),radial-gradient(circle at 80% 85%,#22305a 0%,rgba(34,48,90,0) 50%),linear-gradient(160deg,#0c1622,#0f1828 50%,#0b1220);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+#title-card{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle at 22% 25%,#13334a 0%,rgba(19,51,74,0) 45%),radial-gradient(circle at 80% 85%,#22305a 0%,rgba(34,48,90,0) 50%),linear-gradient(160deg,#0c1622,#0f1828 50%,#0b1220);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;will-change:opacity}
 #title-card.is-on{opacity:1}
-#title-card.is-out{opacity:0;transition:opacity .6s ease}
-#title-card .tc-main{text-align:center;padding:0 20px}
-#title-card .tc-title{margin:0;font-size:clamp(2.2rem,8vw,5.2rem);font-weight:800;letter-spacing:.04em;line-height:1.25;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45)}
-#title-card .tc-ch{display:inline-block;opacity:0;transform:translateY(18px);animation:tcIn .6s cubic-bezier(.2,.8,.25,1) forwards}
+#title-card.is-out{opacity:0;transition:opacity .8s ease .35s}
+#title-card .tc-main{text-align:center;padding:0 20px;transition:opacity .6s ease,transform .6s ease;will-change:opacity,transform}
+#title-card.is-out .tc-main{opacity:0;transform:translateY(-10px)}
+#title-card .tc-title{margin:0;font-size:clamp(2.2rem,8vw,5.2rem);font-weight:800;letter-spacing:.04em;line-height:1.25;white-space:nowrap;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+#title-card .tc-ch{display:inline-block;opacity:0;transform:translateX(-26px);animation:tcIn .55s cubic-bezier(.2,.8,.25,1) var(--d,0s) forwards}
 @keyframes tcIn{to{opacity:1;transform:none}}
-#title-card .tc-sub{margin:14px 0 0;font-size:clamp(.9rem,2.6vw,1.25rem);letter-spacing:.02em;color:rgba(230,236,245,.6);opacity:0;animation:tcFade .8s ease 1.4s forwards}
+#title-card .tc-sub{margin:14px 0 0;font-size:clamp(.9rem,2.6vw,1.25rem);letter-spacing:.02em;color:rgba(230,236,245,.6);opacity:0;animation:tcFade .8s ease 1.9s forwards}
 @keyframes tcFade{to{opacity:1}}
+/* 低スペック端末（Chromebook等）の共通軽量化で止まらないよう、タイトル画面だけ時間を戻す */
+html[data-perf] #title-card,html[data-perf] #title-card .tc-main{transition-duration:.45s!important;transition-delay:0s!important}
+html[data-perf] #title-card.is-out{transition-duration:.8s!important;transition-delay:.35s!important}
+html[data-perf] #title-card.is-out .tc-main{transition-duration:.6s!important;transition-delay:0s!important}
+html[data-perf] #title-card .tc-ch{animation-duration:.55s!important;animation-delay:var(--d,0s)!important;animation-fill-mode:forwards!important}
+html[data-perf] #title-card .tc-sub{animation-duration:.8s!important;animation-delay:1.9s!important;animation-fill-mode:forwards!important}
 </style>
 <script>
 (function(){
@@ -61,20 +68,21 @@
     var card = document.createElement('div');
     card.id = 'title-card';
     card.setAttribute('aria-hidden', 'true');
-    card.innerHTML = '<div class="tc-main"><h1 class="tc-title"></h1><p class="tc-sub">nakayosimath.duckdns.org</p></div>';
+    card.innerHTML = '<div class="tc-main"><h1 class="tc-title"></h1><p class="tc-sub"></p></div>';
+    card.querySelector('.tc-sub').textContent = location.host || location.hostname || '';
     var h = card.querySelector('.tc-title');
     var name = '仲良しインスタンス3';
     for (var i = 0; i < name.length; i++) {
       var sp = document.createElement('span');
       sp.className = 'tc-ch';
-      sp.style.animationDelay = (0.15 + i * 0.07) + 's';
+      sp.style.setProperty('--d', (0.15 + i * 0.12) + 's');
       sp.textContent = name.charAt(i);
       h.appendChild(sp);
     }
     document.documentElement.appendChild(card);
     requestAnimationFrame(function () { card.classList.add('is-on'); });
     setTimeout(function () { card.classList.add('is-out'); }, 3400);
-    setTimeout(function () { if (card.parentNode) card.parentNode.removeChild(card); }, 4100);
+    setTimeout(function () { if (card.parentNode) card.parentNode.removeChild(card); }, 4500);
   }
   function finish() {
     if (finished) return;
