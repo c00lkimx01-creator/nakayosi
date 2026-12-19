@@ -442,7 +442,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 <body>
 
 
-  <a class="site-login" id="siteLogin" href="/login" hidden>当サイトへのログイン</a>
+  <a class="site-login" id="siteLogin" href="./login.html" hidden>当サイトへのログイン</a>
   <main id="public-site" hidden>
     <section id="wxScreen" hidden>
       <div class="cw-wrap">
@@ -512,25 +512,25 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       <div class="cw-panel">
         <div class="cw-title" style="margin-bottom:12px">Access Restricted</div>
         <p>当サイトはログインすると利用できます。</p>
-        <a class="cw-btn pri" href="/login" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
+        <a class="cw-btn pri" href="./login.html" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
       </div>
     </section>
   </main>
 
   <iframe id="instanceFrame" title="仲良し ~*インスタンス*~ 3 — 情報ポータル" hidden></iframe>
 
+  <script src="./daily-access.js"></script>
   <script>
     // ===== 画面制御 =====
     // 1) / を開くと、その日の初回だけ天気画面を表示（1日1回）
-    // 2) ログイン済み（/login で 1123 を入力済み）ならサイト本体へ
+    // 2) 日本時間の当日にパスワードを入力済みならサイト本体へ
     // 3) 未ログインならログイン案内を表示
-    if (location.pathname !== '/' || location.search || location.hash) {
-      history.replaceState(null, '', '/');
+    if (location.search || location.hash) {
+      history.replaceState(null, '', location.pathname);
     }
-    const ACCESS_KEY = 'nk_access_v1';
     const WX_DAY_KEY = 'nk_wx_seen_day';
-    function isLoggedIn(){ try { return localStorage.getItem(ACCESS_KEY) === '1'; } catch(e) { return false; } }
-    function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function isLoggedIn(){ return NkDailyAccess.isLoggedIn(); }
+    function todayStr(){ return NkDailyAccess.day(Date.now()); }
     function wxShownToday(){ try { return localStorage.getItem(WX_DAY_KEY) === todayStr(); } catch(e) { return false; } }
     function markWxShown(){ try { localStorage.setItem(WX_DAY_KEY, todayStr()); } catch(e) {} }
 
@@ -572,6 +572,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     }
     let instanceStarted = false;
     function showInstance() {
+      if (!isLoggedIn()) { location.replace('./login.html'); return; }
       if (instanceStarted) return;
       instanceStarted = true;
       const frame = document.getElementById('instanceFrame');
@@ -579,6 +580,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       if (!frame || !source) return;
       let loaded = false, faded = false;
       const reveal = () => {
+        if (!isLoggedIn()) { location.replace('./login.html'); return; }
         if (!loaded || !faded) return;
         frame.hidden = false;
         requestAnimationFrame(() => frame.classList.add('is-shown'));
@@ -592,6 +594,11 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       }, { once: true });
       document.body.classList.add('welcome-fade');
       faded = true;
+      NkDailyAccess.watch(() => {
+        frame.hidden = true;
+        frame.srcdoc = '';
+        location.replace('./login.html');
+      });
       frame.srcdoc = source.content.textContent.replace(/tag\s*:\s*"[^"]*"(?:\s*,\s*tag\s*:\s*"[^"]*")+/g, m => 'tag:' + JSON.stringify((m.match(/"[^"]*"/g)||[]).map(x => x.slice(1,-1))));
     }
     function showGate(){
@@ -833,7 +840,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       document.getElementById('wxNext').onclick = next;
       document.getElementById('wxEnter').onclick = () => {
         if (isLoggedIn()) { clearTimeout(wxAutoTimer); showInstance(); }
-        else { location.href = '/login'; }
+        else { location.href = './login.html'; }
       };
       document.getElementById('wxOffice').onchange = (e) => {
         clearTimeout(wxAutoTimer);
@@ -849,7 +856,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       started = true;
       const logged = isLoggedIn();
       document.getElementById('siteLogin').hidden = logged;
-      const afterWeather = () => { if (logged) showInstance(); else showGate(); };
+      const afterWeather = () => { if (isLoggedIn()) showInstance(); else showGate(); };
       if (wxShownToday()) { afterWeather(); return; }
       markWxShown();
       showWeather(afterWeather);
