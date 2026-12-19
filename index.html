@@ -114,6 +114,11 @@ body.instance-active .site-login{display:none}
   <link rel="shortcut icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <title>天気のサイト</title>
+<meta name="description" content="天気情報と情報ポータルを表示する天気のサイト。">
+<meta property="og:title" content="天気のサイト">
+<meta property="og:description" content="天気情報と情報ポータルを表示する天気のサイト。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 
   <!-- 手書き風フォント（Caveat）の読み込み -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -442,7 +447,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 <body>
 
 
-  <a class="site-login" id="siteLogin" href="./login.html?v=20261220-2" hidden>当サイトへのログイン</a>
+  <a class="site-login" id="siteLogin" href="/login" hidden>当サイトへのログイン</a>
   <main id="public-site" hidden>
     <section id="wxScreen" hidden>
       <div class="cw-wrap">
@@ -512,25 +517,91 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       <div class="cw-panel">
         <div class="cw-title" style="margin-bottom:12px">Access Restricted</div>
         <p>当サイトはログインすると利用できます。</p>
-        <a class="cw-btn pri" href="./login.html?v=20261220-2" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
+        <a class="cw-btn pri" href="/login" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
       </div>
     </section>
   </main>
 
   <iframe id="instanceFrame" title="仲良し ~*インスタンス*~ 3 — 情報ポータル" hidden></iframe>
 
-  <script src="./daily-access.js?v=20261220-2"></script>
+  <script>
+/* ブラウザ内だけの入場判定です。開発者ツールによる改変は防げません。 */
+(function (global) {
+  'use strict';
+  var KEY = 'nk_access_daily_v2';
+  function day(timestamp) {
+    return new Date(timestamp + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  function valid(record, now) {
+    return !!record && record.version === 2 && typeof record.at === 'number' &&
+      Number.isFinite(record.at) && record.at <= now && record.day === day(now) &&
+      record.day === day(record.at);
+  }
+  function readFrom(name) {
+    try { return JSON.parse(global[name].getItem(KEY) || 'null'); }
+    catch (_) { return null; }
+  }
+  function isLoggedIn() {
+    var now = Date.now();
+    return valid(readFrom('localStorage'), now) || valid(readFrom('sessionStorage'), now);
+  }
+  function clear() {
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      try { global[name].removeItem(KEY); global[name].removeItem('nk_access_v1'); } catch (_) {}
+    });
+  }
+  function grant() {
+    var now = Date.now();
+    var record = JSON.stringify({ version: 2, at: now, day: day(now) });
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      try {
+        global[name].removeItem('nk_access_v1');
+        global[name].setItem(KEY, record);
+      } catch (_) {}
+    });
+    return isLoggedIn();
+  }
+  async function matches(password, expected) {
+    if (!global.crypto || !global.crypto.subtle) throw new Error('HTTPS_REQUIRED');
+    var bytes = await global.crypto.subtle.digest('SHA-256', new TextEncoder().encode(password.trim()));
+    var hash = Array.from(new Uint8Array(bytes), function (v) { return v.toString(16).padStart(2, '0'); }).join('');
+    return hash === expected;
+  }
+  function watch(onExpired) {
+    var timer;
+    function check() {
+      clearTimeout(timer);
+      if (!isLoggedIn()) { clear(); onExpired(); return; }
+      var now = Date.now();
+      var nextMidnight = (Math.floor((now + 9 * 3600000) / 86400000) + 1) * 86400000 - 9 * 3600000;
+      timer = setTimeout(check, Math.min(nextMidnight - now + 25, 60000));
+    }
+    global.addEventListener('pageshow', check);
+    global.addEventListener('focus', check);
+    global.addEventListener('storage', check);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    check();
+  }
+  global.NkDailyAccess = { day: day, valid: valid, isLoggedIn: isLoggedIn, grant: grant, clear: clear, matches: matches, watch: watch };
+})(window);
+</script>
   <script>
     // ===== 画面制御 =====
-    // 1) / を開くと、その日の初回だけ天気画面を表示（1日1回）
+    // 1) 天気画面を再読み込みしても表示を維持し、サイト本体へ進んだ時だけ閲覧済みにする
     // 2) 日本時間の当日にパスワードを入力済みならサイト本体へ
-    // 3) 未ログインならログイン案内を表示
+    // 3) 未ログインなら天気画面を維持し、入場操作でログインへ進む
+    // 単体のHTMLを直接開いた場合は、別のログインファイルを必要としない。
+    const standaloneMode = location.protocol === 'file:';
+    const loginUrl = standaloneMode ? './login.html' : '/login';
+    if (!standaloneMode && location.pathname === '/index.html') {
+      history.replaceState(null, '', '/' + location.search + location.hash);
+    }
     const returningFromLogin = new URLSearchParams(location.search).get('from') === 'login';
-    if (location.search || location.hash) {
+    if (!standaloneMode && (location.search || location.hash)) {
       history.replaceState(null, '', location.pathname);
     }
     const WX_DAY_KEY = 'nk_wx_seen_day';
-    function isLoggedIn(){ return NkDailyAccess.isLoggedIn(); }
+    function isLoggedIn(){ return standaloneMode || NkDailyAccess.isLoggedIn(); }
     function todayStr(){ return NkDailyAccess.day(Date.now()); }
     function wxShownToday(){
       return ['localStorage', 'sessionStorage'].some(name => {
@@ -581,7 +652,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     }
     let instanceStarted = false;
     function showInstance() {
-      if (!isLoggedIn()) { location.replace('./login.html?v=20261220-2'); return; }
+      if (!isLoggedIn()) { location.replace(loginUrl); return; }
       if (instanceStarted) return;
       instanceStarted = true;
       const frame = document.getElementById('instanceFrame');
@@ -589,7 +660,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       if (!frame || !source) return;
       let loaded = false, faded = false;
       const reveal = () => {
-        if (!isLoggedIn()) { location.replace('./login.html?v=20261220-2'); return; }
+        if (!isLoggedIn()) { location.replace(loginUrl); return; }
         if (!loaded || !faded) return;
         frame.hidden = false;
         requestAnimationFrame(() => frame.classList.add('is-shown'));
@@ -603,10 +674,10 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       }, { once: true });
       document.body.classList.add('welcome-fade');
       faded = true;
-      NkDailyAccess.watch(() => {
+      if (!standaloneMode) NkDailyAccess.watch(() => {
         frame.hidden = true;
         frame.srcdoc = '';
-        location.replace('./login.html?v=20261220-2');
+        location.replace(loginUrl);
       });
       frame.srcdoc = source.content.textContent.replace(/tag\s*:\s*"[^"]*"(?:\s*,\s*tag\s*:\s*"[^"]*")+/g, m => 'tag:' + JSON.stringify((m.match(/"[^"]*"/g)||[]).map(x => x.slice(1,-1))));
     }
@@ -844,12 +915,12 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       document.title = 'Cyber Weather OS';
       wxInit();
       let done = false;
-      const next = () => { if (done) return; done = true; clearTimeout(wxAutoTimer); afterFn(); };
-      wxAutoTimer = setTimeout(next, 25000);
+      const next = () => { if (done) return; done = true; clearTimeout(wxAutoTimer); if (isLoggedIn()) markWxShown(); afterFn(); };
+      if (isLoggedIn()) wxAutoTimer = setTimeout(next, 25000);
       document.getElementById('wxNext').onclick = next;
       document.getElementById('wxEnter').onclick = () => {
-        if (isLoggedIn()) { clearTimeout(wxAutoTimer); showInstance(); }
-        else { location.href = './login.html?v=20261220-2'; }
+        if (isLoggedIn()) { clearTimeout(wxAutoTimer); markWxShown(); showInstance(); }
+        else { location.href = loginUrl; }
       };
       document.getElementById('wxOffice').onchange = (e) => {
         clearTimeout(wxAutoTimer);
@@ -865,10 +936,9 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       started = true;
       const logged = isLoggedIn();
       document.getElementById('siteLogin').hidden = logged;
-      const afterWeather = () => { if (isLoggedIn()) showInstance(); else showGate(); };
+      const afterWeather = () => { if (isLoggedIn()) showInstance(); else location.href = loginUrl; };
       if (returningFromLogin && logged) { markWxShown(); showInstance(); return; }
-      if (wxShownToday()) { afterWeather(); return; }
-      markWxShown();
+      if (logged && wxShownToday()) { afterWeather(); return; }
       showWeather(afterWeather);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
