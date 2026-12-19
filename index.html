@@ -3,43 +3,101 @@
 <head>
 <script>(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',c=n.hardwareConcurrency||8,m=n.deviceMemory||8,q=function(x){return window.matchMedia?matchMedia(x).matches:false};var lite=/CrOS/.test(ua)||c<=2||m<=4||q('(prefers-reduced-motion: reduce)');var mid=!lite&&(q('(pointer: coarse)')||/Android|iPhone|iPad|iPod/.test(ua));d.setAttribute('data-perf',lite?'lite':mid?'mid':'full');})();</script>
 <style id="public-site-style">
-#public-site{position:fixed;inset:0;z-index:50;overflow:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:calc(72px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));background:#f0f4f9;color:#111827;font-family:'Zen Maru Gothic','Noto Sans JP',system-ui,sans-serif}
+#public-site{
+  position:fixed;inset:0;z-index:50;overflow:auto;box-sizing:border-box;
+  --cy:#22d3ee;--mg:#ff2e88;--yl:#fbbf24;--ink:#e6fbff;--dim:rgba(230,251,255,.55);
+  --panel:rgba(8,14,26,.82);--line:rgba(34,211,238,.38);
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(1px 1px at 33% 72%,rgba(255,255,255,.45),transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 12%,rgba(168,85,247,.7),transparent 60%),
+    radial-gradient(2px 2px at 88% 64%,rgba(34,211,238,.6),transparent 60%),
+    radial-gradient(1px 1px at 52% 88%,rgba(255,255,255,.4),transparent 60%),
+    radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.10),transparent 60%),
+    #05070d;
+  color:var(--ink);
+  font-family:'Orbitron','Zen Maru Gothic','Noto Sans JP',system-ui,sans-serif;
+  padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));
+}
 #public-site[hidden]{display:none}
-@media (prefers-color-scheme: dark){#public-site{background:#0a0e17;color:#f3f4f6}}
 body.instance-active #public-site{display:none}
-.site-login{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));z-index:60;padding:9px 16px;border-radius:999px;background:#1a73e8;color:#fff;text-decoration:none;font-size:.9rem;font-weight:700;box-shadow:0 6px 16px rgba(26,115,232,.3)}
-.site-login:hover{filter:brightness(1.08)}
+.site-login{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:60;padding:9px 16px;border-radius:6px;border:1px solid #22d3ee;background:rgba(8,14,26,.85);color:#22d3ee;text-decoration:none;font:700 .8rem 'Zen Maru Gothic','Noto Sans JP',sans-serif;letter-spacing:.04em;box-shadow:0 0 16px rgba(34,211,238,.35)}
+.site-login:hover{background:#22d3ee;color:#05070d}
 body.instance-active .site-login{display:none}
-.wx-card{width:min(92vw,520px);padding:28px 24px;border-radius:20px;background:rgba(255,255,255,.75);box-shadow:0 14px 40px rgba(0,0,0,.12);text-align:center;box-sizing:border-box}
-@media (prefers-color-scheme: dark){.wx-card{background:rgba(20,24,36,.8)}}
-.wx-card h1{margin:0 0 6px;font-size:1.3rem}
-.wx-sub{margin:0 0 18px;font-size:.9rem;opacity:.75}
-.wx-main{font-size:1.4rem;font-weight:700;margin:8px 0}
-.wx-temp{font-size:1rem;margin:4px 0 14px}
-.wx-tomorrow{font-size:.95rem;opacity:.85;border-top:1px solid rgba(127,127,127,.3);padding-top:14px;margin-top:8px}
-.wx-btn{display:inline-block;margin-top:20px;padding:10px 22px;border:0;border-radius:999px;background:#1a73e8;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.wx-note{font-size:.78rem;opacity:.6;margin:14px 0 0}
-.wx-wide{width:min(94vw,680px);text-align:left}
-.wx-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:14px}
-.wx-head h1{margin:0;font-size:1.3rem}
-.wx-select{font:inherit;font-size:.95rem;padding:8px 10px;border-radius:10px;border:1px solid #9aa0a6;background:transparent;color:inherit;max-width:100%}
-.wx-status{padding:18px 0;text-align:center;font-size:.95rem;opacity:.8}
-.wx-today{display:flex;align-items:center;gap:16px;margin-bottom:8px}
-.wx-icon{font-size:3.2rem;line-height:1}
-.wx-main{font-size:1.25rem;font-weight:700;margin:0}
-.wx-temp{font-size:1rem;margin:4px 0 0}
-.wx-pops{font-size:.9rem;opacity:.85;margin:6px 0 0}
-.wx-tomorrow{font-size:.95rem;opacity:.9;border-top:1px solid rgba(127,127,127,.3);padding-top:12px;margin-top:14px}
-.wx-h2{font-size:1rem;margin:18px 0 8px}
-.wx-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
-.wx-week li{padding:10px 8px;border-radius:12px;background:rgba(127,127,127,.12);text-align:center;font-size:.85rem}
-.wx-week .d{font-weight:700;margin-bottom:4px}
-.wx-week .i{font-size:1.6rem;line-height:1.2}
-.wx-week .t{margin-top:4px}
-.wx-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.wx-actions .wx-btn{margin-top:0}
-.wx-btn-sub{background:transparent;color:inherit;border:1px solid #9aa0a6}
-.wx-btn[hidden],.wx-status[hidden],#wxBody[hidden]{display:none!important}
+.cw-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;max-width:1280px;margin:0 auto;align-items:start}
+.cw-side,.cw-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cw-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 0 28px rgba(34,211,238,.10),inset 0 0 22px rgba(34,211,238,.05);min-width:0;box-sizing:border-box}
+.cw-brand{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.cw-bolt{color:var(--mg);font-size:1.3rem;line-height:1.1;text-shadow:0 0 10px var(--mg)}
+.cw-title{color:var(--cy);font-size:1.05rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 12px rgba(34,211,238,.6);line-height:1.25}
+.cw-title-sm{font-size:.8rem;letter-spacing:.14em;margin-bottom:10px}
+.cw-label{display:block;font-size:.72rem;color:var(--dim);letter-spacing:.08em;margin-bottom:6px}
+.cw-select{width:100%;box-sizing:border-box;font:inherit;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:.95rem;padding:10px 12px;border-radius:8px;border:1px solid var(--cy);background:#0b1220;color:var(--ink);box-shadow:0 0 12px rgba(34,211,238,.2)}
+.cw-select option{background:#0b1220;color:#e6fbff}
+.cw-alerts{display:flex;flex-direction:column;gap:8px}
+.cw-alert{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:.85rem;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;border:1px solid}
+.cw-alert.sp{border-color:#fb7185;color:#ff9bb8;background:rgba(255,46,136,.08)}
+.cw-alert.wn{border-color:var(--mg);color:var(--mg);background:rgba(255,46,136,.06)}
+.cw-alert.ad{border-color:var(--yl);color:var(--yl);background:rgba(251,191,36,.07)}
+.cw-alert small{font-size:.7rem;opacity:.85;white-space:nowrap}
+.cw-info{list-style:none;margin:0;padding:0;font-size:.8rem;line-height:1.8;color:var(--ink);font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+.cw-info .cw-dim{color:var(--dim);font-size:.72rem}
+.cw-enter{width:100%;padding:12px;border-radius:8px;border:1px solid var(--cy);background:rgba(34,211,238,.08);color:var(--cy);font:700 .9rem 'Zen Maru Gothic','Noto Sans JP',sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 16px rgba(34,211,238,.25)}
+.cw-enter:hover{background:var(--cy);color:#05070d}
+.cw-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px;min-height:170px}
+.cw-area{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:2rem;font-weight:700;color:#fff;text-shadow:0 0 14px rgba(34,211,238,.5)}
+.cw-date{font-size:.8rem;color:var(--dim);margin:2px 0 8px;letter-spacing:.06em}
+.cw-desc{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:10px}
+.cw-temps{font-size:2.6rem;font-weight:800;display:flex;align-items:baseline;gap:10px}
+.cw-temps .hi{color:var(--mg);text-shadow:0 0 14px rgba(255,46,136,.6)}
+.cw-temps .lo{color:var(--cy);font-size:2rem;text-shadow:0 0 12px rgba(34,211,238,.55)}
+.cw-temps .sep{color:var(--dim);font-size:1.4rem}
+.cw-hero-icon{font-size:5.2rem;line-height:1;filter:drop-shadow(0 0 18px rgba(34,211,238,.45));flex-shrink:0}
+.cw-h{font-size:.8rem;letter-spacing:.14em;color:var(--cy);margin:0 0 12px;text-transform:uppercase}
+.cw-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cw-metric{border:1px solid rgba(34,211,238,.25);border-radius:10px;padding:12px;text-align:center;background:rgba(5,9,18,.6);min-width:0}
+.cw-metric .k{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:.72rem;color:var(--dim)}
+.cw-metric .v{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:.95rem;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
+.cw-metric .v.warn{color:var(--yl)}
+.cw-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:150px;padding-top:6px}
+.cw-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.cw-bar .track{width:100%;flex:1;position:relative;border-radius:8px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.18);overflow:hidden}
+.cw-bar .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#67e8f9,#0891b2);box-shadow:0 0 14px rgba(34,211,238,.6)}
+.cw-bar .t{font-size:.7rem;color:var(--dim)}
+.cw-bar .p{font-size:.95rem;font-weight:700}
+.cw-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cw-day{border:1px solid rgba(34,211,238,.25);border-radius:10px;padding:10px 6px;text-align:center;background:rgba(5,9,18,.6);min-width:0}
+.cw-day .d{font-size:.72rem;color:var(--cy);letter-spacing:.04em}
+.cw-day .i{font-size:1.7rem;line-height:1.4}
+.cw-day .pp{font-size:.72rem;color:#7dd3fc}
+.cw-day .tt{font-size:.78rem;margin-top:4px;white-space:nowrap}
+.cw-day .tt .mx{color:var(--mg)}
+.cw-day .tt .mn{color:var(--cy)}
+.cw-status{padding:24px;text-align:center;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;color:var(--dim)}
+.cw-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cw-btn{padding:10px 18px;border-radius:8px;border:1px solid var(--cy);background:rgba(34,211,238,.1);color:var(--cy);font:700 .85rem 'Zen Maru Gothic','Noto Sans JP',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(34,211,238,.25)}
+.cw-btn.pri{background:var(--cy);color:#05070d}
+.cw-btn:hover{filter:brightness(1.15)}
+.cw-foot{font-size:.7rem;color:var(--dim);text-align:center;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+[hidden]{display:none!important}
+.cw-gate{max-width:440px;margin:12vh auto 0;text-align:center}
+.cw-gate .cw-panel{padding:28px 24px}
+.cw-gate p{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;color:var(--dim);line-height:1.7}
+@media (max-width:900px){
+  .cw-wrap{grid-template-columns:1fr}
+  .cw-side{display:grid;grid-template-columns:1fr 1fr}
+  .cw-side .cw-panel:first-child{grid-column:1/-1}
+  .cw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cw-week{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cw-area{font-size:1.5rem}
+  .cw-hero-icon{font-size:3.6rem}
+}
+@media (max-width:560px){
+  .cw-side{grid-template-columns:1fr}
+  .cw-week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cw-bars{height:120px;gap:6px}
+  .cw-temps{font-size:2rem}
+}
 </style>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
@@ -49,6 +107,9 @@ body.instance-active .site-login{display:none}
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="shortcut icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -383,35 +444,76 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 
   <a class="site-login" id="siteLogin" href="/login" hidden>当サイトへのログイン</a>
   <main id="public-site" hidden>
-    <section class="wx-card wx-wide" id="wxScreen" hidden>
-      <header class="wx-head">
-        <h1>天気のサイト</h1>
-        <label>地域 <select class="wx-select" id="wxOffice" aria-label="地域を選択"></select></label>
-      </header>
-      <div class="wx-status" id="wxStatus" role="status">取得中…</div>
-      <div id="wxBody" hidden>
-        <div class="wx-today">
-          <div class="wx-icon" id="wxIcon" aria-hidden="true"></div>
-          <div>
-            <p class="wx-main" id="wxToday"></p>
-            <p class="wx-temp" id="wxTemp"></p>
-            <p class="wx-pops" id="wxPops"></p>
+    <section id="wxScreen" hidden>
+      <div class="cw-wrap">
+        <aside class="cw-side">
+          <div class="cw-panel">
+            <div class="cw-brand"><span class="cw-bolt" aria-hidden="true">⚡</span><div class="cw-title">Cyber Weather<br>OS</div></div>
+            <label class="cw-label" for="wxOffice">地域を選択</label>
+            <select class="cw-select" id="wxOffice" aria-label="地域を選択"></select>
           </div>
+          <div class="cw-panel">
+            <div class="cw-title cw-title-sm">⚠ Active Alerts</div>
+            <div class="cw-alerts" id="wxAlerts"><div class="cw-info">読み込み中…</div></div>
+          </div>
+          <div class="cw-panel">
+            <div class="cw-title cw-title-sm">System Info</div>
+            <ul class="cw-info">
+              <li>データソース：気象庁 JMA API</li>
+              <li>発表：<span id="wxReported">—</span></li>
+              <li>表示：1日1回（初回アクセス時）</li>
+              <li class="cw-dim">湿度・UV・気圧は予報APIに含まれないため表示しません</li>
+            </ul>
+          </div>
+          <div class="cw-panel">
+            <div class="cw-title cw-title-sm">Admin Access</div>
+            <button type="button" class="cw-enter" id="wxEnter">🔑 当サイトへ入る →</button>
+          </div>
+        </aside>
+        <div class="cw-main">
+          <section class="cw-panel cw-hero">
+            <div>
+              <div class="cw-area" id="wxArea">—</div>
+              <div class="cw-date" id="wxDate"></div>
+              <div class="cw-desc" id="wxToday">取得中…</div>
+              <div class="cw-temps"><span class="hi" id="wxHi">--</span><span class="sep">/</span><span class="lo" id="wxLo">--</span></div>
+            </div>
+            <div class="cw-hero-icon" id="wxIcon" aria-hidden="true"></div>
+          </section>
+          <div class="cw-panel cw-status" id="wxStatus" role="status">取得中…</div>
+          <div id="wxBody" hidden style="display:flex;flex-direction:column;gap:14px">
+            <section class="cw-panel">
+              <h2 class="cw-h">Environment Metrics</h2>
+              <div class="cw-metrics">
+                <div class="cw-metric"><div class="k">風</div><div class="v" id="wxWind">—</div></div>
+                <div class="cw-metric"><div class="k">今日の最高 / 最低</div><div class="v" id="wxRange">—</div></div>
+                <div class="cw-metric"><div class="k">今日の最大降水確率</div><div class="v" id="wxMaxPop">—</div></div>
+                <div class="cw-metric"><div class="k">明日</div><div class="v" id="wxTomorrow">—</div></div>
+              </div>
+            </section>
+            <section class="cw-panel">
+              <h2 class="cw-h">Precipitation Probability</h2>
+              <div class="cw-bars" id="wxBars"></div>
+            </section>
+            <section class="cw-panel">
+              <h2 class="cw-h">7-Day Forecast</h2>
+              <div class="cw-week" id="wxWeek"></div>
+            </section>
+          </div>
+          <div class="cw-actions">
+            <button type="button" class="cw-btn" id="wxRetry" hidden>再取得</button>
+            <button type="button" class="cw-btn pri" id="wxNext">サイトへ進む</button>
+          </div>
+          <p class="cw-foot">天気情報：気象庁</p>
         </div>
-        <p class="wx-tomorrow" id="wxTomorrow"></p>
-        <h2 class="wx-h2">週間予報</h2>
-        <ol class="wx-week" id="wxWeek"></ol>
       </div>
-      <div class="wx-actions">
-        <button type="button" class="wx-btn wx-btn-sub" id="wxRetry" hidden>再取得</button>
-        <button type="button" class="wx-btn" id="wxNext">サイトへ進む</button>
-      </div>
-      <p class="wx-note" id="wxUpdated">天気情報：気象庁</p>
     </section>
-    <section class="wx-card" id="gateScreen" hidden>
-      <h1>仲良し ~*インスタンス*~ 3</h1>
-      <p class="wx-sub">当サイトはログインすると利用できます。</p>
-      <a class="wx-btn" href="/login">当サイトへのログイン</a>
+    <section class="cw-gate" id="gateScreen" hidden>
+      <div class="cw-panel">
+        <div class="cw-title" style="margin-bottom:12px">Access Restricted</div>
+        <p>当サイトはログインすると利用できます。</p>
+        <a class="cw-btn pri" href="/login" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
+      </div>
     </section>
   </main>
 
@@ -502,9 +604,15 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     const WX_OFFICE_KEY = 'nk_wx_office';
     const WX_DEFAULT_OFFICE = '270000'; // 大阪府
     const WX_TTL = 10 * 60 * 1000;
-    const wxCache = {};
-    let wxAutoTimer = null;
-    let wxOfficesReady = false;
+    const JMA_WARN_NAMES = {
+      '02':'暴風雪警報','03':'大雨警報','04':'洪水警報','05':'暴風警報','06':'大雪警報','07':'波浪警報','08':'高潮警報',
+      '10':'大雨注意報','12':'大雪注意報','13':'風雪注意報','14':'雷注意報','15':'強風注意報','16':'波浪注意報','17':'融雪注意報',
+      '18':'洪水注意報','19':'高潮注意報','20':'濃霧注意報','21':'乾燥注意報','22':'なだれ注意報','23':'低温注意報',
+      '24':'霜注意報','25':'着氷注意報','26':'着雪注意報','27':'その他警報等','32':'暴風雪特別警報','33':'大雨特別警報',
+      '35':'暴風特別警報','36':'大雪特別警報','37':'波浪特別警報','38':'高潮特別警報'
+    };
+    const wxCache = {}, wxWarnCache = {};
+    let wxAutoTimer = null, wxOfficesReady = false;
     async function jmaGet(url){
       const r = await fetch(url, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -541,6 +649,30 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       wxCache[office] = { t: Date.now(), data };
       return data;
     }
+    async function wxWarnings(office){
+      // 警報・注意報（県内の地域を集約し、重複を除いて返す）
+      const c = wxWarnCache[office];
+      if (c && Date.now() - c.t < WX_TTL) return c.data;
+      let out = [];
+      try {
+        const d = await jmaGet('https://www.jma.go.jp/bosai/warning/data/warning/' + office + '.json');
+        const seen = {};
+        (d.areaTypes || []).forEach(at => (at.areas || []).forEach(a => (a.warnings || []).forEach(w => {
+          const code = String(w.code);
+          if (!JMA_WARN_NAMES[code] || w.status === '解除') return;
+          if (seen[code]) return;
+          seen[code] = true;
+          const n = Number(code);
+          const level = (n >= 32) ? 'sp' : (n >= 2 && n <= 8) ? 'wn' : 'ad';
+          out.push({ name: JMA_WARN_NAMES[code], level });
+        })));
+        out.sort((x, y) => ({ sp: 0, wn: 1, ad: 2 })[x.level] - ({ sp: 0, wn: 1, ad: 2 })[y.level]);
+        wxWarnCache[office] = { t: Date.now(), data: out };
+      } catch(e) {
+        return null; // 取得失敗
+      }
+      return out;
+    }
     function wxIcon(text, code){
       const t = text || '';
       if (/雷/.test(t)) return '⛈️';
@@ -556,74 +688,119 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       const ts = short.timeSeries[0];
       const a = ts.areas[0];
       const weathers = a.weathers || [], codes = a.weatherCodes || [];
-      // 気温（今日の最低・最高）
+      const winds = a.winds || [];
       let lo = '', hi = '';
       const tempTs = short.timeSeries.find(t => t.areas && t.areas[0] && t.areas[0].temps);
       if (tempTs) { const temps = tempTs.areas[0].temps || []; lo = temps[0] ?? ''; hi = temps[1] ?? ''; }
-      // 降水確率（今日分の時間帯のみ）
       const pops = [];
       const popTs = short.timeSeries.find(t => t.areas && t.areas[0] && t.areas[0].pops);
       if (popTs) {
         const times = popTs.timeDefines || [];
         const vals = popTs.areas[0].pops || [];
-        const today0 = times[0] ? new Date(times[0]).toDateString() : null;
-        for (let i = 0; i < Math.min(vals.length, times.length) && pops.length < 6; i++) {
+        const day0 = times[0] ? new Date(times[0]).toDateString() : null;
+        for (let i = 0; i < Math.min(vals.length, times.length) && pops.length < 4; i++) {
           const dt = new Date(times[i]);
-          if (dt.toDateString() !== today0 || vals[i] === '') continue;
+          if (dt.toDateString() !== day0 || vals[i] === '') continue;
           pops.push({ h: dt.getHours(), v: vals[i] });
         }
       }
-      // 週間予報
       const wts = weekly && weekly.timeSeries && weekly.timeSeries[0];
       const wArea = wts ? wts.areas[0] : null;
       const wTimes = wts ? (wts.timeDefines || []) : [];
       const wTemp = weekly && weekly.timeSeries.find(t => t.areas && t.areas[0] && t.areas[0].tempsMax);
       const wMax = wTemp ? wTemp.areas[0].tempsMax || [] : [];
       const wMin = wTemp ? wTemp.areas[0].tempsMin || [] : [];
+      const todayStr = new Date().toDateString();
       const week = wTimes.map((t, i) => ({
         date: new Date(t),
         code: wArea && wArea.weatherCodes ? wArea.weatherCodes[i] : '',
         text: wArea && wArea.weathers ? wArea.weathers[i] : '',
+        pop: wArea && wArea.pops ? wArea.pops[i] : '',
         max: wMax[i] ?? '', min: wMin[i] ?? ''
-      }));
+      })).filter(w => w.date.toDateString() !== todayStr).slice(0, 7);
       const tomorrow = new Date(Date.now() + 86400000).toDateString();
       const tom = week.find(w => w.date.toDateString() === tomorrow) || null;
+      const maxPop = pops.reduce((m, x) => (Number(x.v) > m ? Number(x.v) : m), -1);
       return {
         area: a.area.name,
         todayText: weathers[0] || '',
         todayCode: codes[0] || '',
+        wind: winds[0] || '',
         tomorrowText: weathers[1] || (tom ? tom.text : ''),
         tomorrowCode: codes[1] || (tom ? tom.code : ''),
-        tomorrowDate: tom ? tom.date : null,
-        tomorrowTemp: tom ? { max: tom.max, min: tom.min } : null,
-        lo, hi, pops, week,
+        tomorrowPop: tom ? tom.pop : '',
+        lo, hi, pops, maxPop, week,
+        today: new Date(times0(short) || Date.now()),
         reported: data[0].reportDatetime || ''
       };
     }
-    function wxRender(p){
+    function times0(short){ const t = short.timeSeries[0].timeDefines || []; return t[0] || null; }
+    function wxRender(p, warns){
+      const now = p.today;
+      document.getElementById('wxArea').textContent = p.area;
+      document.getElementById('wxDate').textContent = now.toLocaleDateString('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' }) + ' 更新';
+      document.getElementById('wxToday').textContent = p.todayText || '—';
       document.getElementById('wxIcon').textContent = wxIcon(p.todayText, p.todayCode);
-      document.getElementById('wxToday').textContent = p.area + '：' + (p.todayText || '—');
-      const temp = document.getElementById('wxTemp');
-      temp.textContent = (p.lo !== '' && p.hi !== '') ? '最低 ' + p.lo + '℃ ／ 最高 ' + p.hi + '℃' : '';
-      document.getElementById('wxPops').textContent = p.pops.length
-        ? '降水確率：' + p.pops.map(x => x.h + '時 ' + x.v + '%').join(' ／ ') : '';
-      const tomEl = document.getElementById('wxTomorrow');
-      if (p.tomorrowText) {
-        const label = p.tomorrowDate ? '明日 ' + wxDayLabel(p.tomorrowDate) : '明日';
-        const tt = p.tomorrowTemp && p.tomorrowTemp.max !== '' ? '　最高 ' + p.tomorrowTemp.max + '℃ ／ 最低 ' + p.tomorrowTemp.min + '℃' : '';
-        tomEl.textContent = label + '：' + p.tomorrowText + tt;
-      } else tomEl.textContent = '';
-      const ol = document.getElementById('wxWeek');
-      ol.textContent = '';
-      p.week.forEach(w => {
-        const li = document.createElement('li');
-        const d = document.createElement('div'); d.className = 'd'; d.textContent = wxDayLabel(w.date);
-        const ic = document.createElement('div'); ic.className = 'i'; ic.textContent = wxIcon(w.text, w.code);
-        const t = document.createElement('div'); t.className = 't';
-        t.textContent = (w.max !== '' ? w.max + '℃' : '—') + ' / ' + (w.min !== '' ? w.min + '℃' : '—');
-        li.append(d, ic, t); ol.appendChild(li);
+      document.getElementById('wxHi').textContent = p.hi !== '' ? p.hi + '°' : '--';
+      document.getElementById('wxLo').textContent = p.lo !== '' ? p.lo + '°' : '--';
+      document.getElementById('wxWind').textContent = p.wind || '—';
+      document.getElementById('wxRange').textContent = (p.hi !== '' ? p.hi + '° ' : '--° ') + '/ ' + (p.lo !== '' ? p.lo + '°' : '--°');
+      const mp = document.getElementById('wxMaxPop');
+      mp.textContent = p.maxPop >= 0 ? p.maxPop + '%' : '—';
+      mp.className = 'v' + (p.maxPop >= 40 ? ' warn' : '');
+      document.getElementById('wxTomorrow').textContent = (p.tomorrowText ? wxIcon(p.tomorrowText, p.tomorrowCode) + ' ' + p.tomorrowText : '—');
+      // 降水確率バー（時間帯）
+      const bars = document.getElementById('wxBars');
+      bars.textContent = '';
+      const blocks = p.pops.slice().sort((x, y) => x.h - y.h);
+      if (!blocks.length) {
+        const e = document.createElement('div'); e.className = 'cw-status'; e.textContent = '降水確率のデータがありません'; bars.appendChild(e);
+      }
+      blocks.forEach(b => {
+        const pad = n => String(n).padStart(2, '0');
+        const v = Math.max(0, Math.min(100, Number(b.v)));
+        const bar = document.createElement('div'); bar.className = 'cw-bar';
+        const track = document.createElement('div'); track.className = 'track';
+        const fill = document.createElement('div'); fill.className = 'fill'; fill.style.height = v + '%';
+        track.appendChild(fill);
+        const t = document.createElement('div'); t.className = 't'; t.textContent = pad(b.h) + '-' + pad(b.h + 6);
+        const pct = document.createElement('div'); pct.className = 'p'; pct.textContent = v + '%';
+        bar.append(track, t, pct); bars.appendChild(bar);
       });
-      document.getElementById('wxUpdated').textContent = '天気情報：気象庁' + (p.reported ? '（発表 ' + new Date(p.reported).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '）' : '');
+      // 週間
+      const wk = document.getElementById('wxWeek');
+      wk.textContent = '';
+      p.week.forEach(w => {
+        const c = document.createElement('div'); c.className = 'cw-day';
+        const d = document.createElement('div'); d.className = 'd'; d.textContent = wxDayLabel(w.date);
+        const i = document.createElement('div'); i.className = 'i'; i.textContent = wxIcon(w.text, w.code);
+        const pp = document.createElement('div'); pp.className = 'pp'; pp.textContent = (w.pop !== '' && w.pop != null) ? '💧 ' + w.pop + '%' : '💧 --';
+        const tt = document.createElement('div'); tt.className = 'tt';
+        const mx = document.createElement('span'); mx.className = 'mx'; mx.textContent = (w.max !== '' ? w.max + '°' : '--');
+        const mn = document.createElement('span'); mn.className = 'mn'; mn.textContent = (w.min !== '' ? w.min + '°' : '--');
+        tt.append(mx, document.createTextNode(' / '), mn);
+        c.append(d, i, pp, tt); wk.appendChild(c);
+      });
+      // 警報
+      const al = document.getElementById('wxAlerts');
+      al.textContent = '';
+      if (warns === null) {
+        al.innerHTML = '';
+        const e = document.createElement('div'); e.className = 'cw-info'; e.textContent = '警報情報を取得できませんでした';
+        al.appendChild(e);
+      } else if (!warns.length) {
+        const e = document.createElement('div'); e.className = 'cw-info'; e.textContent = '発表中の警報・注意報はありません';
+        al.appendChild(e);
+      } else {
+        warns.slice(0, 4).forEach(w => {
+          const row = document.createElement('div'); row.className = 'cw-alert ' + (w.level === 'sp' ? 'sp' : w.level === 'wn' ? 'wn' : 'ad');
+          const n = document.createElement('span'); n.textContent = w.name;
+          const k = document.createElement('small'); k.textContent = w.level === 'sp' ? '特別警報' : w.level === 'wn' ? '発令中' : '注意';
+          row.append(n, k); al.appendChild(row);
+        });
+      }
+      document.getElementById('wxReported').textContent = p.reported
+        ? new Date(p.reported).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
     }
     async function wxLoad(){
       const office = document.getElementById('wxOffice').value || WX_DEFAULT_OFFICE;
@@ -632,8 +809,8 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       const retry = document.getElementById('wxRetry');
       status.hidden = false; status.textContent = '取得中…'; body.hidden = true; retry.hidden = true;
       try {
-        const p = wxParse(await wxForecast(office));
-        wxRender(p);
+        const [data, warns] = await Promise.all([wxForecast(office), wxWarnings(office)]);
+        wxRender(wxParse(data), warns);
         body.hidden = false; status.hidden = true;
       } catch (err) {
         status.textContent = '天気情報を取得できませんでした。通信状況を確認して「再取得」を押してください。';
@@ -648,12 +825,16 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       pub.hidden = false;
       document.getElementById('wxScreen').hidden = false;
       document.getElementById('gateScreen').hidden = true;
-      document.title = '天気のサイト';
+      document.title = 'Cyber Weather OS';
       wxInit();
       let done = false;
       const next = () => { if (done) return; done = true; clearTimeout(wxAutoTimer); afterFn(); };
-      wxAutoTimer = setTimeout(next, 20000);
+      wxAutoTimer = setTimeout(next, 25000);
       document.getElementById('wxNext').onclick = next;
+      document.getElementById('wxEnter').onclick = () => {
+        if (isLoggedIn()) { clearTimeout(wxAutoTimer); showInstance(); }
+        else { location.href = '/login'; }
+      };
       document.getElementById('wxOffice').onchange = (e) => {
         clearTimeout(wxAutoTimer);
         wxSaveOffice(e.target.value);
@@ -661,6 +842,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       };
       document.getElementById('wxRetry').onclick = () => { wxLoad(); };
     }
+
     let started = false;
     function start(){
       if (started) return;

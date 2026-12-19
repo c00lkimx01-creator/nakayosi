@@ -6,60 +6,132 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <title>当サイトへのログイン</title>
 <style>
-  html, body { margin: 0; height: 100%; }
+  :root { --cy:#22d3ee; --mg:#ff2e88; --ink:#e6fbff; --dim:rgba(230,251,255,.55); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
   body {
-    display: flex; align-items: center; justify-content: center; box-sizing: border-box;
-    padding: 24px; background: #f0f4f9; color: #111827;
-    font-family: 'Zen Maru Gothic', 'Noto Sans JP', system-ui, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    color: var(--ink); font-family: 'Orbitron', 'Zen Maru Gothic', 'Noto Sans JP', system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(34,211,238,.18), transparent 55%),
+      radial-gradient(ellipse at 50% 120%, rgba(255,46,136,.14), transparent 55%),
+      #05070d;
+    overflow: hidden;
   }
-  @media (prefers-color-scheme: dark) { body { background: #0a0e17; color: #f3f4f6; } }
-  .box {
-    width: min(92vw, 360px); padding: 28px 24px; border-radius: 20px; box-sizing: border-box;
-    background: rgba(255, 255, 255, .8); box-shadow: 0 14px 40px rgba(0, 0, 0, .12); text-align: center;
+  /* 背景のグリッド */
+  body::before {
+    content: ""; position: fixed; inset: -40%; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(34,211,238,.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,.09) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(500px) rotateX(62deg) translateY(-18%);
+    transform-origin: center top;
+    mask-image: linear-gradient(to bottom, transparent 10%, #000 60%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 10%, #000 60%);
+    animation: grid 14s linear infinite;
   }
-  @media (prefers-color-scheme: dark) { .box { background: rgba(20, 24, 36, .85); } }
-  h1 { margin: 0 0 20px; font-size: 1.25rem; }
-  label { display: block; text-align: left; font-size: .9rem; margin-bottom: 6px; }
+  @keyframes grid { to { background-position: 0 48px; } }
+
+  .term {
+    position: relative; width: min(94vw, 420px); padding: 30px 26px 24px; border-radius: 16px;
+    background: rgba(8,14,26,.86); border: 1px solid rgba(34,211,238,.45);
+    box-shadow: 0 0 40px rgba(34,211,238,.18), inset 0 0 28px rgba(34,211,238,.06);
+    backdrop-filter: blur(6px);
+  }
+  .term::before, .term::after {
+    content: ""; position: absolute; width: 18px; height: 18px; border-color: var(--mg); border-style: solid; pointer-events: none;
+  }
+  .term::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-radius: 16px 0 0 0; }
+  .term::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-radius: 0 0 16px 0; }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; font-size: .65rem; letter-spacing: .18em; color: var(--dim); margin-bottom: 18px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mg); box-shadow: 0 0 10px var(--mg); margin-right: 6px; animation: blink 1.6s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  h1 {
+    margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: .14em; color: var(--cy);
+    text-shadow: 0 0 14px rgba(34,211,238,.6);
+  }
+  .sub { margin: 6px 0 22px; font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: .85rem; color: var(--dim); }
+
+  label { display: block; font-size: .7rem; letter-spacing: .16em; color: var(--dim); margin-bottom: 8px; }
+  .field {
+    display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 10px;
+    border: 1px solid rgba(34,211,238,.5); background: #0a1220; transition: box-shadow .2s, border-color .2s;
+  }
+  .field:focus-within { border-color: var(--cy); box-shadow: 0 0 0 3px rgba(34,211,238,.15), 0 0 18px rgba(34,211,238,.3); }
+  .field .prompt { color: var(--mg); font-weight: 800; text-shadow: 0 0 8px var(--mg); }
   input {
-    width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 1.1rem;
-    border: 1px solid #9aa0a6; border-radius: 12px; background: transparent; color: inherit;
+    flex: 1; min-width: 0; padding: 14px 0; border: 0; outline: 0; background: transparent; color: var(--cy);
+    font: 800 1.25rem 'Orbitron', monospace; letter-spacing: .35em; text-align: left;
   }
+  input::placeholder { color: rgba(34,211,238,.25); letter-spacing: .2em; }
+
   button {
-    width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 999px;
-    background: #1a73e8; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+    width: 100%; margin-top: 18px; padding: 14px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--cy); background: var(--cy); color: #05070d;
+    font: 800 .95rem 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; letter-spacing: .08em;
+    box-shadow: 0 0 20px rgba(34,211,238,.45); transition: transform .08s, filter .2s;
   }
-  #msg { min-height: 1.4em; margin: 12px 0 0; font-size: .9rem; color: #d93025; }
-  .back { display: inline-block; margin-top: 14px; font-size: .9rem; color: inherit; opacity: .8; }
+  button:hover { filter: brightness(1.1); }
+  button:active { transform: scale(.98); }
+
+  #status {
+    min-height: 1.6em; margin: 16px 0 0; text-align: center; font-size: .78rem; letter-spacing: .12em;
+    color: var(--dim); font-family: 'Orbitron', monospace;
+  }
+  #status.denied { color: var(--mg); text-shadow: 0 0 10px rgba(255,46,136,.6); }
+  #status.granted { color: var(--cy); text-shadow: 0 0 10px rgba(34,211,238,.7); }
+  .term.shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+  .back { display: block; margin-top: 18px; text-align: center; font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: .8rem; color: var(--cy); text-decoration: none; opacity: .85; }
+  .back:hover { text-decoration: underline; }
+  .caret { display: inline-block; width: 8px; height: 1em; background: var(--cy); vertical-align: -2px; margin-left: 4px; animation: blink 1s steps(2) infinite; }
 </style>
 </head>
 <body>
-  <main class="box">
-    <h1>当サイトへのログイン</h1>
+  <main class="term" id="term">
+    <div class="bar"><span><i class="dot"></i>SECURE LINK</span><span>AUTH v1</span></div>
+    <h1>ACCESS TERMINAL</h1>
+    <p class="sub">当サイトへのログイン<span class="caret" aria-hidden="true"></span></p>
     <form id="loginForm" autocomplete="off">
-      <label for="pin">パスワード</label>
-      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
-      <button type="submit">ログイン</button>
-      <p id="msg" role="alert"></p>
+      <label for="pin">PASSWORD</label>
+      <div class="field">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required autofocus>
+      </div>
+      <button type="submit">🔑 ログイン</button>
+      <p id="status" role="status" aria-live="polite">ENTER PASSWORD</p>
     </form>
-    <a class="back" href="/">天気のサイトへ戻る</a>
+    <a class="back" href="/">← 天気のサイトへ戻る</a>
   </main>
 <script>
 (function () {
   var ACCESS_KEY = 'nk_access_v1';
   var PASSWORD = '1123';
+  var term = document.getElementById('term');
   var form = document.getElementById('loginForm');
   var input = document.getElementById('pin');
-  var msg = document.getElementById('msg');
+  var status = document.getElementById('status');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (input.value.trim() === PASSWORD) {
+      status.className = 'granted';
+      status.textContent = 'ACCESS GRANTED';
       try { localStorage.setItem(ACCESS_KEY, '1'); } catch (err) {}
-      location.replace('/');
+      setTimeout(function () { location.replace('/'); }, 600);
     } else {
-      msg.textContent = 'パスワードが違います';
-      input.select();
+      status.className = 'denied';
+      status.textContent = 'ACCESS DENIED';
+      term.classList.remove('shake'); void term.offsetWidth; term.classList.add('shake');
+      input.value = ''; input.focus();
     }
   });
 })();
