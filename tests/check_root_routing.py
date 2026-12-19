@@ -26,6 +26,8 @@ async def main():
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True)
         page = await browser.new_page()
+        # 当サイトはログイン済みのみ利用可（/login で 1123）。テストではログイン状態を先に作る
+        await page.add_init_script("try{localStorage.setItem('nk_access_v1','1')}catch(e){}")
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
 
@@ -54,7 +56,7 @@ async def main():
         await browser.close()
 
     html = (SOURCE_ROOT / "index.html").read_text()
-    for removed in ("ROUTE_PAGES", "pagePath", "routeUrl", "?route="):
+    for removed in ("ROUTE_PAGES", "pagePath", "routeUrl", "?route=", "studymath", "intro-splash"):
         assert removed not in html
     assert "location.replace('/');" in (SOURCE_ROOT / "404.html").read_text()
     print("PASS: root URL stays '/', internal navigation works, legacy paths and queries redirect to root")

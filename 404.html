@@ -5,5 +5,9 @@
 
 <meta charset="UTF-8"><title>Redirecting...</title>
 <script>
-location.replace('/');
+if (location.pathname === '/login' || location.pathname === '/login/') {
+  location.replace('/login.html');
+} else {
+  location.replace('/');
+}
 </script></head><body></body></html>
