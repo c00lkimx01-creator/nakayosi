@@ -19,6 +19,27 @@ body.instance-active .site-login{display:none}
 .wx-tomorrow{font-size:.95rem;opacity:.85;border-top:1px solid rgba(127,127,127,.3);padding-top:14px;margin-top:8px}
 .wx-btn{display:inline-block;margin-top:20px;padding:10px 22px;border:0;border-radius:999px;background:#1a73e8;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
 .wx-note{font-size:.78rem;opacity:.6;margin:14px 0 0}
+.wx-wide{width:min(94vw,680px);text-align:left}
+.wx-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:14px}
+.wx-head h1{margin:0;font-size:1.3rem}
+.wx-select{font:inherit;font-size:.95rem;padding:8px 10px;border-radius:10px;border:1px solid #9aa0a6;background:transparent;color:inherit;max-width:100%}
+.wx-status{padding:18px 0;text-align:center;font-size:.95rem;opacity:.8}
+.wx-today{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.wx-icon{font-size:3.2rem;line-height:1}
+.wx-main{font-size:1.25rem;font-weight:700;margin:0}
+.wx-temp{font-size:1rem;margin:4px 0 0}
+.wx-pops{font-size:.9rem;opacity:.85;margin:6px 0 0}
+.wx-tomorrow{font-size:.95rem;opacity:.9;border-top:1px solid rgba(127,127,127,.3);padding-top:12px;margin-top:14px}
+.wx-h2{font-size:1rem;margin:18px 0 8px}
+.wx-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.wx-week li{padding:10px 8px;border-radius:12px;background:rgba(127,127,127,.12);text-align:center;font-size:.85rem}
+.wx-week .d{font-weight:700;margin-bottom:4px}
+.wx-week .i{font-size:1.6rem;line-height:1.2}
+.wx-week .t{margin-top:4px}
+.wx-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.wx-actions .wx-btn{margin-top:0}
+.wx-btn-sub{background:transparent;color:inherit;border:1px solid #9aa0a6}
+.wx-btn[hidden],.wx-status[hidden],#wxBody[hidden]{display:none!important}
 </style>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
@@ -362,14 +383,30 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 
   <a class="site-login" id="siteLogin" href="/login" hidden>当サイトへのログイン</a>
   <main id="public-site" hidden>
-    <section class="wx-card" id="wxScreen" hidden>
-      <h1>天気のサイト</h1>
-      <p class="wx-sub">大阪府 東大阪市の今日の天気</p>
-      <div class="wx-main" id="wxToday">取得中…</div>
-      <div class="wx-temp" id="wxTemp"></div>
-      <div class="wx-tomorrow" id="wxTomorrow"></div>
-      <button type="button" class="wx-btn" id="wxNext">サイトへ進む</button>
-      <p class="wx-note">天気情報：気象庁</p>
+    <section class="wx-card wx-wide" id="wxScreen" hidden>
+      <header class="wx-head">
+        <h1>天気のサイト</h1>
+        <label>地域 <select class="wx-select" id="wxOffice" aria-label="地域を選択"></select></label>
+      </header>
+      <div class="wx-status" id="wxStatus" role="status">取得中…</div>
+      <div id="wxBody" hidden>
+        <div class="wx-today">
+          <div class="wx-icon" id="wxIcon" aria-hidden="true"></div>
+          <div>
+            <p class="wx-main" id="wxToday"></p>
+            <p class="wx-temp" id="wxTemp"></p>
+            <p class="wx-pops" id="wxPops"></p>
+          </div>
+        </div>
+        <p class="wx-tomorrow" id="wxTomorrow"></p>
+        <h2 class="wx-h2">週間予報</h2>
+        <ol class="wx-week" id="wxWeek"></ol>
+      </div>
+      <div class="wx-actions">
+        <button type="button" class="wx-btn wx-btn-sub" id="wxRetry" hidden>再取得</button>
+        <button type="button" class="wx-btn" id="wxNext">サイトへ進む</button>
+      </div>
+      <p class="wx-note" id="wxUpdated">天気情報：気象庁</p>
     </section>
     <section class="wx-card" id="gateScreen" hidden>
       <h1>仲良し ~*インスタンス*~ 3</h1>
@@ -455,36 +492,156 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       faded = true;
       frame.srcdoc = source.content.textContent.replace(/tag\s*:\s*"[^"]*"(?:\s*,\s*tag\s*:\s*"[^"]*")+/g, m => 'tag:' + JSON.stringify((m.match(/"[^"]*"/g)||[]).map(x => x.slice(1,-1))));
     }
-    async function loadWeather(){
-      const todayEl = document.getElementById('wxToday');
-      const tempEl = document.getElementById('wxTemp');
-      const tomEl = document.getElementById('wxTomorrow');
-      try {
-        // 大阪府の予報（気象庁 bosai API）。東大阪市は大阪府の予報エリアに含まれる
-        const res = await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/270000.json?_=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const short = data[0];
-        const ts = short.timeSeries[0];
-        const area = ts.areas.find(x => x.area.code === '270000') || ts.areas[0];
-        todayEl.textContent = (area.weathers && area.weathers[0]) || '—';
-        if (short.timeSeries[2]) {
-          const temps = short.timeSeries[2].areas[0].temps || [];
-          const lo = temps[0], hi = temps[1];
-          tempEl.textContent = (lo !== '' && hi !== '' && lo != null && hi != null) ? '最低 ' + lo + '℃ ／ 最高 ' + hi + '℃' : '';
-        }
-        tomEl.textContent = (area.weathers && area.weathers[1]) ? '明日：' + area.weathers[1] : '';
-      } catch (err) {
-        todayEl.textContent = '天気情報を取得できませんでした';
-        tempEl.textContent = '';
-        tomEl.textContent = '';
-      }
-    }
     function showGate(){
       document.getElementById('public-site').hidden = false;
       document.getElementById('wxScreen').hidden = true;
       document.getElementById('gateScreen').hidden = false;
       document.title = '当サイトへのログイン';
+    }
+    // ===== 天気（気象庁 bosai API） =====
+    const WX_OFFICE_KEY = 'nk_wx_office';
+    const WX_DEFAULT_OFFICE = '270000'; // 大阪府
+    const WX_TTL = 10 * 60 * 1000;
+    const wxCache = {};
+    let wxAutoTimer = null;
+    let wxOfficesReady = false;
+    async function jmaGet(url){
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }
+    function wxSavedOffice(){
+      try { return localStorage.getItem(WX_OFFICE_KEY) || WX_DEFAULT_OFFICE; } catch(e) { return WX_DEFAULT_OFFICE; }
+    }
+    function wxSaveOffice(v){ try { localStorage.setItem(WX_OFFICE_KEY, v); } catch(e) {} }
+    async function wxFillOffices(){
+      if (wxOfficesReady) return;
+      const sel = document.getElementById('wxOffice');
+      let list = [{ code: WX_DEFAULT_OFFICE, name: '大阪府' }];
+      try {
+        const area = await jmaGet('https://www.jma.go.jp/bosai/common/const/area.json');
+        const offices = area.offices || {};
+        const got = Object.keys(offices).map(code => ({ code, name: (offices[code] && offices[code].name) || code }));
+        if (got.length) list = got.sort((x, y) => x.code.localeCompare(y.code));
+      } catch(e) {}
+      sel.textContent = '';
+      list.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o.code; opt.textContent = o.name;
+        sel.appendChild(opt);
+      });
+      const saved = wxSavedOffice();
+      sel.value = list.some(o => o.code === saved) ? saved : WX_DEFAULT_OFFICE;
+      wxOfficesReady = true;
+    }
+    async function wxForecast(office){
+      const c = wxCache[office];
+      if (c && Date.now() - c.t < WX_TTL) return c.data;
+      const data = await jmaGet('https://www.jma.go.jp/bosai/forecast/data/forecast/' + office + '.json');
+      wxCache[office] = { t: Date.now(), data };
+      return data;
+    }
+    function wxIcon(text, code){
+      const t = text || '';
+      if (/雷/.test(t)) return '⛈️';
+      if (/雪/.test(t)) return '❄️';
+      if (/雨/.test(t)) return /晴/.test(t) ? '🌦️' : '🌧️';
+      if (/曇/.test(t)) return /晴/.test(t) ? '⛅' : '☁️';
+      if (/晴/.test(t)) return '☀️';
+      return ({ '1': '☀️', '2': '☁️', '3': '🌧️', '4': '❄️' })[String(code || '').charAt(0)] || '🌡️';
+    }
+    function wxDayLabel(d){ return d.toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric', weekday: 'short' }); }
+    function wxParse(data){
+      const short = data[0], weekly = data[1];
+      const ts = short.timeSeries[0];
+      const a = ts.areas[0];
+      const weathers = a.weathers || [], codes = a.weatherCodes || [];
+      // 気温（今日の最低・最高）
+      let lo = '', hi = '';
+      const tempTs = short.timeSeries.find(t => t.areas && t.areas[0] && t.areas[0].temps);
+      if (tempTs) { const temps = tempTs.areas[0].temps || []; lo = temps[0] ?? ''; hi = temps[1] ?? ''; }
+      // 降水確率（今日分の時間帯のみ）
+      const pops = [];
+      const popTs = short.timeSeries.find(t => t.areas && t.areas[0] && t.areas[0].pops);
+      if (popTs) {
+        const times = popTs.timeDefines || [];
+        const vals = popTs.areas[0].pops || [];
+        const today0 = times[0] ? new Date(times[0]).toDateString() : null;
+        for (let i = 0; i < Math.min(vals.length, times.length) && pops.length < 6; i++) {
+          const dt = new Date(times[i]);
+          if (dt.toDateString() !== today0 || vals[i] === '') continue;
+          pops.push({ h: dt.getHours(), v: vals[i] });
+        }
+      }
+      // 週間予報
+      const wts = weekly && weekly.timeSeries && weekly.timeSeries[0];
+      const wArea = wts ? wts.areas[0] : null;
+      const wTimes = wts ? (wts.timeDefines || []) : [];
+      const wTemp = weekly && weekly.timeSeries.find(t => t.areas && t.areas[0] && t.areas[0].tempsMax);
+      const wMax = wTemp ? wTemp.areas[0].tempsMax || [] : [];
+      const wMin = wTemp ? wTemp.areas[0].tempsMin || [] : [];
+      const week = wTimes.map((t, i) => ({
+        date: new Date(t),
+        code: wArea && wArea.weatherCodes ? wArea.weatherCodes[i] : '',
+        text: wArea && wArea.weathers ? wArea.weathers[i] : '',
+        max: wMax[i] ?? '', min: wMin[i] ?? ''
+      }));
+      const tomorrow = new Date(Date.now() + 86400000).toDateString();
+      const tom = week.find(w => w.date.toDateString() === tomorrow) || null;
+      return {
+        area: a.area.name,
+        todayText: weathers[0] || '',
+        todayCode: codes[0] || '',
+        tomorrowText: weathers[1] || (tom ? tom.text : ''),
+        tomorrowCode: codes[1] || (tom ? tom.code : ''),
+        tomorrowDate: tom ? tom.date : null,
+        tomorrowTemp: tom ? { max: tom.max, min: tom.min } : null,
+        lo, hi, pops, week,
+        reported: data[0].reportDatetime || ''
+      };
+    }
+    function wxRender(p){
+      document.getElementById('wxIcon').textContent = wxIcon(p.todayText, p.todayCode);
+      document.getElementById('wxToday').textContent = p.area + '：' + (p.todayText || '—');
+      const temp = document.getElementById('wxTemp');
+      temp.textContent = (p.lo !== '' && p.hi !== '') ? '最低 ' + p.lo + '℃ ／ 最高 ' + p.hi + '℃' : '';
+      document.getElementById('wxPops').textContent = p.pops.length
+        ? '降水確率：' + p.pops.map(x => x.h + '時 ' + x.v + '%').join(' ／ ') : '';
+      const tomEl = document.getElementById('wxTomorrow');
+      if (p.tomorrowText) {
+        const label = p.tomorrowDate ? '明日 ' + wxDayLabel(p.tomorrowDate) : '明日';
+        const tt = p.tomorrowTemp && p.tomorrowTemp.max !== '' ? '　最高 ' + p.tomorrowTemp.max + '℃ ／ 最低 ' + p.tomorrowTemp.min + '℃' : '';
+        tomEl.textContent = label + '：' + p.tomorrowText + tt;
+      } else tomEl.textContent = '';
+      const ol = document.getElementById('wxWeek');
+      ol.textContent = '';
+      p.week.forEach(w => {
+        const li = document.createElement('li');
+        const d = document.createElement('div'); d.className = 'd'; d.textContent = wxDayLabel(w.date);
+        const ic = document.createElement('div'); ic.className = 'i'; ic.textContent = wxIcon(w.text, w.code);
+        const t = document.createElement('div'); t.className = 't';
+        t.textContent = (w.max !== '' ? w.max + '℃' : '—') + ' / ' + (w.min !== '' ? w.min + '℃' : '—');
+        li.append(d, ic, t); ol.appendChild(li);
+      });
+      document.getElementById('wxUpdated').textContent = '天気情報：気象庁' + (p.reported ? '（発表 ' + new Date(p.reported).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '）' : '');
+    }
+    async function wxLoad(){
+      const office = document.getElementById('wxOffice').value || WX_DEFAULT_OFFICE;
+      const status = document.getElementById('wxStatus');
+      const body = document.getElementById('wxBody');
+      const retry = document.getElementById('wxRetry');
+      status.hidden = false; status.textContent = '取得中…'; body.hidden = true; retry.hidden = true;
+      try {
+        const p = wxParse(await wxForecast(office));
+        wxRender(p);
+        body.hidden = false; status.hidden = true;
+      } catch (err) {
+        status.textContent = '天気情報を取得できませんでした。通信状況を確認して「再取得」を押してください。';
+        retry.hidden = false;
+      }
+    }
+    function wxInit(){
+      wxFillOffices().then(() => wxLoad());
     }
     function showWeather(afterFn){
       const pub = document.getElementById('public-site');
@@ -492,11 +649,17 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       document.getElementById('wxScreen').hidden = false;
       document.getElementById('gateScreen').hidden = true;
       document.title = '天気のサイト';
-      loadWeather();
+      wxInit();
       let done = false;
-      const next = () => { if (done) return; done = true; clearTimeout(timer); afterFn(); };
-      const timer = setTimeout(next, 20000);
+      const next = () => { if (done) return; done = true; clearTimeout(wxAutoTimer); afterFn(); };
+      wxAutoTimer = setTimeout(next, 20000);
       document.getElementById('wxNext').onclick = next;
+      document.getElementById('wxOffice').onchange = (e) => {
+        clearTimeout(wxAutoTimer);
+        wxSaveOffice(e.target.value);
+        wxLoad();
+      };
+      document.getElementById('wxRetry').onclick = () => { wxLoad(); };
     }
     let started = false;
     function start(){
