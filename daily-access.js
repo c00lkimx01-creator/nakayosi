@@ -10,19 +10,29 @@
       Number.isFinite(record.at) && record.at <= now && record.day === day(now) &&
       record.day === day(record.at);
   }
-  function read() {
-    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); }
+  function readFrom(name) {
+    try { return JSON.parse(global[name].getItem(KEY) || 'null'); }
     catch (_) { return null; }
   }
-  function isLoggedIn() { return valid(read(), Date.now()); }
-  function clear() { try { localStorage.removeItem(KEY); localStorage.removeItem('nk_access_v1'); } catch (_) {} }
+  function isLoggedIn() {
+    var now = Date.now();
+    return valid(readFrom('localStorage'), now) || valid(readFrom('sessionStorage'), now);
+  }
+  function clear() {
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      try { global[name].removeItem(KEY); global[name].removeItem('nk_access_v1'); } catch (_) {}
+    });
+  }
   function grant() {
     var now = Date.now();
-    try {
-      localStorage.removeItem('nk_access_v1');
-      localStorage.setItem(KEY, JSON.stringify({ version: 2, at: now, day: day(now) }));
-      return isLoggedIn();
-    } catch (_) { return false; }
+    var record = JSON.stringify({ version: 2, at: now, day: day(now) });
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      try {
+        global[name].removeItem('nk_access_v1');
+        global[name].setItem(KEY, record);
+      } catch (_) {}
+    });
+    return isLoggedIn();
   }
   async function matches(password, expected) {
     if (!global.crypto || !global.crypto.subtle) throw new Error('HTTPS_REQUIRED');
