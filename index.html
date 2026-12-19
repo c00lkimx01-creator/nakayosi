@@ -442,7 +442,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 <body>
 
 
-  <a class="site-login" id="siteLogin" href="./login.html" hidden>当サイトへのログイン</a>
+  <a class="site-login" id="siteLogin" href="./login.html?v=20261220-2" hidden>当サイトへのログイン</a>
   <main id="public-site" hidden>
     <section id="wxScreen" hidden>
       <div class="cw-wrap">
@@ -512,27 +512,36 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       <div class="cw-panel">
         <div class="cw-title" style="margin-bottom:12px">Access Restricted</div>
         <p>当サイトはログインすると利用できます。</p>
-        <a class="cw-btn pri" href="./login.html" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
+        <a class="cw-btn pri" href="./login.html?v=20261220-2" style="display:inline-block;margin-top:14px;text-decoration:none">🔑 ログインする</a>
       </div>
     </section>
   </main>
 
   <iframe id="instanceFrame" title="仲良し ~*インスタンス*~ 3 — 情報ポータル" hidden></iframe>
 
-  <script src="./daily-access.js"></script>
+  <script src="./daily-access.js?v=20261220-2"></script>
   <script>
     // ===== 画面制御 =====
     // 1) / を開くと、その日の初回だけ天気画面を表示（1日1回）
     // 2) 日本時間の当日にパスワードを入力済みならサイト本体へ
     // 3) 未ログインならログイン案内を表示
+    const returningFromLogin = new URLSearchParams(location.search).get('from') === 'login';
     if (location.search || location.hash) {
       history.replaceState(null, '', location.pathname);
     }
     const WX_DAY_KEY = 'nk_wx_seen_day';
     function isLoggedIn(){ return NkDailyAccess.isLoggedIn(); }
     function todayStr(){ return NkDailyAccess.day(Date.now()); }
-    function wxShownToday(){ try { return localStorage.getItem(WX_DAY_KEY) === todayStr(); } catch(e) { return false; } }
-    function markWxShown(){ try { localStorage.setItem(WX_DAY_KEY, todayStr()); } catch(e) {} }
+    function wxShownToday(){
+      return ['localStorage', 'sessionStorage'].some(name => {
+        try { return window[name].getItem(WX_DAY_KEY) === todayStr(); } catch(e) { return false; }
+      });
+    }
+    function markWxShown(){
+      ['localStorage', 'sessionStorage'].forEach(name => {
+        try { window[name].setItem(WX_DAY_KEY, todayStr()); } catch(e) {}
+      });
+    }
 
     const PAGE_TITLES = {
       home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
@@ -572,7 +581,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     }
     let instanceStarted = false;
     function showInstance() {
-      if (!isLoggedIn()) { location.replace('./login.html'); return; }
+      if (!isLoggedIn()) { location.replace('./login.html?v=20261220-2'); return; }
       if (instanceStarted) return;
       instanceStarted = true;
       const frame = document.getElementById('instanceFrame');
@@ -580,7 +589,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       if (!frame || !source) return;
       let loaded = false, faded = false;
       const reveal = () => {
-        if (!isLoggedIn()) { location.replace('./login.html'); return; }
+        if (!isLoggedIn()) { location.replace('./login.html?v=20261220-2'); return; }
         if (!loaded || !faded) return;
         frame.hidden = false;
         requestAnimationFrame(() => frame.classList.add('is-shown'));
@@ -597,7 +606,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       NkDailyAccess.watch(() => {
         frame.hidden = true;
         frame.srcdoc = '';
-        location.replace('./login.html');
+        location.replace('./login.html?v=20261220-2');
       });
       frame.srcdoc = source.content.textContent.replace(/tag\s*:\s*"[^"]*"(?:\s*,\s*tag\s*:\s*"[^"]*")+/g, m => 'tag:' + JSON.stringify((m.match(/"[^"]*"/g)||[]).map(x => x.slice(1,-1))));
     }
@@ -840,7 +849,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       document.getElementById('wxNext').onclick = next;
       document.getElementById('wxEnter').onclick = () => {
         if (isLoggedIn()) { clearTimeout(wxAutoTimer); showInstance(); }
-        else { location.href = './login.html'; }
+        else { location.href = './login.html?v=20261220-2'; }
       };
       document.getElementById('wxOffice').onchange = (e) => {
         clearTimeout(wxAutoTimer);
@@ -857,6 +866,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       const logged = isLoggedIn();
       document.getElementById('siteLogin').hidden = logged;
       const afterWeather = () => { if (isLoggedIn()) showInstance(); else showGate(); };
+      if (returningFromLogin && logged) { markWxShown(); showInstance(); return; }
       if (wxShownToday()) { afterWeather(); return; }
       markWxShown();
       showWeather(afterWeather);
