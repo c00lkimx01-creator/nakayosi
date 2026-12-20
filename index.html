@@ -3498,7 +3498,7 @@ const EVENTS = [
   { name:"ダブルイベント ABEMA & TVer", icon:"🎬", status:"live", type:"movie", double:true, kicker:"LIMITED DOUBLE MOVIE EVENT",
     desc:"ABEMAとTVer、2つの動画サービスで楽しめるダブルイベントを開催中！",
     meta:["2サービス同時開催","ブラウザで観られる","期間限定"],
-    img:"https://cdn.amebaowndme.com/madrid-prd/madrid-web/images/sites/135737/34b156ff6627828364f09255bfbf4aab_06cfbdf446a51ac2388bdf12e88c4572.jpg", img2:"https://play-lh.googleusercontent.com/m3KvFV3q3-akXdEQgOUZTeSC7JKmM5fJURaA2x8W6Le2HAQ86K5MZbppcy3Gi7ph8jqnQCrigOskWslpGbhokA",
+    img:"https://www.cyberagent.co.jp/files/topics/20307_ext_03_0.png", img2:"https://play-lh.googleusercontent.com/m3KvFV3q3-akXdEQgOUZTeSC7JKmM5fJURaA2x8W6Le2HAQ86K5MZbppcy3Gi7ph8jqnQCrigOskWslpGbhokA",
     url:"https://edword.iloveit.dpdns.org/", url2:"https://kerokeropi.cloooudmooonon.dpdns.org/" },
   { name:"YoshitakeApp", icon:"🎮", status:"ended", type:"game", kicker:"LIMITED YOSHITAKEAPP EVENT",
     desc:"YoshitakeAppイベントは終了しました。ご参加ありがとうございました！",
@@ -6226,7 +6226,7 @@ body.glass-mode #search-app&gt;footer{background:rgba(5,22,35,.48);backdrop-filt
     if(theme==='auto')theme=(MQ&amp;&amp;MQ.matches)?'dark':'light';
     document.body.classList.toggle('glass-mode',theme==='cat');
     document.body.classList.toggle('cat-mode',theme==='cat');
-    document.body.classList.toggle('dark-mode',theme==='dark'||theme==='choco'||theme==='halloween'||theme==='christmas'||theme==='cat');document.body.classList.toggle('christmas-mode',theme==='christmas');document.body.classList.toggle('teto-mode',theme==='teto');document.body.classList.toggle('ppg-mode',theme==='ppg');(function(){const C={christmas:'images/xmas-snowman.png',teto:'images/teto.gif',ppg:'images/ppg-navi.png',cat:'https://image-bridge-cors.lovable.app/?url=0241253253249252195184184242183249242247242246240183236248246184248251242240242247234245252184190187184193194184237234184190187193194237234189234191194238193185192193192189191234194187190236187235237186187187194235238183240242239',choco:'images/choco-sign.png',whitechoco:'images/choco-sign.png'};let el=document.querySelector('.season-corner-img:not(.season-corner-img-right)');if(C[theme]){if(!el){el=document.createElement('img');el.className='season-corner-img';el.alt='';el.setAttribute('aria-hidden','true');el.decoding='async';document.body.appendChild(el)}if(el.getAttribute('src')!==C[theme])el.src=C[theme];el.dataset.season=theme}else if(el){el.remove()}})();document.body.classList.toggle('choco-mode',theme==='choco');document.body.classList.toggle('whitechoco-mode',theme==='whitechoco');document.body.classList.toggle('halloween-mode',theme==='halloween');document.body.classList.toggle('miku-mode',theme==='miku');let mikuGif=document.querySelector('.miku-corner-gif');if(theme==='miku'&amp;&amp;!mikuGif){mikuGif=document.createElement('img');mikuGif.className='miku-corner-gif';mikuGif.src='images/miku.gif';mikuGif.alt='';mikuGif.setAttribute('aria-hidden','true');mikuGif.decoding='async';document.body.appendChild(mikuGif)}else if(theme!=='miku'&amp;&amp;mikuGif){mikuGif.remove()}
+    document.body.classList.toggle('dark-mode',theme==='dark'||theme==='choco'||theme==='halloween'||theme==='christmas'||theme==='cat');document.body.classList.toggle('christmas-mode',theme==='christmas');document.body.classList.toggle('teto-mode',theme==='teto');document.body.classList.toggle('ppg-mode',theme==='ppg');(function(){const C={christmas:'',teto:'images/teto.gif',ppg:'images/ppg-navi.png',cat:'https://image-bridge-cors.lovable.app/?url=0241253253249252195184184242183249242247242246240183236248246184248251242240242247234245252184190187184193194184237234184190187193194237234189234191194238193185192193192189191234194187190236187235237186187187194235238183240242239',choco:'images/choco-sign.png',whitechoco:'images/choco-sign.png'};let el=document.querySelector('.season-corner-img:not(.season-corner-img-right)');if(C[theme]){if(!el){el=document.createElement('img');el.className='season-corner-img';el.alt='';el.setAttribute('aria-hidden','true');el.decoding='async';document.body.appendChild(el)}if(el.getAttribute('src')!==C[theme])el.src=C[theme];el.dataset.season=theme}else if(el){el.remove()}})();document.body.classList.toggle('choco-mode',theme==='choco');document.body.classList.toggle('whitechoco-mode',theme==='whitechoco');document.body.classList.toggle('halloween-mode',theme==='halloween');document.body.classList.toggle('miku-mode',theme==='miku');let mikuGif=document.querySelector('.miku-corner-gif');if(theme==='miku'&amp;&amp;!mikuGif){mikuGif=document.createElement('img');mikuGif.className='miku-corner-gif';mikuGif.src='images/miku.gif';mikuGif.alt='';mikuGif.setAttribute('aria-hidden','true');mikuGif.decoding='async';document.body.appendChild(mikuGif)}else if(theme!=='miku'&amp;&amp;mikuGif){mikuGif.remove()}
     document.body.dataset.theme=theme;
     const appearanceSelect=document.getElementById('site-theme-select');if(appearanceSelect)appearanceSelect.value=pick;
     let catBackground=document.querySelector('.cat-background');
@@ -7060,8 +7060,8 @@ html body.cat-mode ::selection{background:#d4a63a;color:#1a1206}
   function spawn(){
     if(!document.body.classList.contains('christmas-mode'))return;
     var perfNow=document.documentElement.getAttribute('data-perf');if(perfNow==='lite')return;if(document.querySelectorAll('.xm-flake').length&gt;(perfNow==='mid'?14:28))return;
-    var f=document.createElement('img');
-    f.className='xm-flake';f.src='images/xmas-flake.png';f.alt='';f.setAttribute('aria-hidden','true');
+    var f=document.createElement('span');
+    f.className='xm-flake';f.textContent='❄';f.setAttribute('aria-hidden','true');
     var size=12+Math.random()*22,dur=7+Math.random()*9;
     f.style.width=size+'px';f.style.height=size+'px';
     f.style.left=(Math.random()*100)+'vw';
@@ -7166,7 +7166,14 @@ html body #weather-page[data-wx="cloudy"] .wx-today .lo,html body #weather-page[
     if(!el){var home=document.getElementById('home-page');if(!home)return;el=document.createElement('div');el.id='xmasCountdown';home.insertBefore(el,home.firstChild);}
     el.className='xc-'+mode;
     var h;
-    if(mode==='xmas'){h=box(now,'','🎄 クリスマスまであと 🎁',new Date(y,11,25)-now);}
+    if(mode==='xmas'){
+      var diff=Math.max(0,new Date(y,11,25)-now);
+      var finalFive=diff&gt;0&amp;&amp;diff&lt;=5*864e5;
+      el.classList.toggle('xc-final-five',finalFive);
+      h='&lt;div class="xc-eyebrow"&gt;DECEMBER 25 · CHRISTMAS&lt;/div&gt;'+
+        box(now,'','🎄 クリスマスまであと',diff,finalFive?'もうすぐクリスマス。特別な5日間を楽しもう！':'クリスマスの魔法が、少しずつ近づいてくる。')+
+        (finalFive?'&lt;div class="xc-final-badge"&gt;✦ いよいよ、クリスマス！ ✦&lt;/div&gt;':'');
+    }
     else if(mode==='ny'){h=box(now,'','🎍 年明けまであと 🌅',new Date(y+1,0,1)-now,d===25?'🎅 メリークリスマス！次は '+(y+1)+' 年へカウントダウン':'');}
     else{h='&lt;div class="xc-t"&gt;🎍 HAPPY NEW YEAR '+y+' 🎍&lt;/div&gt;&lt;div class="xc-big"&gt;あけましておめでとう!!&lt;/div&gt;&lt;div class="xc-sub"&gt;今年もなかよしをよろしくお願いします 🐉&lt;/div&gt;';}
     if(h!==last){el.innerHTML=h;last=h;}
@@ -8776,6 +8783,55 @@ html[data-perf=lite] .xm-flake{display:none!important}
 #links-page .link-cat li.is-starred a{box-shadow:inset 3px 0 0 var(--favorite)}
 html[data-perf] body #tickerMove{animation-iteration-count:infinite!important;gap:0}
 #tickerMove .ticker-item{margin-right:56px}
+&lt;/style&gt;
+&lt;style id="christmas-polish-2026"&gt;
+/* Evergreen, warm candlelight and cranberry — scoped to Christmas only. */
+html body.christmas-mode,html body.christmas-mode.dark-mode{
+ --bg:#071c19;--surface:#102e29;--surface-2:#173c33;--text:#fff8e9;--text-muted:#c9d6c8;--border:#466348;--primary:#d14a50;--primary-hover:#e96368;--accent:#e9c779;
+ --bg-color:#071c19;--card-bg:#102e29;--border-color:#466348;--text-color:#fff8e9;--accent-blue:#e9c779;--header-bg:#0c2923;--topbar-bg:#521c29;--topbar-text:#fff8e9;
+ --mobile-glass:rgba(12,41,35,.96);--mobile-rim:rgba(233,199,121,.3);--mobile-card:rgba(233,199,121,.1);--mobile-ink:#fff8e9;--mobile-muted:#c9d6c8;--mobile-blue:#e9c779;--mobile-action:#fff8e9;
+ background:radial-gradient(ellipse at 5% 0%,rgba(233,199,121,.12),transparent 45%),radial-gradient(ellipse at 100% 60%,rgba(158,44,61,.13),transparent 50%),linear-gradient(155deg,#102f26,#071c19 65%)!important;
+ color:#fff8e9
+}
+html body.christmas-mode .site-header{background:#0c2923!important;border-bottom:1px solid #8b7849!important;box-shadow:none!important}
+html body.christmas-mode .site-header::after{background:linear-gradient(90deg,transparent,#e9c779,transparent)!important;opacity:.7}
+html body.christmas-mode .gnav,html body.christmas-mode footer{background:#0a241f!important;border-color:#466348!important}
+html body.christmas-mode .brand-title,html body.christmas-mode .section-head h2{color:#f4d797!important;text-shadow:none}
+html body.christmas-mode .nav-link.active{background:linear-gradient(135deg,#b73949,#822737)!important;box-shadow:0 3px 12px #0003!important}
+html body.christmas-mode :is(.card,.news-card,.section,.widget,.setting-row){background:linear-gradient(145deg,#14372e,#0e2924)!important;border:1px solid #466348!important;box-shadow:inset 0 1px 0 #f4d79712,0 12px 28px #0002!important}
+html body.christmas-mode .section-head{border-color:#466348!important}
+html body.christmas-mode .muted,html body.christmas-mode .brand-sub{color:#c9d6c8!important}
+html body.christmas-mode :is(.btn,button.btn,.ao-btn){background:linear-gradient(135deg,#be3c4c,#8d2939)!important;border:1px solid #e77a7e!important;box-shadow:inset 0 1px 0 #ffffff25,0 4px 12px #0003!important}
+html body.christmas-mode .btn-ghost{background:transparent!important;border-color:#e9c779!important;color:#f4d797!important;box-shadow:none!important}
+html body.christmas-mode :is(input,select,textarea){background:#0a241f!important;color:#fff8e9!important;border-color:#466348!important}
+html body.christmas-mode .tag{background:#e9c77916!important;color:#f4d797!important;border-color:#e9c77955!important}
+html body.christmas-mode .ticker{background:linear-gradient(90deg,#632432,#922f41,#632432)!important;color:#fff8e9!important;text-shadow:none;border-color:#bfa05b!important}
+html body.christmas-mode #home-page .home-hero{background:radial-gradient(circle at 90% 10%,#e9c77926,transparent 50%),linear-gradient(120deg,#1a4637,#0e2924)!important;color:#fff8e9!important;border:1px solid #8b7849!important;box-shadow:0 16px 36px #0003!important}
+html body.christmas-mode #home-page .home-hero h1{color:#fff8e9!important;transform:none}
+html body.christmas-mode #home-page .home-hero p{color:#d7e2d1!important}
+html body.christmas-mode #home-page .home-hero::after{border-color:#e9c77922}
+html body.christmas-mode #home-page .home-quick a{background:#14372e!important;color:#f4d797!important;border:1px solid #8b7849!important;box-shadow:none!important}
+html body.christmas-mode .mnav{background:var(--mobile-glass)!important;border-color:var(--mobile-rim)!important}
+html body.christmas-mode .mnav button.active{background:#e9c77920!important;color:#f4d797!important}
+html body.christmas-mode .xm-flake{font-size:22px;color:#fff8e9;line-height:1;display:flex;align-items:center;justify-content:center}
+#xmasCountdown.xc-xmas{background:radial-gradient(ellipse at 0% 0%,#39684b88,transparent 65%),linear-gradient(125deg,#143c2f,#0b2621);border:1px solid #ac9458;color:#fff8e9;padding:28px 22px;box-shadow:0 12px 30px #051c1930}
+#xmasCountdown.xc-xmas::before{opacity:.5}
+#xmasCountdown.xc-xmas::after{content:'✧';position:absolute;right:18px;top:10px;font-size:48px;color:#e9c77966;pointer-events:none}
+#xmasCountdown .xc-eyebrow{font-size:.65rem;letter-spacing:.22em;color:#e9c779;font-weight:700;margin-bottom:12px}
+#xmasCountdown.xc-xmas .xc-t{font-size:clamp(1rem,3.5vw,1.3rem);letter-spacing:.05em;opacity:1}
+#xmasCountdown.xc-xmas .xc-n{gap:10px;margin-top:18px;flex-wrap:nowrap}
+#xmasCountdown.xc-xmas .xc-n div{background:#fff8e90a;border:1px solid #e9c77940;border-radius:16px;padding:14px 10px;min-width:70px;backdrop-filter:none}
+#xmasCountdown.xc-xmas .xc-n b{font-size:clamp(1.65rem,5vw,2.5rem);color:#fff8e9;font-variant-numeric:tabular-nums;font-weight:800}
+#xmasCountdown.xc-xmas .xc-n small{display:block;margin-top:8px;color:#dacba8;font-size:.7rem;opacity:1}
+#xmasCountdown.xc-xmas .xc-sub{color:#d7e2d1;font-weight:400;line-height:1.7}
+#xmasCountdown.xc-xmas.xc-final-five{background:radial-gradient(ellipse at 50% 0%,#eecc8150,transparent 65%),linear-gradient(125deg,#8b293b,#581c2b 70%,#382426);border:2px solid #edcc82;box-shadow:0 0 0 4px #edcc8212,0 16px 38px #581c2b40}
+#xmasCountdown.xc-final-five .xc-eyebrow{color:#ffe5ad}
+#xmasCountdown.xc-final-five .xc-n div{background:#ffefc914;border-color:#ffe5ad77}
+#xmasCountdown.xc-final-five .xc-n b{color:#ffe5ad;text-shadow:0 2px 14px #ffcf7430}
+#xmasCountdown.xc-final-five .xc-sub{color:#fff1d5}
+#xmasCountdown .xc-final-badge{display:inline-block;margin-top:16px;padding:6px 16px;border:1px solid #edcc8266;border-radius:999px;background:#edcc821a;color:#ffe5ad;font-size:.75rem;font-weight:700;letter-spacing:.04em}
+@media(max-width:520px){#xmasCountdown.xc-xmas{padding:22px 12px}#xmasCountdown.xc-xmas .xc-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#xmasCountdown.xc-xmas .xc-n div{min-width:0;padding:12px 2px!important}#xmasCountdown.xc-xmas::after{font-size:30px;right:10px;top:8px}#xmasCountdown .xc-eyebrow{font-size:.58rem;letter-spacing:.14em}#xmasCountdown.xc-xmas .xc-sub{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){#xmasCountdown{animation:none!important}.xm-flake{display:none!important}}
 &lt;/style&gt;
 &lt;/body&gt;
 
