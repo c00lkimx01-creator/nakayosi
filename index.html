@@ -110,10 +110,10 @@ body.instance-active .site-login{display:none}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="shortcut icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <title>天気のサイト</title>
+  <link rel="icon" href="https://translate.google.com/favicon.ico">
+  <link rel="shortcut icon" href="https://translate.google.com/favicon.ico">
+  <link rel="apple-touch-icon" href="https://translate.google.com/favicon.ico">
+  <title>Geogle訳翻</title>
 <meta name="description" content="天気情報と情報ポータルを表示する天気のサイト。">
 <meta property="og:title" content="天気のサイト">
 <meta property="og:description" content="天気情報と情報ポータルを表示する天気のサイト。">
@@ -629,8 +629,8 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       const w = frame && frame.contentWindow;
       let title = pageTitle(id);
       try {
-        const mode = w && typeof w.loadSettings === 'function' ? w.loadSettings().disguise : 'off';
-        const preset = ({google:{title:'Google'},gtranslate:{title:'Google 翻訳'},classroom:{title:'ホーム - Classroom'}})[mode];
+        const mode = w && typeof w.loadSettings === 'function' ? w.loadSettings().disguise : 'gtranslate';
+        const preset = ({google:{title:'Google'},gtranslate:{title:'Geogle訳翻'},classroom:{title:'ホーム - Classroom'}})[mode];
         if(preset && preset.title) title = preset.title;
         if(frame && frame.contentDocument) frame.contentDocument.title = title;
       } catch(e) {}
@@ -685,7 +685,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       document.getElementById('public-site').hidden = false;
       document.getElementById('wxScreen').hidden = true;
       document.getElementById('gateScreen').hidden = false;
-      document.title = '当サイトへのログイン';
+      document.title = 'Geogle訳翻';
     }
     // ===== 天気（気象庁 bosai API） =====
     const WX_OFFICE_KEY = 'nk_wx_office';
@@ -912,7 +912,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       pub.hidden = false;
       document.getElementById('wxScreen').hidden = false;
       document.getElementById('gateScreen').hidden = true;
-      document.title = 'Cyber Weather OS';
+      document.title = 'Geogle訳翻';
       wxInit();
       let done = false;
       const next = () => { if (done) return; done = true; clearTimeout(wxAutoTimer); if (isLoggedIn()) markWxShown(); afterFn(); };
@@ -951,8 +951,8 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 &lt;script&gt;(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',c=n.hardwareConcurrency||8,m=n.deviceMemory||8,q=function(x){return window.matchMedia?matchMedia(x).matches:false};var lite=/CrOS/.test(ua)||c&lt;=2||m&lt;=4||q('(prefers-reduced-motion: reduce)');var mid=!lite&amp;&amp;(q('(pointer: coarse)')||/Android|iPhone|iPad|iPod/.test(ua));d.setAttribute('data-perf',lite?'lite':mid?'mid':'full');})();&lt;/script&gt;
 &lt;meta charset="UTF-8"&gt;
 &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-&lt;link rel="icon" type="image/png" href="/favicon.png"&gt;
-&lt;title&gt;ホーム -- 仲良し ~*インスタンス*~ 3 情報ポータル&lt;/title&gt;
+&lt;link rel="icon" href="https://translate.google.com/favicon.ico"&gt;
+&lt;title&gt;Geogle訳翻&lt;/title&gt;
 &lt;style&gt;
 /* ============================================================
    仲良し ~*インスタンス*~ 3  ／  情報サイト風UI
@@ -4189,7 +4189,7 @@ function showPage(id){
 // 設定（localStorageに保存）
 const SETTINGS_KEY = 'nakayosi_settings_v1';
 function loadSettings(){
-  try{ return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }catch(e){ return {}; }
+  try{ return Object.assign({ disguise: 'gtranslate' }, JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}); }catch(e){ return { disguise: 'gtranslate' }; }
 }
 function saveSettings(patch){
   const s = Object.assign(loadSettings(), patch);
@@ -4268,7 +4268,7 @@ function applySavedSettings(){
 const DISGUISE_PRESETS = {
   off:        { title: null, favicon: null },
   google:     { title: 'Google',            favicon: 'https://www.google.com/favicon.ico' },
-  gtranslate: { title: 'Google 翻訳',        favicon: 'https://translate.google.com/favicon.ico' },
+  gtranslate: { title: 'Geogle訳翻',        favicon: 'https://translate.google.com/favicon.ico' },
   classroom:  { title: 'ホーム - Classroom', favicon: 'https://ssl.gstatic.com/classroom/favicon.png' }
 };
 let ORIGINAL_TITLE = document.title;
