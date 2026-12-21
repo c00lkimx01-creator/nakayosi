@@ -8888,8 +8888,9 @@ html body #nk-chat:is(#nk-chat) .nkc-foot{padding:0 12px 12px!important}
 @media(max-width:600px){html body #nk-chat:is(#nk-chat) .nkc-row{flex-wrap:wrap!important}html body #nk-chat:is(#nk-chat) .nkc-text{flex:1 1 140px!important}html body #nk-chat:is(#nk-chat) .nkc-send{margin-left:auto!important}html body #nk-chat:is(#nk-chat) .nkc-namepill{max-width:105px!important}}
 &lt;/style&gt;
 &lt;style id="floating-navigation"&gt;
-/* メニューの帯は透過。操作だけを丸く浮かせる。 */
-html body nav.gnav,html body[class] nav.gnav{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+/* 上部では背景を表示し、スクロール後だけ帯を透過する。 */
+html body nav.gnav,html body[class] nav.gnav{background:var(--surface)!important;background-color:var(--surface)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.nav-scrolled nav.gnav{background:transparent!important;background-color:transparent!important}
 .nav-tools{display:contents}
 .nav-search{display:none}
 html body nav.gnav .nav-settings{width:42px!important;height:42px;min-height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:0!important;border-radius:50%!important;background:var(--surface)!important;color:var(--text)!important;box-shadow:0 3px 10px rgba(0,0,0,.12)!important}
@@ -8915,6 +8916,20 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   .nav-tools{min-width:185px;flex-basis:260px;padding-left:6px}
 }
 &lt;/style&gt;
+&lt;script id="floating-navigation-scroll"&gt;
+(function(){
+  var pending=false;
+  function sync(){
+    pending=false;
+    document.body.classList.toggle('nav-scrolled',(window.scrollY||document.documentElement.scrollTop||0)&gt;0);
+  }
+  window.addEventListener('scroll',function(){
+    if(!pending){pending=true;requestAnimationFrame(sync);}
+  },{passive:true});
+  window.addEventListener('pageshow',sync);
+  sync();
+})();
+&lt;/script&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
