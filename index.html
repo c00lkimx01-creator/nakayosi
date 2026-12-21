@@ -2845,6 +2845,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;a href="javascript:void(0)" onclick="showPage('weather')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="8.5" cy="8" r="3.2"/&gt;&lt;path d="M17 19H8a4 4 0 0 1 0-8 5.2 5.2 0 0 1 9.9 1.4A3.4 3.4 0 0 1 17 19Z"/&gt;&lt;/svg&gt;天気&lt;/a&gt;
             &lt;a href="javascript:void(0)" onclick="showPage('links')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
             &lt;a href="javascript:void(0)" onclick="showPage('games')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
+            &lt;a href="javascript:void(0)" onclick="showPage('quake')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M2 12h4l3-8 4 16 3-8h6"/&gt;&lt;/svg&gt;地震&lt;/a&gt;
             
           &lt;/div&gt;
         &lt;/div&gt;
@@ -3469,8 +3470,8 @@ html body .mc-status .mcs-u{display:inline-block;height:16px;font-style:normal;v
 
 // お知らせ（新しいものを上に）
 const NEWS = [
-  { date:"2026/12/21", cat:"お知らせ", title:"当サイトは正式に公式となりました" },
-  { date:"2026/12/21", cat:"重要", title:"パスワードの共有は禁止です" },
+  { date:"2026/12/21", cat:"大重要", title:"当サイトは正式に公式となりました" },
+  { date:"2026/12/21", cat:"大重要", title:"パスワードの共有は禁止です" },
   { date:"2026/12/16", cat:"お知らせ", title:"🎬 YoshitakeAppイベントは終了！ダブルイベント「ABEMA & TVer」を開催中です" },
   { date:"2026/12/09", cat:"お知らせ", title:"🌿 サイトを軽量化！アニメーション・雪の機能を削除" },
   { date:"2026/12/02", cat:"お知らせ", title:"🎉 大幅アップデートを実装しました!! 設定がポップアップに、リンク集に搭載リンク数、StatusにTIMEを追加！" },
@@ -3749,7 +3750,7 @@ function renderNews(){
     const up = n.cat==='更新';
     const parts=n.date.split('/');
     const isNew=(now-new Date(n.date).getTime())&lt;14*864e5;
-    return `&lt;li class="nk-news${up?' is-update':''}" style="--i:${i}"&gt;&lt;div class="nk-date"&gt;&lt;b&gt;${parts[2]||''}&lt;/b&gt;&lt;small&gt;${parts[0]||''}.${parts[1]||''}&lt;/small&gt;&lt;/div&gt;&lt;div class="nk-body"&gt;&lt;div class="nk-meta"&gt;&lt;span class="nk-cat"&gt;${up?'🛠 ':'📢 '}${n.cat}&lt;/span&gt;${isNew?'&lt;span class="nk-new"&gt;NEW&lt;/span&gt;':''}&lt;/div&gt;&lt;div class="title"&gt;${n.title}&lt;/div&gt;&lt;/div&gt;&lt;/li&gt;`;
+    return `&lt;li class="nk-news${up?' is-update':''}${n.cat==='大重要'?' is-critical':''}" style="--i:${i}"&gt;&lt;div class="nk-date"&gt;&lt;b&gt;${parts[2]||''}&lt;/b&gt;&lt;small&gt;${parts[0]||''}.${parts[1]||''}&lt;/small&gt;&lt;/div&gt;&lt;div class="nk-body"&gt;&lt;div class="nk-meta"&gt;&lt;span class="nk-cat"&gt;${up?'🛠 ':'📢 '}${n.cat}&lt;/span&gt;${isNew?'&lt;span class="nk-new"&gt;NEW&lt;/span&gt;':''}&lt;/div&gt;&lt;div class="title"&gt;${n.title}&lt;/div&gt;&lt;/div&gt;&lt;/li&gt;`;
   });
   const html=items.join('');
   const recent=NEWS.map((n,i)=&gt;[n,i]).filter(([n])=&gt;(now-new Date(n.date).getTime())&lt;14*864e5).slice(0,5);
@@ -8842,6 +8843,40 @@ html body.christmas-mode .xm-flake{font-size:22px;color:#fff8e9;line-height:1;di
 @media(max-width:880px){.header-search{grid-template-columns:20px minmax(0,1fr) 44px!important;padding-left:16px;border-radius:20px;gap:8px;background:var(--mobile-glass)}.header-search #searchInput{color:var(--mobile-ink)}.header-search #searchInput::placeholder{color:var(--mobile-muted)}}
 @media(max-width:700px){#links-page .link-toolbar{padding:12px;gap:10px}#links-page .link-result-count{justify-self:end}#links-page .link-search-input::placeholder{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.header-search{transition:none}}
+&lt;/style&gt;
+&lt;style id="portal-icons-chat-polish"&gt;
+/* 線の太さと丸みを揃え、操作用のアイコンだけに適用 */
+.nav-ic,.ui-ico,.nk-ico,.home-quick a svg,.mnav button svg,.icon-btn svg,.notif-btn svg,#nk-chat-open svg,#nk-chat svg{fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#home-page .home-quick a{gap:12px;padding:18px 10px;border:1px solid color-mix(in oklab,var(--primary) 18%,var(--border));background:var(--surface);color:var(--text);border-radius:18px}
+#home-page .home-quick a svg{box-sizing:content-box;width:25px;height:25px;padding:12px;border-radius:16px;background:color-mix(in oklab,var(--primary) 12%,var(--surface));color:var(--primary)}
+#home-page .home-quick a:hover svg{background:color-mix(in oklab,var(--primary) 20%,var(--surface))}
+.nk-news.is-critical{border-left-color:#e11d48!important;background:color-mix(in oklab,var(--surface) 96%,#e11d48)!important}
+.nk-news.is-critical .nk-cat{background:#ffe4e6!important;color:#9f1239!important;font-weight:800}
+.nk-news.is-critical .nk-date{background:linear-gradient(145deg,#be123c,#9f1239)!important;color:#fff!important}
+/* 全画面と小窓は配置を変えず、共通のサイトテーマを使う */
+html body #nk-chat:is(#nk-chat),html body #nk-chat:is(#nk-chat) *{text-shadow:none!important}
+html body #nk-chat:is(#nk-chat){background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:22px!important;box-shadow:0 16px 44px -20px rgba(15,23,42,.45)!important;font-size:14px!important}
+html body #nk-chat:is(#nk-chat) .nkc-head{padding:12px!important;gap:7px!important;background:color-mix(in oklab,var(--primary) 8%,var(--surface))!important;border-bottom:1px solid var(--border)!important}
+html body #nk-chat:is(#nk-chat) .nkc-title{color:var(--text)!important}
+html body #nk-chat:is(#nk-chat) .nkc-namepill,html body #nk-chat:is(#nk-chat) .nkc-cnt{background:var(--tag-bg)!important;color:var(--primary)!important}
+html body #nk-chat:is(#nk-chat) .nkc-x,html body #nk-chat:is(#nk-chat) .nkc-zbtn{background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--border)!important;width:28px!important;height:28px!important}
+html body #nk-chat:is(#nk-chat) .nkc-list{background:var(--surface-2)!important;padding:14px!important;gap:10px!important;scrollbar-color:var(--border) transparent!important}
+html body #nk-chat:is(#nk-chat) .nkc-msg{background:var(--surface)!important;border:1px solid var(--border)!important;border-radius:16px 16px 16px 5px!important;padding:10px 12px!important;box-shadow:0 3px 10px -7px rgba(15,23,42,.25)!important}
+html body #nk-chat:is(#nk-chat) .nkc-body{color:var(--text)!important;line-height:1.65!important;word-break:normal!important;overflow-wrap:anywhere!important}
+html body #nk-chat:is(#nk-chat) .nkc-who{color:var(--primary)!important}
+html body #nk-chat:is(#nk-chat) :is(.nkc-hd,.nkc-ts,.nkc-num,.nkc-colon,.nkc-at,.nkc-empty,.nkc-foot,.nkc-cap,.nkc-tcnt,.nkc-zlbl,.nkc-status){color:var(--text-muted)!important}
+html body #nk-chat:is(#nk-chat) .nkc-login{background:var(--tag-bg)!important;border-radius:12px!important;padding:9px 12px!important;margin:10px 12px 0!important}
+html body #nk-chat:is(#nk-chat) .nkc-logintxt{color:var(--text)!important}
+html body #nk-chat:is(#nk-chat) .nkc-loginbtn{color:var(--primary)!important;background:var(--surface)!important;border-color:var(--border)!important}
+html body #nk-chat:is(#nk-chat) .nkc-row{background:var(--surface)!important;border:0!important;padding:12px!important;gap:7px!important}
+html body #nk-chat:is(#nk-chat) .nkc-text{background:var(--surface-2)!important;border:1px solid var(--border)!important;border-radius:12px!important;color:var(--text)!important;font-size:14px!important;height:44px!important}
+html body #nk-chat:is(#nk-chat) .nkc-text::placeholder{color:var(--text-muted)!important}
+html body #nk-chat:is(#nk-chat) .nkc-text:focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 15%,transparent)!important}
+html body #nk-chat:is(#nk-chat) :is(.nkc-pick,.nkc-vid){background:var(--tag-bg)!important;border-color:var(--border)!important;color:var(--primary)!important;border-radius:12px!important}
+html body #nk-chat:is(#nk-chat) .nkc-send{background:var(--primary)!important;color:var(--surface)!important;border-radius:12px!important;height:44px!important}
+html body #nk-chat-open{background:var(--primary)!important;color:var(--surface)!important;border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 6px 20px -10px var(--primary)!important}
+html body #nk-chat:is(#nk-chat) .nkc-foot{padding:0 12px 12px!important}
+@media(max-width:600px){html body #nk-chat:is(#nk-chat) .nkc-row{flex-wrap:wrap!important}html body #nk-chat:is(#nk-chat) .nkc-text{flex:1 1 140px!important}html body #nk-chat:is(#nk-chat) .nkc-send{margin-left:auto!important}html body #nk-chat:is(#nk-chat) .nkc-namepill{max-width:105px!important}}
 &lt;/style&gt;
 &lt;/body&gt;
 
