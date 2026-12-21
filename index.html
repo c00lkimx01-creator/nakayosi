@@ -615,7 +615,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     }
 
     const PAGE_TITLES = {
-      home:'ホーム', ai:'AI', news:'お知らせ', weather:'天気',
+      home:'ホーム', news:'お知らせ', weather:'天気',
       events:'イベント', links:'リンク集', games:'ゲーム', quake:'地震', chats:'チャット',
       tv:'TV', search:'検索', settings:'設定', terms:'利用規約'
     };
@@ -2147,8 +2147,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 
 &lt;style id="ui-refresh-v3"&gt;
 .ticker-item.tk-eq{font-weight:700}
-#ai-page .ai-frame-wrap{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 18px 40px -28px rgba(15,23,42,.45)}
-#aiFrame{display:block;width:100%;height:calc(100vh - 230px);min-height:520px;border:0}
 .site-header{backdrop-filter:saturate(1.4) blur(6px)}
 .header-inner{gap:18px}
 .brand-logo{border-radius:14px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(15,23,42,.5)}
@@ -2164,7 +2162,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 .widget{border-radius:18px;overflow:hidden;box-shadow:0 14px 34px -30px rgba(15,23,42,.5)}
 .widget-head{letter-spacing:.02em}
 .topbar{font-size:.78rem}
-@media(max-width:700px){#aiFrame{height:calc(100vh - 180px);min-height:420px}.gnav a.nav-link{border-radius:12px!important}}
+@media(max-width:700px){.gnav a.nav-link{border-radius:12px!important}}
 &lt;/style&gt;
 &lt;style id="nk-motion-v1"&gt;
 /* 背景ぼかし（静的要素のみ・軽量） */
@@ -2678,7 +2676,6 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;a href="javascript:void(0)" onclick="showPage('quake')" class="nav-link" data-page="quake"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M2 12h4l2-6 3 12 3-9 2 3h6"/&gt;&lt;/svg&gt;地震&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('events')" class="nav-link" data-page="events"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/&gt;&lt;/svg&gt;イベント&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('links')" class="nav-link" data-page="links"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
-      &lt;a href="javascript:void(0)" onclick="showPage('ai')" class="nav-link" data-page="ai"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/&gt;&lt;path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/&gt;&lt;/svg&gt;AI&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('games')" class="nav-link" data-page="games"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('settings')" class="nav-link" data-page="settings"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/&gt;&lt;/svg&gt;設定&lt;/a&gt;
       
@@ -2847,7 +2844,6 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
             &lt;a href="javascript:void(0)" onclick="showPage('weather')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="8.5" cy="8" r="3.2"/&gt;&lt;path d="M17 19H8a4 4 0 0 1 0-8 5.2 5.2 0 0 1 9.9 1.4A3.4 3.4 0 0 1 17 19Z"/&gt;&lt;/svg&gt;天気&lt;/a&gt;
             &lt;a href="javascript:void(0)" onclick="showPage('links')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
             &lt;a href="javascript:void(0)" onclick="showPage('games')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
-            &lt;a href="javascript:void(0)" onclick="showPage('ai')"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/&gt;&lt;path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/&gt;&lt;/svg&gt;AI&lt;/a&gt;
             
           &lt;/div&gt;
         &lt;/div&gt;
@@ -2910,9 +2906,6 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;/section&gt;
 
     &lt;!-- お知らせ --&gt;
-    &lt;section id="ai-page" class="page"&gt;
-      &lt;div class="ai-frame-wrap"&gt;&lt;iframe id="aiFrame" title="仲良し AI" data-src="https://nakayosi-ai.lovable.app/" allow="clipboard-write; microphone" loading="lazy"&gt;&lt;/iframe&gt;&lt;/div&gt;
-    &lt;/section&gt;
     
 
     &lt;!-- 利用規約（メニュー非表示・/terms で直接表示・初回訪問時は同意画面として表示） --&gt;
@@ -3498,7 +3491,7 @@ const EVENTS = [
   { name:"ダブルイベント ABEMA & TVer", icon:"🎬", status:"live", type:"movie", double:true, kicker:"LIMITED DOUBLE MOVIE EVENT",
     desc:"ABEMAとTVer、2つの動画サービスで楽しめるダブルイベントを開催中！",
     meta:["2サービス同時開催","ブラウザで観られる","期間限定"],
-    img:"https://www.cyberagent.co.jp/files/topics/20307_ext_03_0.png", img2:"https://play-lh.googleusercontent.com/m3KvFV3q3-akXdEQgOUZTeSC7JKmM5fJURaA2x8W6Le2HAQ86K5MZbppcy3Gi7ph8jqnQCrigOskWslpGbhokA",
+    img:"https://www.cyberagent.co.jp/files/topics/20307_ext_03_0.png", img2:"https://statics.tver.jp/img/ogimg.png",
     url:"https://edword.iloveit.dpdns.org/", url2:"https://kerokeropi.cloooudmooonon.dpdns.org/" },
   { name:"YoshitakeApp", icon:"🎮", status:"ended", type:"game", kicker:"LIMITED YOSHITAKEAPP EVENT",
     desc:"YoshitakeAppイベントは終了しました。ご参加ありがとうございました！",
@@ -4178,10 +4171,6 @@ function showPage(id){
   if(id==='calendar') id='home';
   if(id==='links' &amp;&amp; !document.getElementById('linkCats').children.length) renderLinks();
   if(id==='games') renderGames();
-  [['ai','aiFrame']].forEach(([pid,fid])=&gt;{ const f=document.getElementById(fid); if(!f) return;
-    if(id===pid){ if(!f.getAttribute('src')) f.src=f.dataset.src; }
-    else if(f.getAttribute('src')){ f.removeAttribute('src'); try{ f.contentWindow &amp;&amp; f.contentWindow.location.replace('about:blank'); }catch(_){ } f.removeAttribute('src'); }
-  });
   document.body.classList.toggle('search-page', id === 'search');
   document.querySelectorAll('.page').forEach(p=&gt;p.classList.remove('active'));
   const el = document.getElementById(id+'-page');
@@ -7795,7 +7784,7 @@ body.mch-hist-open #mch-chat{visibility:hidden}
     nkChat('「'+nameOf(a,a.href)+'」のリンクを開きました');
   },true);
   // ページ切り替え
-  var PAGES={home:'ホーム',news:'お知らせ',weather:'天気',events:'イベント',links:'リンク集',ai:'AI',games:'ゲーム',settings:'設定',terms:'利用規約'};
+  var PAGES={home:'ホーム',news:'お知らせ',weather:'天気',events:'イベント',links:'リンク集',games:'ゲーム',settings:'設定',terms:'利用規約'};
   function hookPage(){
     var orig=window.showPage;if(typeof orig!=='function'||orig.__mch)return false;
     var cur='home';
