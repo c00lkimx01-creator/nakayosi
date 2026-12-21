@@ -8955,31 +8955,5 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
 .game-card img,.cg-hero-card img,.news-card img{border-radius:12px;object-fit:cover;box-shadow:0 6px 18px -10px rgba(0,0,0,.55)}
 </style>
 
-<style id="xmas-top-right-style">
-.xmas-top-right{position:fixed;top:10px;right:14px;width:110px;height:auto;image-rendering:pixelated;z-index:9998;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
-@media (max-width:640px){.xmas-top-right{width:72px;top:8px;right:8px}}
-</style>
-<script id="xmas-top-right-script">
-(function(){
-  var SRC='https://www.s-e-project.com/wp-content/uploads/2022/10/Pixelart-302-Xmas_snowman.png';
-  function sync(){
-    var isDec=new Date().getMonth()===11;
-    var el=document.querySelector('.xmas-top-right');
-    if(isDec){
-      if(!el){
-        el=document.createElement('img');
-        el.className='xmas-top-right';
-        el.alt='';
-        el.setAttribute('aria-hidden','true');
-        el.decoding='async';
-        el.src=SRC;
-        document.body.appendChild(el);
-      }
-    } else if(el){ el.remove(); }
-  }
-  sync();
-  setInterval(sync,60000);
-})();
-</script>
 </body>
 </html>
