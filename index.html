@@ -2678,9 +2678,15 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
       &lt;a href="javascript:void(0)" onclick="showPage('events')" class="nav-link" data-page="events"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/&gt;&lt;/svg&gt;イベント&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('links')" class="nav-link" data-page="links"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/&gt;&lt;path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/&gt;&lt;/svg&gt;リンク集&lt;/a&gt;
       &lt;a href="javascript:void(0)" onclick="showPage('games')" class="nav-link" data-page="games"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="7" width="20" height="11" rx="4"/&gt;&lt;path d="M7 12h3M8.5 10.5v3M16 11.5h.01M18 13.5h.01"/&gt;&lt;/svg&gt;ゲーム&lt;/a&gt;
-      &lt;a href="javascript:void(0)" onclick="showPage('settings')" class="nav-link" data-page="settings"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/&gt;&lt;/svg&gt;設定&lt;/a&gt;
       
       &lt;a href="javascript:void(0)" onclick="showPage('terms')" class="nav-link" data-page="terms"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/&gt;&lt;path d="M14 3v5h5M9 13h6M9 17h4"/&gt;&lt;/svg&gt;利用規約&lt;/a&gt;
+      &lt;div class="nav-tools"&gt;
+        &lt;label class="nav-search"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="10.5" cy="10.5" r="6.5"/&gt;&lt;path d="m16 16 4.5 4.5"/&gt;&lt;/svg&gt;
+          &lt;input id="navSearchInput" type="search" placeholder="サイト名・タグ・URLで検索" aria-label="メニューからサイト内検索" autocomplete="off" oninput="filterLinks(this.value)"&gt;
+        &lt;/label&gt;
+        &lt;a href="javascript:void(0)" onclick="showPage('settings')" class="nav-link nav-settings" aria-label="設定" title="設定" data-page="settings"&gt;&lt;svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/nav&gt;
@@ -3896,6 +3902,8 @@ document.addEventListener('click',function(e){
 function filterLinksByTag(tag){ ACTIVE_LINK_TAG=tag; applyLinkFilters(); }
 function filterLinks(q){
   LINK_QUERY=String(q||'').trim().toLowerCase();
+  const menu=document.getElementById('navSearchInput');
+  if(menu &amp;&amp; menu.value!==q) menu.value=q;
   const local=document.getElementById('linkSearchInput');
   if(local &amp;&amp; local.value!==q) local.value=q;
   if(LINK_QUERY &amp;&amp; !document.getElementById('links-page').classList.contains('active')) showPage('links');
@@ -3904,6 +3912,7 @@ function filterLinks(q){
 function clearLinkSearch(){
   const input=document.getElementById('linkSearchInput'); if(input){input.value='';input.focus();}
   const global=document.getElementById('searchInput'); if(global) global.value='';
+  const menu=document.getElementById('navSearchInput'); if(menu) menu.value='';
   LINK_QUERY=''; applyLinkFilters();
 }
 function favoriteRank(li){const a=li.querySelector('a');return (a&amp;&amp;LINK_FAVORITES.has(a.dataset.url))?0:1;}
@@ -8877,6 +8886,34 @@ html body #nk-chat:is(#nk-chat) .nkc-send{background:var(--primary)!important;co
 html body #nk-chat-open{background:var(--primary)!important;color:var(--surface)!important;border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 6px 20px -10px var(--primary)!important}
 html body #nk-chat:is(#nk-chat) .nkc-foot{padding:0 12px 12px!important}
 @media(max-width:600px){html body #nk-chat:is(#nk-chat) .nkc-row{flex-wrap:wrap!important}html body #nk-chat:is(#nk-chat) .nkc-text{flex:1 1 140px!important}html body #nk-chat:is(#nk-chat) .nkc-send{margin-left:auto!important}html body #nk-chat:is(#nk-chat) .nkc-namepill{max-width:105px!important}}
+&lt;/style&gt;
+&lt;style id="floating-navigation"&gt;
+/* メニューの帯は透過。操作だけを丸く浮かせる。 */
+html body nav.gnav,html body[class] nav.gnav{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.nav-tools{display:contents}
+.nav-search{display:none}
+html body nav.gnav .nav-settings{width:42px!important;height:42px;min-height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:0!important;border-radius:50%!important;background:var(--surface)!important;color:var(--text)!important;box-shadow:0 3px 10px rgba(0,0,0,.12)!important}
+html body nav.gnav .nav-settings svg{width:24px;height:24px;opacity:1}
+html body nav.gnav .nav-settings:hover{color:var(--primary)!important;transform:translateY(-1px)}
+html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:2px solid var(--primary);outline-offset:3px}
+@media(min-width:1025px){
+  html body nav.gnav .gnav-inner{max-width:1440px;padding:10px 20px!important;overflow:visible;flex-wrap:nowrap}
+  html body nav.gnav .gnav-links{display:flex!important;align-items:center;flex-wrap:nowrap;gap:6px;width:100%;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  html body nav.gnav a.nav-link:not(.nav-settings){width:auto;min-height:40px;padding:8px 9px!important;font-size:.82rem;letter-spacing:0;border:0!important;border-radius:999px!important;background:color-mix(in srgb,var(--surface) 88%,transparent)!important;box-shadow:0 3px 10px rgba(0,0,0,.09)}
+  html body nav.gnav a.nav-link.active:not(.nav-settings){background:color-mix(in srgb,var(--primary) 16%,var(--surface))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 35%,transparent),0 3px 10px rgba(0,0,0,.09)!important}
+  .nav-tools{display:flex;align-items:center;gap:8px;margin-left:auto;padding-left:12px;flex:0 1 318px;min-width:210px}
+  .nav-search{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--text-muted);box-shadow:0 3px 10px rgba(0,0,0,.12);cursor:text}
+  .nav-search svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .nav-search input{width:100%;min-width:0;padding:0;border:0;outline:none;background:transparent;color:var(--text);font:inherit;font-size:.85rem}
+  .nav-search input::placeholder{color:var(--text-muted);opacity:1}
+  .header-search #searchInput{display:none!important}
+}
+@media(min-width:1025px) and (max-width:1190px){
+  html body nav.gnav .gnav-inner{padding-left:12px!important;padding-right:12px!important}
+  html body nav.gnav .gnav-links{gap:4px}
+  html body nav.gnav a.nav-link:not(.nav-settings){padding:8px 7px!important;font-size:.77rem;gap:4px}
+  .nav-tools{min-width:185px;flex-basis:260px;padding-left:6px}
+}
 &lt;/style&gt;
 &lt;/body&gt;
 
