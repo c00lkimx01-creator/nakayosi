@@ -439,6 +439,44 @@ body,button{font-family:'HuiFont','Zen Maru Gothic',sans-serif!important}
     body.instance-active .cf-verify{display:none}
   </style>
 <style id="bata-full-style">body.bata-full{overflow:hidden}body.bata-full #instanceFrame{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;z-index:2147483000!important}</style>
+
+<style id="weather-welcome-polish">
+#public-site{--cy:#8acbff;--mg:#ffab99;--yl:#f5d58b;--ink:#edf4fc;--dim:#a8bbd1;--panel:#14243a;--line:#2b405c;background:radial-gradient(ellipse at 85% 0%,#203e60 0%,transparent 50%),#0b1728;padding-top:84px;font-family:'Noto Sans JP',system-ui,sans-serif}
+#public-site .cw-wrap{gap:24px;grid-template-columns:280px minmax(0,1fr)}
+#public-site .cw-side,#public-site .cw-main{gap:18px}
+#public-site .cw-panel{border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.12);border-color:var(--line)}
+#public-site .cw-brand{align-items:center;gap:14px;padding-bottom:18px;margin-bottom:18px}
+#public-site .cw-bolt{display:grid;place-items:center;width:42px;height:42px;background:#223c58;border-radius:14px;text-shadow:none;font-size:1.6rem}
+#public-site .cw-title{color:var(--ink);font-family:inherit;letter-spacing:.04em;text-shadow:none;line-height:1.6;font-size:1.1rem}
+#public-site .cw-title-sm{font-size:.86rem;color:var(--cy);margin-bottom:14px}
+#public-site .cw-label{font-size:.8rem;letter-spacing:0;margin-bottom:10px}
+#public-site .cw-select{border-color:#3c5573;background:#0e1c2e;box-shadow:none;border-radius:12px;min-height:48px}
+#public-site .cw-hero{padding:32px;min-height:240px;background:linear-gradient(120deg,#203d5d,#14243a);border-color:#3a5675}
+#public-site .cw-area{font-size:2.2rem;text-shadow:none;line-height:1.4}
+#public-site .cw-date{margin:8px 0 20px;letter-spacing:0;line-height:1.7}
+#public-site .cw-desc{font-size:1.1rem;line-height:1.8;max-width:600px}
+#public-site .cw-temps{font-family:system-ui,sans-serif;font-size:3.4rem;gap:14px}
+#public-site .cw-temps .hi,#public-site .cw-temps .lo{text-shadow:none}
+#public-site .cw-hero-icon{display:grid;place-items:center;min-width:120px;min-height:120px;background:rgba(138,203,255,.06);border-radius:50%;filter:none;font-size:4.5rem}
+#public-site .cw-h{font:700 .95rem 'Noto Sans JP',system-ui,sans-serif;letter-spacing:.03em;color:var(--ink);margin-bottom:18px}
+#public-site .cw-metric,#public-site .cw-day{background:#102035;border-color:#2b405c;border-radius:14px;padding:16px 10px}
+#public-site .cw-metric .k{font-size:.76rem;line-height:1.7}
+#public-site .cw-metric .v{margin-top:10px;font-size:1rem;line-height:1.7}
+#public-site .cw-day .d{color:var(--dim);font-size:.78rem}
+#public-site .cw-day .i{padding:8px 0}
+#public-site .cw-day .tt{font:600 .85rem system-ui,sans-serif;margin-top:10px}
+#public-site .cw-info{font-size:.8rem;line-height:2}
+#public-site .cw-bar .track{background:#102035;border-color:#2b405c;border-radius:10px}
+#public-site .cw-bar .fill{background:linear-gradient(#91d3ff,#4b96d0);box-shadow:none}
+#public-site .cw-actions{padding:4px 0;gap:12px}
+#public-site .cw-btn,#public-site .cw-enter{min-height:48px;border-radius:999px;box-shadow:none;padding:12px 24px;letter-spacing:0;transition:background .2s,box-shadow .2s}
+#public-site .cw-btn.pri{background:#acd9ff;border-color:#acd9ff;color:#0b1728;box-shadow:0 6px 20px rgba(138,203,255,.12)}
+#public-site .cw-status{line-height:1.9;border-style:dashed}
+#public-site :is(button,a,select):focus-visible{outline:3px solid #acd9ff;outline-offset:4px}
+.site-login{border-radius:999px;background:#14243a;border-color:#3c5573;color:#c4e3ff;box-shadow:none;padding:11px 20px}
+@media(max-width:900px){#public-site .cw-wrap{grid-template-columns:1fr;gap:18px}#public-site .cw-hero{padding:24px}#public-site .cw-area{font-size:1.8rem}}
+@media(max-width:560px){#public-site{padding:76px 14px 28px}#public-site .cw-panel{padding:18px;border-radius:18px}#public-site .cw-hero{gap:14px;min-height:200px}#public-site .cw-area{font-size:1.5rem}#public-site .cw-hero-icon{min-width:64px;min-height:64px;font-size:3rem}#public-site .cw-temps{font-size:2.6rem}#public-site .cw-temps .lo{font-size:1.8rem}#public-site .cw-actions .pri{flex:1;text-align:center}}
+</style>
 <style id="perf-outer">
 html[data-perf] *,html[data-perf] *::before,html[data-perf] *::after{animation-iteration-count:1!important}
 html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}
@@ -453,16 +491,16 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       <div class="cw-wrap">
         <aside class="cw-side">
           <div class="cw-panel">
-            <div class="cw-brand"><span class="cw-bolt" aria-hidden="true">⚡</span><div class="cw-title">Cyber Weather<br>OS</div></div>
+            <div class="cw-brand"><span class="cw-bolt" aria-hidden="true">⚡</span><div class="cw-title">天気予報<br><small style="font-size:.65em;color:var(--dim);font-weight:500">WEATHER REPORT</small></div></div>
             <label class="cw-label" for="wxOffice">地域を選択</label>
             <select class="cw-select" id="wxOffice" aria-label="地域を選択"></select>
           </div>
           <div class="cw-panel">
-            <div class="cw-title cw-title-sm">⚠ Active Alerts</div>
+            <div class="cw-title cw-title-sm">警報・注意報</div>
             <div class="cw-alerts" id="wxAlerts"><div class="cw-info">読み込み中…</div></div>
           </div>
           <div class="cw-panel">
-            <div class="cw-title cw-title-sm">System Info</div>
+            <div class="cw-title cw-title-sm">気象データについて</div>
             <ul class="cw-info">
               <li>データソース：気象庁 JMA API</li>
               <li>発表：<span id="wxReported">—</span></li>
@@ -471,7 +509,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
             </ul>
           </div>
           <div class="cw-panel">
-            <div class="cw-title cw-title-sm">Admin Access</div>
+            <div class="cw-title cw-title-sm">サイトへのログイン</div>
             <button type="button" class="cw-enter" id="wxEnter">🔑 当サイトへ入る →</button>
           </div>
         </aside>
@@ -488,7 +526,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
           <div class="cw-panel cw-status" id="wxStatus" role="status">取得中…</div>
           <div id="wxBody" hidden style="display:flex;flex-direction:column;gap:14px">
             <section class="cw-panel">
-              <h2 class="cw-h">Environment Metrics</h2>
+              <h2 class="cw-h">今日の天気のポイント</h2>
               <div class="cw-metrics">
                 <div class="cw-metric"><div class="k">風</div><div class="v" id="wxWind">—</div></div>
                 <div class="cw-metric"><div class="k">今日の最高 / 最低</div><div class="v" id="wxRange">—</div></div>
@@ -497,11 +535,11 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
               </div>
             </section>
             <section class="cw-panel">
-              <h2 class="cw-h">Precipitation Probability</h2>
+              <h2 class="cw-h">時間帯ごとの降水確率</h2>
               <div class="cw-bars" id="wxBars"></div>
             </section>
             <section class="cw-panel">
-              <h2 class="cw-h">7-Day Forecast</h2>
+              <h2 class="cw-h">週間天気予報</h2>
               <div class="cw-week" id="wxWeek"></div>
             </section>
           </div>
@@ -7665,7 +7703,7 @@ html body .game-card.gc-wide:hover .gc-btn{transform:none;opacity:1}
 
 &lt;style&gt;
 /* Links: easier toolbar */
-#links-page .link-toolbar{position:sticky;top:calc(var(--links-nav-offset,0px) + 8px);z-index:20;backdrop-filter:blur(8px)}
+#links-page .link-toolbar{position:static;top:auto;z-index:auto;backdrop-filter:none}
 #links-page .link-search-input{font-size:1rem;min-height:46px}
 #links-page .link-cat li a{min-height:58px}
 #links-page .link-cat li a .lk-copy{margin-left:6px}
