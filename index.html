@@ -8899,9 +8899,17 @@ html body nav.gnav .nav-settings:hover{color:var(--primary)!important;transform:
 html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:2px solid var(--primary);outline-offset:3px}
 @media(min-width:1025px){
   html body nav.gnav .gnav-inner{max-width:1440px;padding:10px 20px!important;overflow:visible;flex-wrap:nowrap}
-  html body nav.gnav .gnav-links{display:flex!important;align-items:center;flex-wrap:nowrap;gap:6px;width:100%;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
-  html body nav.gnav a.nav-link:not(.nav-settings){width:auto;min-height:40px;padding:8px 9px!important;font-size:.82rem;letter-spacing:0;border:0!important;border-radius:999px!important;background:color-mix(in srgb,var(--surface) 88%,transparent)!important;box-shadow:0 3px 10px rgba(0,0,0,.09)}
-  html body nav.gnav a.nav-link.active:not(.nav-settings){background:color-mix(in srgb,var(--primary) 16%,var(--surface))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 35%,transparent),0 3px 10px rgba(0,0,0,.09)!important}
+  html body nav.gnav .gnav-links{display:flex!important;align-items:center;flex-wrap:nowrap;gap:8px;width:100%;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  html body nav.gnav a.nav-link:not(.nav-settings){width:auto;min-height:42px;box-sizing:border-box;padding:10px 12px!important;gap:7px;font-size:.82rem;font-weight:600;letter-spacing:.015em;border:1px solid color-mix(in srgb,var(--text) 8%,transparent)!important;border-radius:12px!important;background:var(--surface)!important;color:var(--text);box-shadow:0 2px 5px rgba(0,0,0,.04);transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+  html body nav.gnav a.nav-link:not(.nav-settings)::after{content:none!important;display:none!important}
+  html body.nav-scrolled nav.gnav a.nav-link:not(.nav-settings){box-shadow:0 4px 12px rgba(15,23,42,.14)}
+  html body nav.gnav a.nav-link:not(.nav-settings) .nav-ic{width:18px;height:18px;opacity:.8;stroke-width:1.8}
+  html body nav.gnav a.nav-link.active:not(.nav-settings){color:#fff!important;font-weight:700;background:var(--primary)!important;border-color:var(--primary)!important;box-shadow:0 3px 8px color-mix(in srgb,var(--primary) 20%,transparent)!important}
+  html body nav.gnav a.nav-link:not(.nav-settings):hover{color:var(--primary)!important;background:color-mix(in srgb,var(--primary) 8%,var(--surface))!important;border-color:color-mix(in srgb,var(--primary) 25%,transparent)!important;box-shadow:0 3px 8px rgba(0,0,0,.08);transform:translateY(-1px)}
+  html body nav.gnav a.nav-link.active:not(.nav-settings):hover{color:#fff!important;background:var(--primary-hover,var(--primary))!important}
+  html body nav.gnav a.nav-link:not(.nav-settings):active{transform:translateY(0) scale(.97)}
+  html body nav.gnav a.nav-link:not(.nav-settings):focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+  html body nav.gnav a.nav-link.active:not(.nav-settings) .nav-ic,html body nav.gnav a.nav-link:not(.nav-settings):hover .nav-ic{opacity:1}
   .nav-tools{display:flex;align-items:center;gap:8px;margin-left:auto;padding-left:12px;flex:0 1 318px;min-width:210px}
   .nav-search{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--text-muted);box-shadow:0 3px 10px rgba(0,0,0,.12);cursor:text}
   .nav-search svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -8911,7 +8919,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
 }
 @media(min-width:1025px) and (max-width:1190px){
   html body nav.gnav .gnav-inner{padding-left:12px!important;padding-right:12px!important}
-  html body nav.gnav .gnav-links{gap:4px}
+  html body nav.gnav .gnav-links{gap:6px}
   html body nav.gnav a.nav-link:not(.nav-settings){padding:8px 7px!important;font-size:.77rem;gap:4px}
   .nav-tools{min-width:185px;flex-basis:260px;padding-left:6px}
 }
