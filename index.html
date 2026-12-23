@@ -9050,13 +9050,13 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   if(!inSeason(new Date())){c.remove();return;}
   if(window.__pxSnow)return;window.__pxSnow=1;
   const x=c.getContext('2d');if(!x){c.remove();return;}
-  const P=2,CNT=Math.min(240,Math.max(100,Math.round(innerWidth*innerHeight/9000))),IH=14,MH=70,SPD=0.7,PH=46;
+  const P=2,CNT=Math.min(180,Math.max(85,Math.round(innerWidth*innerHeight/6500))),IH=7,MH=18,SPD=0.7,PH=46;
   let w=0,h=0,cols=0,flk=[],pil=[],bal=[],men=[],bit=[],cs={},drg=null,plw={on:0,x:0,d:1,v:2.2,f:0},def=0,spr={};
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const controls='a,button,input,textarea,select,[role="button"],[role="link"],[contenteditable="true"],summary,iframe,video,.no-snow';
   const targets='.site-header,.hero,.card,.news-card,.section,.widget,.link-cat,.service-group,.cw-panel,footer';
   const piles=new WeakMap();let ledges=[],blocked=[],dirty=true,lastLayout=0,lastFrame=0,lastSeason=0,lastScroll=-Infinity;
-  let targetElements=[],controlElements=[],themeKey='';
+  let targetElements=[],controlElements=[],themeKey='',groundDrifts=[],lastScan=0,layoutScroll=-Infinity,layoutY=-Infinity,layoutX=-Infinity;
   // Random, sparse drifts. Store the profile on the element, not its screen position.
   function makePile(width){
     const n=Math.ceil(width/P),pile=new Array(n).fill(0),bumps=[];
@@ -9072,8 +9072,13 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     return pile;
   }
   function layout(now){
-    if(dirty||now-lastLayout&gt;1000){
-      dirty=false;lastLayout=now;
+    const moved=scrollY!==layoutY||scrollX!==layoutX;
+    if(moved)lastScroll=now;
+    const scrolling=now-lastScroll&lt;150;
+    if(!dirty&amp;&amp;layoutScroll===lastScroll&amp;&amp;!scrolling&amp;&amp;now-lastLayout&lt;250)return;
+    lastLayout=now;layoutScroll=lastScroll;layoutY=scrollY;layoutX=scrollX;
+    if(dirty||now-lastScan&gt;2000){
+      dirty=false;lastScan=now;
       targetElements=Array.from(document.querySelectorAll(targets)).filter(el=&gt;!el.closest(controls));
       // Large link cards are not holes in the snowfall; only mask compact controls in settled snow.
       controlElements=Array.from(document.querySelectorAll(controls)).filter(el=&gt;!el.matches('.no-snow')&amp;&amp;el.getBoundingClientRect().height&lt;100);
@@ -9126,14 +9131,17 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   window.addEventListener('scroll',noteScroll,{passive:true});
   document.addEventListener('scroll',noteScroll,{passive:true,capture:true});
   window.addEventListener('resize',()=&gt;{dirty=true;});
-  new MutationObserver(()=&gt;{dirty=true;thm();}).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],childList:true,subtree:true});
+  new MutationObserver(records=&gt;{
+    if(records.some(r=&gt;r.target===document.body||r.target.matches?.('.page,.wrap')||Array.from(r.addedNodes).some(n=&gt;n.nodeType===1))){dirty=true;}
+    if(records.some(r=&gt;r.target===document.body))thm();
+  }).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],childList:true,subtree:true});
   const snp=v=&gt;Math.floor(v/P)*P,mass=r=&gt;Math.pow(r/4,1.6);
   function thm(){
     const color=getComputedStyle(document.body).backgroundColor;
     if(color===themeKey)return;themeKey=color;
     const rgb=color.match(/\d+/g);
     const l=rgb&amp;&amp;rgb.length&gt;=3?(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000&gt;200:1;
-    cs=l?{f1:'#508fbd',f2:'#fff',p1:'#fff',p2:'#cce4f7',p3:'#7ab8e6',o:'#5c9ece'}:{f1:'#fff',f2:'rgba(200,230,255,.75)',p1:'#fff',p2:'#b8d4e8',p3:'#e1f0fa',o:'#8ec5ed'};spr={};
+    cs=l?{f1:'#fff',f2:'#e4f4ff',p1:'#fff',p2:'#cce4f7',p3:'#7ab8e6',o:'#5c9ece'}:{f1:'#fff',f2:'rgba(200,230,255,.75)',p1:'#fff',p2:'#b8d4e8',p3:'#e1f0fa',o:'#8ec5ed'};spr={};
   }
   function getSpr(r,ang){
     const pr=Math.max(2,Math.round(r/P)),ai=ang===undefined?-1:Math.round(((ang%6.28)+6.28)%6.28*2),k=pr+'_'+ai;
@@ -9150,7 +9158,15 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     w=c.width=nw;h=c.height=nh;
     x.imageSmoothingEnabled=false;
     if(oldW&amp;&amp;oldH){for(const f of flk){f.x*=w/oldW;f.y=Math.min(f.y,h-20);}for(const o of [...men,...bal]){o.x*=w/oldW;o.y+=h-oldH;}plw.x*=w/oldW;}cols=Math.ceil(w/P);const old=[...pil];pil=new Array(cols).fill(0);
-    for(let i=0;i&lt;cols;i++)pil[i]=old[i]!==undefined?old[i]:Math.max(P,IH+(Math.random()-.5)*8);
+    if(!old.length){
+      groundDrifts=[];
+      for(let at=-30+Math.random()*70;at&lt;w+80;at+=100+Math.random()*150){groundDrifts.push({at,spread:45+Math.random()*85,depth:3+Math.random()*7});}
+    }else if(oldW){groundDrifts.forEach(d=&gt;{d.at*=w/oldW;d.spread*=w/oldW;});}
+    for(let i=0;i&lt;cols;i++){
+      const px=i*P;let depth=2;
+      for(const d of groundDrifts){const t=(px-d.at)/d.spread;depth+=d.depth*Math.exp(-t*t*2);}
+      pil[i]=Math.min(14,depth);
+    }
     if(!def&amp;&amp;cols&gt;30){def=1;men.push({x:(cols-22)*P,y:0,rb:7,rt:5,s:'#ff5252',h:1,vx:0,vy:0,i:0});}
   }
   window.addEventListener('resize',rsz);thm();rsz();
@@ -9183,27 +9199,20 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     r(3,9,9,3,'#333');const wo=Math.floor(plw.f)%2;r(4+wo,10,2,1,'#888');r(8+wo,10,2,1,'#888');
     if((plw.d===1&amp;&amp;plw.x&gt;w+50)||(plw.d===-1&amp;&amp;plw.x&lt;-50))plw.on=0;
   }
-  const mkF=ry=&gt;({x:Math.random()*w,y:ry?Math.random()*(h-IH):-15-Math.random()*45,t:Math.floor(Math.random()*4),vy:Math.random()*1.25+.45,vx:Math.random()*.6-.3,a:Math.random()*Math.PI*2,sway:.15+Math.random()*.65,freq:.008+Math.random()*.024,opacity:.55+Math.random()*.45});
+  const mkF=ry=&gt;({x:Math.random()*w,y:ry?Math.random()*(h-IH):-15-Math.random()*45,t:Math.floor(Math.random()*4),vy:Math.random()*1.6+1.0,vx:Math.random()*.6-.3,a:Math.random()*Math.PI*2,sway:.15+Math.random()*.65,freq:.008+Math.random()*.024,opacity:.78+Math.random()*.22});
   for(let i=0;i&lt;CNT;i++)flk.push(mkF(1));
   function loop(now){
     if(!lastSeason||now-lastSeason&gt;60000){lastSeason=now;if(!inSeason(new Date())){c.remove();return;}}
     const covered=document.body.classList.contains('instance-active');
     c.style.visibility=covered?'hidden':'visible';
     if(document.hidden||covered){lastFrame=0;requestAnimationFrame(loop);return;}
-    if(reduced.matches&amp;&amp;lastFrame&amp;&amp;now-lastFrame&lt;500){requestAnimationFrame(loop);return;}
-    const dt=lastFrame?Math.min(2,(now-lastFrame)/(1000/60)):1;
+    const fps=document.documentElement.getAttribute('data-perf')==='lite'?30:45;
+    if(lastFrame&amp;&amp;now-lastFrame&lt;1000/fps&amp;&amp;scrollY===layoutY&amp;&amp;scrollX===layoutX&amp;&amp;lastScroll&lt;=lastFrame){requestAnimationFrame(loop);return;}
+    const dt=lastFrame?Math.min(3,(now-lastFrame)/(1000/60)):1;
     lastFrame=now;layout(now);
     x.clearRect(0,0,w,h);
     // Clear every decoration away from controls, including the floor snow.
     x.save();
-    if(reduced.matches){
-      // Keep the winter decoration visible without moving it.
-      flk.forEach(f=&gt;{x.fillStyle=cs.f1;x.fillRect(snp(f.x),snp(f.y),P*2,P*2);});
-      for(let i=0;i&lt;cols;i++){const depth=snp(pil[i]);x.fillStyle=cs.p1;x.fillRect(i*P,h-depth,P,depth);x.fillStyle=cs.p3;x.fillRect(i*P,h-depth,P,P);}
-      drawLedges();clearControls();
-      flk.forEach(f=&gt;{x.globalAlpha=f.opacity;x.fillStyle=cs.f1;x.fillRect(f.x,f.y,P*2,P*2);});x.globalAlpha=1;
-      x.restore();requestAnimationFrame(loop);return;
-    }
     if(drg){
       const o=drg.o,r=drg.tp==='m'?o.rb:o.r,ms=drg.tp==='m'?mass(o.rb)+mass(o.rt):mass(o.r),fl=Math.max(.22,.85/Math.pow(ms,.4));
       const nx=o.x+(drg.tx-o.x)*fl,ny=o.y+(drg.ty-o.y)*fl;
@@ -9215,7 +9224,8 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     }
     for(let i=0;i&lt;flk.length;i++){
       const f=flk[i];
-      const oldY=f.y;f.y+=f.vy*dt;f.a+=f.freq*dt;f.x+=(Math.sin(f.a)*f.sway+f.vx)*dt;if(f.x&gt;w)f.x=0;if(f.x&lt;0)f.x=w;
+      const motion=reduced.matches?.45:1;
+      const oldY=f.y;f.y+=f.vy*dt*motion;f.a+=f.freq*dt*motion;f.x+=(Math.sin(f.a)*f.sway+f.vx)*dt*motion;if(f.x&gt;w)f.x=0;if(f.x&lt;0)f.x=w;
       const cl=Math.max(0,Math.min(cols-1,Math.floor(f.x/P)));
       if(land(f,oldY,now)){flk[i]=mkF(0);continue;}
       if(f.y+P&gt;=h-snp(pil[cl])){const cc=Math.floor(f.x/P),sp=(f.t+2)*1.5,gn=(f.t+1)*.35*SPD;for(let j=-Math.ceil(sp);j&lt;=Math.ceil(sp);j++)if(pil[cc+j]!==undefined){const fc=Math.cos(j/sp*1.57);if(fc&gt;0)pil[cc+j]=Math.min(MH,pil[cc+j]+fc*gn);}flk[i]=mkF(0);}
@@ -9249,12 +9259,22 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       cir(b.x,b.y,b.r,b.a);
     }
     for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillStyle='#fff';x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}
-    const by=snp(h)+P;for(let i=0;i&lt;cols;i++){const px=i*P,ph=Math.max(P,snp(pil[i])),ty=by-ph;x.fillStyle=cs.p1;x.fillRect(px,ty,P,ph);if(ph&gt;P*3){x.fillStyle=cs.p2;x.fillRect(px,by-P*2,P,P*2);}x.fillStyle=cs.p3;x.fillRect(px,ty,P,P);}
+    // Draw one shallow, continuous bank, never a row of noisy pixel columns.
+    x.beginPath();x.moveTo(0,h);
+    for(let i=0;i&lt;cols;i++){
+      let sum=0,n=0;for(let j=-6;j&lt;=6;j++){const k=i+j;if(k&gt;=0&amp;&amp;k&lt;cols){sum+=pil[k];n++;}}
+      x.lineTo(i*P,h-Math.min(18,sum/n));
+    }
+    x.lineTo(w,h);x.closePath();
+    const bank=x.createLinearGradient(0,h-18,0,h);bank.addColorStop(0,'#fff');bank.addColorStop(1,'#dcecf7');
+    x.fillStyle=bank;x.fill();
     drawLedges();uPlw();clearControls();
     // Falling snow is drawn last, so links cannot erase it.
     for(const f of flk){
       const fx=f.x,fy=f.y;x.globalAlpha=f.opacity;x.fillStyle=cs.f1;
-      if(f.t===0)x.fillRect(fx,fy,P,P);
+      // A thin blue backing makes white flakes visible on light panels without costly blur.
+      x.fillStyle='rgba(70,125,165,.5)';const edge=f.t===0?3:f.t===1?4:f.t===2?6:10;x.fillRect(fx-1,fy-1,edge+2,edge+2);x.fillStyle=cs.f1;
+      if(f.t===0)x.fillRect(fx,fy,3,3);
       else if(f.t===1)x.fillRect(fx,fy,P*2,P*2);
       else if(f.t===2){x.fillRect(fx+P,fy,P,P*3);x.fillRect(fx,fy+P,P*3,P);}
       else{x.fillRect(fx+P*2,fy,P,P*5);x.fillRect(fx,fy+P*2,P*5,P);x.fillStyle=cs.f2;x.fillRect(fx+P,fy+P,P,P);x.fillRect(fx+P*3,fy+P,P,P);x.fillRect(fx+P,fy+P*3,P,P);x.fillRect(fx+P*3,fy+P*3,P,P);}
