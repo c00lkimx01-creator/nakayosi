@@ -9513,17 +9513,45 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     scenery=[];drifts=[];
     for(let at=12,i=0;at&lt;width;at+=62,i++){
       const n=(i*37+19)%101;
-      scenery.push({x:at+n%18,tree:i%3===1,tall:n%2===0});
+      scenery.push({x:at+n%18,tree:i%3===1,variant:Math.floor(i/3)});
       drifts.push({x:at+22,span:18+n%20,depth:2+n%5});
     }
     draw();
   }
-  function tree(x,tall,snow){
-    const top=tall?6:14;
-    rect(x,top+12,4,trackY-top-14,'#806342');
-    rect(x-4,top,12,4,'#527c58');rect(x-8,top+4,20,4,'#3c694a');
-    rect(x-10,top+8,24,4,'#365e43');rect(x-8,top+12,20,4,'#284f39');
-    if(snow){rect(x-4,top,12,2,'#d5dbe0');rect(x-8,top+4,6,2,'#d5dbe0');rect(x+4,top+8,10,2,'#bdc7cf');}
+  function treeProfile(seed){
+    const shapes=[
+      [1,3,3,5,3,5,7,7,5,7,9,7],
+      [1,1,3,3,5,3,5,5,7,5,7,7,9,7],
+      [1,3,5,3,5,7,5,7,9,9],
+      [1,3,3,5,5,3,5,7,7,5,7,9,7],
+      [1,1,3,5,3,5,7,5,7,9,7],
+      [1,3,5,5,3,5,7,9,7,9,11,9]
+    ];
+    const rows=shapes[seed%shapes.length];
+    return {rows,top:2+(seed*7%5)*2,offset:seed%3-1,palette:seed%3};
+  }
+  function tree(x,seed,snow){
+    const profile=treeProfile(seed),top=profile.top;
+    // Side-on block silhouette: dense, stepped foliage around a straight log.
+    rect(x,top+4,4,trackY-top-4,'#57402d');
+    rect(x,top+8,2,trackY-top-8,'#73533a');
+    for(let y=top+12;y&lt;trackY-2;y+=6)rect(x+2,y,2,2,'#382c22');
+    const rows=profile.rows;
+    const palettes=[['#29452d','#355638','#3e603d','#243f29','#4a6843'],['#263e33','#345445','#42634e','#203b30','#4b7156'],['#34452c','#405638','#4b633e','#2b3e28','#587247']];
+    const shades=palettes[profile.palette];
+    for(let row=0;row&lt;rows.length;row++){
+      const count=rows[row],left=x+2-count*2+(row>2?profile.offset*2:0),by=top+row*2;
+      for(let col=0;col&lt;count;col++){
+        const hash=(row*13+col*7+seed*11)%shades.length;
+        rect(left+col*4,by,4,2,shades[hash]);
+        if((row+col)%4===0)rect(left+col*4,by,2,2,'#1d3524');
+      }
+      // Sparse caps on exposed leaf blocks, not stripes across every branch.
+      if(snow&amp;&amp;(row===0||(row+seed)%4===0)){
+        rect(left,by,row===0?4:6,2,'#d5dbe0');
+        if(row&gt;0)rect(left+(count-2)*4,by,4,2,'#bdc7cf');
+      }
+    }
   }
   function grass(x){
     rect(x,32,2,6,'#66875a');rect(x-4,30,2,4,'#7f965f');
@@ -9538,16 +9566,29 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     rect(x+10,36,4,2,'#85919a');rect(x+36,36,4,2,'#85919a');
     if(front){rect(x+48,22,2,6,'#294d64');rect(x+48,30,2,2,'#ffe5a0');}
   }
+  function station(snow){
+    // Half of the 104px station is hidden beyond the right edge.
+    const at=width-52;
+    rect(at,36,104,4,'#8b9399');rect(at,34,104,2,'#ddb75d');
+    rect(at+6,14,92,20,'#beaf8e');rect(at+6,30,92,4,'#8a7356');
+    rect(at+2,10,100,4,'#384f5a');rect(at+8,6,88,4,'#4b6670');
+    rect(at+16,18,14,10,'#345365');rect(at+18,18,10,2,'#93b5c4');
+    rect(at+34,20,10,14,'#43515a');rect(at+36,22,6,6,'#88adbf');
+    rect(at+46,16,24,6,'#274f43');rect(at+48,18,20,2,'#e8e6d4');
+    rect(at+4,14,2,20,'#725d46');
+    if(snow){rect(at+8,6,88,2,'#d5dbe0');rect(at+2,10,16,2,'#d5dbe0');}
+  }
   function draw(){
     if(!width)return;
     const snow=winter();g.clearRect(0,0,width,48);
-    for(const p of scenery)if(p.tree)tree(p.x,p.tall,snow);else grass(p.x);
+    for(const p of scenery)if(p.tree)tree(p.x,p.variant,snow);else grass(p.x);
     if(snow)for(const d of drifts){
       for(let i=0;i&lt;d.span;i+=pixel){const z=(i-d.span/2)/(d.span/2),depth=Math.max(0,Math.round(d.depth*(1-z*z)/pixel)*pixel);if(depth)rect(d.x+i,trackY-depth,pixel,depth,'#d5dbe0');}
     }
     for(let at=0;at&lt;width;at+=14)rect(at,40,8,6,'#806d58');
     rect(0,40,width,2,'#9aabb5');rect(0,44,width,2,'#667783');
-    const span=width+340;
+    station(snow);
+    const span=width+212;
     const head=reduced.matches?Math.max(164,width*.55):((distance+width*.45)%span)-180;
     for(let i=0;i&lt;3;i++){const at=head-i*56;carriage(at,i===0);if(i&lt;2)rect(at-6,32,6,2,'#45515b');}
     rect(head+10,14,2,4,'#667783');rect(head+6,12,10,2,'#667783');
@@ -9555,7 +9596,8 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   function frame(now){
     raf=0;
     if(document.hidden){last=0;return;}
-    if(last)distance+=Math.min(50,now-last)*.048;
+    // Use elapsed time even on low-FPS devices so the train keeps its speed.
+    if(last)distance=(distance+Math.max(0,now-last)*.048)%(width+212);
     last=now;draw();
     if(!reduced.matches)raf=requestAnimationFrame(frame);
   }
