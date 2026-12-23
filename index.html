@@ -9340,11 +9340,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     const from=Math.floor((Math.min(previousX,plw.x)-24)/P),to=Math.ceil((Math.max(previousX,plw.x)+24)/P);
     const cc=Math.floor(plw.x/P);
     for(let i=Math.max(0,from);i&lt;Math.min(cols,to+1);i++)pil[i]=PLOW_HEIGHT;
-    // Sweep the same horizontal strip across all page ledges, including offscreen ones.
-    for(const l of ledges){
-      const left=l.left+offForPlow(),a=Math.max(0,Math.floor((from*P-left)/P)),b=Math.min(l.pile.length,Math.ceil((to*P-left)/P));
-      if(b&gt;a){for(let i=a;i&lt;b;i++)l.pile[i]=l.mask[i]?0:PLOW_HEIGHT;for(const ic of [...ice])if(ic.ledge===l&amp;&amp;ic.attached&amp;&amp;ic.at&gt;=a*P&amp;&amp;ic.at&lt;b*P)removeIce(ic);paint(l,now);}
-    }
+    // Only clear the bottom floor; leave page ledges and their icicles untouched.
     men=men.filter(m=&gt;{if(Math.abs(m.x-plw.x)&lt;=24&amp;&amp;(!drg||drg.o!==m)){bits(m.x,m.y-6,12);return 0;}return 1;});
     bal=bal.filter(b=&gt;{if(Math.abs(b.x-plw.x)&lt;=22&amp;&amp;(!drg||drg.o!==b)){bits(b.x,b.y,10);return 0;}return 1;});
     const gc=Math.max(0,Math.min(cols-1,cc)),dx=snp(plw.x)-P*9,dy=snp(h)-snp(pil[gc])-P*11;
