@@ -9048,11 +9048,11 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   const c=document.getElementById('snow-canvas');
   if(!inSeason(new Date())){c.remove();return;}
   if(window.__pxSnow)return;window.__pxSnow=1;
-  const x=c.getContext('2d'),P=2,CNT=85,IH=14,MH=70,SPD=0.7,PH=46;
+  const x=c.getContext('2d'),P=2,CNT=Math.min(240,Math.max(100,Math.round(innerWidth*innerHeight/9000))),IH=14,MH=70,SPD=0.7,PH=46;
   let w=0,h=0,cols=0,flk=[],pil=[],bal=[],men=[],bit=[],cs={},drg=null,plw={on:0,x:0,d:1,v:2.2,f:0},def=0,spr={};
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const controls='a,button,input,textarea,select,[role="button"],[role="link"],[contenteditable="true"],summary,iframe,video,.no-snow';
-  const targets='.site-header,.hero,.card,.news-card,.section,.widget,.link-cat,.service-group,footer';
+  const targets='.site-header,.hero,.card,.news-card,.section,.widget,.link-cat,.service-group,.cw-panel,footer';
   const piles=new WeakMap();let ledges=[],blocked=[],dirty=true,lastLayout=0,lastFrame=0,lastSeason=0;
   function layout(now){
     if(!dirty&amp;&amp;now-lastLayout&lt;250)return;
@@ -9066,7 +9066,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       // Keep the snow edge just inside rounded container corners.
       const left=r.left+12,width=Math.max(0,r.width-24),n=Math.ceil(width/P);
       let pile=piles.get(el);
-      if(!pile||pile.length!==n){pile=Array.from({length:n},(_,i)=&gt;2+Math.max(0,Math.sin(i*.17)*2));piles.set(el,pile);}
+      if(!pile||pile.length!==n){pile=Array.from({length:n},(_,i)=&gt;4+Math.max(0,Math.sin(i*.17)*3));piles.set(el,pile);}
       ledges.push({left,top:r.top,width,pile});
     });
     ledges.sort((a,b)=&gt;a.top-b.top);
@@ -9104,7 +9104,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   function thm(){
     const rgb=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
     const l=rgb&amp;&amp;rgb.length&gt;=3?(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000&gt;200:1;
-    cs=l?{f1:'#9bd0f5',f2:'#cce7fa',p1:'#fff',p2:'#cce4f7',p3:'#7ab8e6',o:'#5c9ece'}:{f1:'#fff',f2:'rgba(200,230,255,.75)',p1:'#fff',p2:'#b8d4e8',p3:'#e1f0fa',o:'#8ec5ed'};spr={};
+    cs=l?{f1:'#508fbd',f2:'#fff',p1:'#fff',p2:'#cce4f7',p3:'#7ab8e6',o:'#5c9ece'}:{f1:'#fff',f2:'rgba(200,230,255,.75)',p1:'#fff',p2:'#b8d4e8',p3:'#e1f0fa',o:'#8ec5ed'};spr={};
   }
   function getSpr(r,ang){
     const pr=Math.max(2,Math.round(r/P)),ai=ang===undefined?-1:Math.round(((ang%6.28)+6.28)%6.28*2),k=pr+'_'+ai;
@@ -9155,13 +9155,18 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   for(let i=0;i&lt;CNT;i++)flk.push(mkF(1));
   function loop(now=0){
     if(!lastSeason||now-lastSeason&gt;60000){lastSeason=now;if(!inSeason(new Date())){c.remove();return;}}
-    if(document.hidden||now-lastFrame&lt;1000/30){requestAnimationFrame(loop);return;}
+    if(document.hidden||now-lastFrame&lt;1000/(reduced.matches?2:30)){requestAnimationFrame(loop);return;}
     lastFrame=now;layout(now);
     x.clearRect(0,0,w,h);
     // Clear every decoration away from controls, including the floor snow.
     x.save();
     drawLedges();
-    if(reduced.matches){clearControls();x.restore();requestAnimationFrame(loop);return;}
+    if(reduced.matches){
+      // Keep the winter decoration visible without moving it.
+      flk.forEach(f=&gt;{x.fillStyle=cs.f1;x.fillRect(snp(f.x),snp(f.y),P*2,P*2);});
+      for(let i=0;i&lt;cols;i++){const depth=snp(pil[i]);x.fillStyle=cs.p1;x.fillRect(i*P,h-depth,P,depth);x.fillStyle=cs.p3;x.fillRect(i*P,h-depth,P,P);}
+      clearControls();x.restore();requestAnimationFrame(loop);return;
+    }
     if(drg){
       const o=drg.o,r=drg.tp==='m'?o.rb:o.r,ms=drg.tp==='m'?mass(o.rb)+mass(o.rt):mass(o.r),fl=Math.max(.22,.85/Math.pow(ms,.4));
       const nx=o.x+(drg.tx-o.x)*fl,ny=o.y+(drg.ty-o.y)*fl;
@@ -9239,6 +9244,22 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
 #links-page .link-cat li a{grid-template-columns:40px minmax(0,1fr) auto!important}
 .game-card img,.cg-hero-card img,.news-card img{border-radius:12px;object-fit:cover;box-shadow:0 6px 18px -10px rgba(0,0,0,.55)}
 </style>
+
+
+<script>
+(function(){
+  const source=document.getElementById('instanceSource');
+  if(!source)return;
+  const doc=new DOMParser().parseFromString(source.content.textContent,'text/html');
+  const canvas=doc.getElementById('snow-canvas');
+  const snowScript=Array.from(doc.scripts).find(script=>script.textContent.includes('function inSeason(date)'));
+  if(!canvas||!snowScript)return;
+  document.body.appendChild(canvas.cloneNode(true));
+  document.head.appendChild(canvas.nextElementSibling.cloneNode(true));
+  const script=document.createElement('script');script.textContent=snowScript.textContent;
+  document.body.appendChild(script);
+})();
+</script>
 
 </body>
 </html>
