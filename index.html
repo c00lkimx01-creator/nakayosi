@@ -9050,13 +9050,21 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   if(!inSeason(new Date())){c.remove();return;}
   if(window.__pxSnow)return;window.__pxSnow=1;
   const x=c.getContext('2d');if(!x){c.remove();return;}
-  const P=2,CNT=Math.min(180,Math.max(85,Math.round(innerWidth*innerHeight/6500))),IH=7,MH=18,SPD=0.7,PH=46;
-  let w=0,h=0,cols=0,flk=[],pil=[],bal=[],men=[],bit=[],cs={},drg=null,plw={on:0,x:0,d:1,v:2.2,f:0},def=0,spr={};
+  const root=document.documentElement,weak=(navigator.hardwareConcurrency||4)&lt;=4;
+  const P=2,LH=16,IH=7,MH=18,SPD=0.7,PH=46;
+  const CNT=Math.min(weak?70:110,Math.max(45,Math.round(innerWidth*innerHeight/(weak?16000:11000))));
+  let w=0,h=0,cols=0,flk=[],pil=[],bal=[],men=[],bit=[],cs={},drg=null,plw={on:0,x:0,d:1,v:2.2,f:0},def=0,spr={},fs=[];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const controls='a,button,input,textarea,select,[role="button"],[role="link"],[contenteditable="true"],summary,iframe,video,.no-snow';
   const targets='.site-header,.hero,.card,.news-card,.section,.widget,.link-cat,.service-group,.cw-panel,footer';
-  const piles=new WeakMap();let ledges=[],blocked=[],dirty=true,lastLayout=0,lastFrame=0,lastSeason=0,lastScroll=-Infinity;
-  let targetElements=[],controlElements=[],themeKey='',groundDrifts=[],lastScan=0,layoutScroll=-Infinity,layoutY=-Infinity,layoutX=-Infinity;
+  // Settled snow lives in small canvases inside the page, so the browser scrolls it
+  // together with the content. Nothing has to chase the scroll position from script.
+  const layer=document.createElement('div');layer.id='snow-ledges';layer.setAttribute('aria-hidden','true');
+  layer.style.cssText='position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:9998;';
+  document.body.appendChild(layer);
+  const store=new WeakMap();let stuck=new WeakMap();
+  let ledges=[],vis=[],dirty=true,lastLayout=-Infinity,lastFrame=0,lastSeason=0,lastScroll=-Infinity;
+  let themeKey='',groundDrifts=[],baseTop=0,baseLeft=0,baseY=0,baseX=0,skip=false,tick=0;
   // Random, sparse drifts. Store the profile on the element, not its screen position.
   function makePile(width){
     const n=Math.ceil(width/P),pile=new Array(n).fill(0),bumps=[];
@@ -9071,70 +9079,101 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     }
     return pile;
   }
-  function layout(now){
-    const moved=scrollY!==layoutY||scrollX!==layoutX;
-    if(moved)lastScroll=now;
-    const scrolling=now-lastScroll&lt;150;
-    if(!dirty&amp;&amp;layoutScroll===lastScroll&amp;&amp;!scrolling&amp;&amp;now-lastLayout&lt;250)return;
-    lastLayout=now;layoutScroll=lastScroll;layoutY=scrollY;layoutX=scrollX;
-    if(dirty||now-lastScan&gt;2000){
-      dirty=false;lastScan=now;
-      targetElements=Array.from(document.querySelectorAll(targets)).filter(el=&gt;!el.closest(controls));
-      // Large link cards are not holes in the snowfall; only mask compact controls in settled snow.
-      controlElements=Array.from(document.querySelectorAll(controls)).filter(el=&gt;!el.matches('.no-snow')&amp;&amp;el.getBoundingClientRect().height&lt;100);
+  // Fixed and sticky parts do not scroll with the page, so they carry no settled snow.
+  function isStuck(el){
+    let v=stuck.get(el);
+    if(v===undefined){
+      v=false;
+      for(let n=el;n&amp;&amp;n!==document.body;n=n.parentElement){const p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){v=true;break;}}
+      stuck.set(el,v);
     }
-    blocked=controlElements.map(el=&gt;el.getBoundingClientRect()).filter(r=&gt;r.width&amp;&amp;r.height&amp;&amp;r.bottom&gt;0&amp;&amp;r.top&lt;h);
-    ledges=[];
-    for(const el of targetElements){
-      const r=el.getBoundingClientRect();
-      if(r.width&lt;40||r.height&lt;16||r.top&lt;-16||r.top&gt;h+16)continue;
-      const left=r.left+12,width=Math.max(0,r.width-24),n=Math.ceil(width/P);
-      let pile=piles.get(el);
-      if(!pile){pile=makePile(width);piles.set(el,pile);}
-      else if(pile.length!==n){
-        const old=pile;pile=Array.from({length:n},(_,i)=&gt;old[Math.min(old.length-1,Math.floor(i*old.length/n))]||0);piles.set(el,pile);
-      }
-      ledges.push({el,left,top:r.top,width,pile});
-    }
-    ledges.sort((a,b)=&gt;a.top-b.top);
+    return v;
   }
-  function overControl(px,py){return blocked.some(r=&gt;px&gt;=r.left&amp;&amp;px&lt;=r.right&amp;&amp;py&gt;=r.top-2&amp;&amp;py&lt;=r.bottom);}
+  // Pixel columns, merged into runs of equal height so a whole drift costs a few rectangles.
+  function drawPile(g,pile,mask,ox,by){
+    const n=pile.length;
+    for(let pass=0;pass&lt;2;pass++){
+      g.fillStyle=pass?cs.p3:cs.p1;
+      let s=0,ph=0;
+      for(let i=0;i&lt;=n;i++){
+        const hh=i&lt;n&amp;&amp;pile[i]&gt;=1&amp;&amp;!(mask&amp;&amp;mask[i])?Math.ceil(pile[i]/P)*P:0;
+        if(hh!==ph){if(ph&gt;0)g.fillRect(ox+s*P,by-ph,(i-s)*P,pass?P:ph);s=i;ph=hh;}
+      }
+    }
+  }
+  function paint(l,now){
+    l.dirty=false;l.drawn=now;
+    l.g.clearRect(0,0,l.cv.width,LH);drawPile(l.g,l.pile,l.mask,0,LH);
+  }
+  function layout(now){
+    dirty=false;lastLayout=now;
+    // Read every position first, then write, so the page is measured only once.
+    const base=layer.getBoundingClientRect();
+    baseTop=base.top;baseLeft=base.left;baseY=scrollY;baseX=scrollX;
+    const els=Array.from(document.querySelectorAll(targets)).filter(el=&gt;!el.closest(controls)).slice(0,120);
+    const found=[];
+    for(const el of els){
+      const r=el.getBoundingClientRect();
+      if(r.width&lt;40||r.height&lt;16||isStuck(el))continue;
+      found.push({el,r});
+    }
+    const crs=found.length?Array.from(document.querySelectorAll(controls)).filter(el=&gt;!el.matches('.no-snow')).map(el=&gt;el.getBoundingClientRect()).filter(r=&gt;r.width&amp;&amp;r.height&amp;&amp;r.height&lt;100):[];
+    const next=[];
+    for(const {el,r} of found){
+      const left=r.left+12,width=Math.max(0,r.width-24),n=Math.ceil(width/P);
+      if(n&lt;1)continue;
+      let l=store.get(el);
+      if(!l){
+        const cv=document.createElement('canvas');cv.height=LH;
+        cv.style.cssText='position:absolute;pointer-events:none;image-rendering:pixelated;';
+        l={el,cv,g:cv.getContext('2d'),pile:makePile(width),drawn:0};store.set(el,l);
+      }else if(l.pile.length!==n){
+        const old=l.pile;l.pile=Array.from({length:n},(_,i)=&gt;old[Math.min(old.length-1,Math.floor(i*old.length/n))]||0);
+      }
+      // Compact controls right on the edge stay free of settled snow.
+      const mask=new Uint8Array(n);
+      for(const k of crs){
+        if(k.bottom&lt;r.top-LH||k.top&gt;r.top+1||k.right&lt;left||k.left&gt;left+width)continue;
+        mask.fill(1,Math.max(0,Math.floor((k.left-left)/P)),Math.min(n,Math.ceil((k.right-left)/P)));
+      }
+      l.mask=mask;l.left=left-base.left;l.top=r.top-base.top;l.width=width;
+      next.push(l);
+    }
+    const keep=new Set(next);
+    for(const l of ledges)if(!keep.has(l))l.cv.remove();
+    for(const l of next){
+      if(l.cv.width!==l.pile.length*P)l.cv.width=l.pile.length*P;
+      l.cv.style.left=l.left+'px';l.cv.style.top=(l.top-LH)+'px';
+      if(l.cv.parentNode!==layer)layer.appendChild(l.cv);
+      paint(l,now);
+    }
+    ledges=next;
+  }
   function land(f,oldY,now){
     // A moving page edge must not scoop up screen-space snow during a scroll.
-    if(now-lastScroll&lt;120||overControl(f.x,f.y))return false;
-    for(const l of ledges){
-      const i=Math.floor((f.x-l.left)/P);
-      if(i&lt;0||i&gt;=l.pile.length)continue;
-      const top=l.top-l.pile[i];
+    if(now-lastScroll&lt;120)return false;
+    for(const l of vis){
+      const i=Math.floor((f.x-l.vl)/P);
+      if(i&lt;0||i&gt;=l.pile.length||l.mask[i])continue;
+      const top=l.vt-l.pile[i];
       if(oldY+P&lt;=top&amp;&amp;f.y+P&gt;=top){
         for(let j=-3;j&lt;=3;j++)if(l.pile[i+j]!==undefined)l.pile[i+j]=Math.min(14,l.pile[i+j]+(4-Math.abs(j))*.22);
-        return true;
+        l.dirty=true;return true;
       }
     }
     return false;
   }
-  function clearControls(){
-    x.save();x.globalCompositeOperation='destination-out';
-    blocked.forEach(r=&gt;x.fillRect(r.left,r.top-2,r.width,r.height+2));
-    x.restore();
-  }
-  function drawLedges(){
-    ledges.forEach(l=&gt;l.pile.forEach((depth,i)=&gt;{
-      if(depth&lt;1)return;
-      // Do not round the element's vertical position: keep snow glued to the edge at subpixels.
-      const px=l.left+i*P,py=l.top-Math.ceil(depth/P)*P;
-      x.fillStyle=cs.p1;x.fillRect(px,py,P,l.top-py);
-      x.fillStyle=cs.p3;x.fillRect(px,py,P,P);
-    }));
-  }
-  const noteScroll=()=&gt;{lastScroll=performance.now();};
-  window.addEventListener('scroll',noteScroll,{passive:true});
-  document.addEventListener('scroll',noteScroll,{passive:true,capture:true});
-  window.addEventListener('resize',()=&gt;{dirty=true;});
+  window.addEventListener('scroll',()=&gt;{lastScroll=performance.now();},{passive:true});
+  // A panel that scrolls on its own moves the edges inside it: measure again afterwards.
+  document.addEventListener('scroll',e=&gt;{if(e.target!==document)dirty=true;},{passive:true,capture:true});
+  window.addEventListener('resize',()=&gt;{stuck=new WeakMap();dirty=true;});
+  if(window.ResizeObserver)new ResizeObserver(()=&gt;{dirty=true;}).observe(document.body);
   new MutationObserver(records=&gt;{
-    if(records.some(r=&gt;r.target===document.body||r.target.matches?.('.page,.wrap')||Array.from(r.addedNodes).some(n=&gt;n.nodeType===1))){dirty=true;}
-    if(records.some(r=&gt;r.target===document.body))thm();
-  }).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],childList:true,subtree:true});
+    for(const r of records){
+      if(r.target===document.body){dirty=true;thm();}
+      else if(r.target.matches&amp;&amp;r.target.matches('.page,.wrap'))dirty=true;
+    }
+  }).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true});
   const snp=v=&gt;Math.floor(v/P)*P,mass=r=&gt;Math.pow(r/4,1.6);
   function thm(){
     const color=getComputedStyle(document.body).backgroundColor;
@@ -9142,6 +9181,18 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     const rgb=color.match(/\d+/g);
     const l=rgb&amp;&amp;rgb.length&gt;=3?(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000&gt;200:1;
     cs=l?{f1:'#fff',f2:'#e4f4ff',p1:'#fff',p2:'#cce4f7',p3:'#7ab8e6',o:'#5c9ece'}:{f1:'#fff',f2:'rgba(200,230,255,.75)',p1:'#fff',p2:'#b8d4e8',p3:'#e1f0fa',o:'#8ec5ed'};spr={};
+    // One ready-made picture per flake shape: a single draw call per flake.
+    // The thin blue backing keeps white flakes visible on light panels.
+    fs=[3,4,6,10].map((e,t)=&gt;{
+      const o=document.createElement('canvas');o.width=o.height=e+2;const g=o.getContext('2d');
+      g.fillStyle='rgba(70,125,165,.5)';g.fillRect(0,0,e+2,e+2);g.translate(1,1);g.fillStyle=cs.f1;
+      if(t===0)g.fillRect(0,0,3,3);
+      else if(t===1)g.fillRect(0,0,P*2,P*2);
+      else if(t===2){g.fillRect(P,0,P,P*3);g.fillRect(0,P,P*3,P);}
+      else{g.fillRect(P*2,0,P,P*5);g.fillRect(0,P*2,P*5,P);g.fillStyle=cs.f2;g.fillRect(P,P,P,P);g.fillRect(P*3,P,P,P);g.fillRect(P,P*3,P,P);g.fillRect(P*3,P*3,P,P);}
+      return o;
+    });
+    const now=performance.now();for(const l of ledges)paint(l,now);
   }
   function getSpr(r,ang){
     const pr=Math.max(2,Math.round(r/P)),ai=ang===undefined?-1:Math.round(((ang%6.28)+6.28)%6.28*2),k=pr+'_'+ai;
@@ -9186,7 +9237,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   window.addEventListener('mousedown',e=&gt;dn(e.clientX,e.clientY,e.target));window.addEventListener('mousemove',e=&gt;{if(drg){drg.tx=e.clientX;drg.ty=e.clientY;}});window.addEventListener('mouseup',up);
   window.addEventListener('touchstart',e=&gt;{const t=e.touches[0];dn(t.clientX,t.clientY,e.target);},{passive:true});window.addEventListener('touchmove',e=&gt;{if(drg){const t=e.touches[0];drg.tx=t.clientX;drg.ty=t.clientY;}},{passive:true});window.addEventListener('touchend',up);
   function uPlw(){
-    if(!plw.on){if(Math.max(...pil)&gt;=PH){plw.on=1;plw.d=Math.random()&gt;.5?1:-1;plw.x=plw.d===1?-40:w+40;}return;}
+    if(!plw.on){if(tick%90)return;let top=0;for(let i=0;i&lt;cols;i++)if(pil[i]&gt;top)top=pil[i];if(top&gt;=PH){plw.on=1;plw.d=Math.random()&gt;.5?1:-1;plw.x=plw.d===1?-40:w+40;}return;}
     plw.x+=plw.v*plw.d;plw.f+=.2;const cc=Math.floor(plw.x/P);
     for(let i=-12;i&lt;=12;i++)if(pil[cc+i]&gt;IH)pil[cc+i]=Math.max(IH,pil[cc+i]-2.5);
     men=men.filter(m=&gt;{if(Math.abs(m.x-plw.x)&lt;=24&amp;&amp;(!drg||drg.o!==m)){bits(m.x,m.y-6,12);return 0;}return 1;});
@@ -9199,20 +9250,44 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     r(3,9,9,3,'#333');const wo=Math.floor(plw.f)%2;r(4+wo,10,2,1,'#888');r(8+wo,10,2,1,'#888');
     if((plw.d===1&amp;&amp;plw.x&gt;w+50)||(plw.d===-1&amp;&amp;plw.x&lt;-50))plw.on=0;
   }
-  const mkF=ry=&gt;({x:Math.random()*w,y:ry?Math.random()*(h-IH):-15-Math.random()*45,t:Math.floor(Math.random()*4),vy:Math.random()*1.6+1.0,vx:Math.random()*.6-.3,a:Math.random()*Math.PI*2,sway:.15+Math.random()*.65,freq:.008+Math.random()*.024,opacity:.78+Math.random()*.22});
+  // The floor: pixel columns like the rest, merged into runs of equal height.
+  function drawFloor(){
+    for(let pass=0;pass&lt;3;pass++){
+      x.fillStyle=pass===0?cs.p1:pass===1?cs.p2:cs.p3;
+      let s=0,ph=0;
+      for(let i=0;i&lt;=cols;i++){
+        const hh=i&lt;cols?Math.max(P,snp(pil[i])):0;
+        if(hh!==ph){
+          if(ph&gt;0){
+            const px=s*P,pw=(i-s)*P;
+            if(pass===0)x.fillRect(px,h-ph,pw,ph);
+            else if(pass===1){if(ph&gt;P*3)x.fillRect(px,h-P*2,pw,P*2);}
+            else x.fillRect(px,h-ph,pw,P);
+          }
+          s=i;ph=hh;
+        }
+      }
+    }
+  }
+  const mkF=ry=&gt;({x:Math.random()*w,y:ry?Math.random()*(h-IH):-15-Math.random()*45,t:Math.floor(Math.random()*4),vy:Math.random()*1.6+1.0,vx:Math.random()*.6-.3,a:Math.random()*Math.PI*2,sway:.15+Math.random()*.65,freq:.008+Math.random()*.024});
   for(let i=0;i&lt;CNT;i++)flk.push(mkF(1));
   function loop(now){
-    if(!lastSeason||now-lastSeason&gt;60000){lastSeason=now;if(!inSeason(new Date())){c.remove();return;}}
+    if(!lastSeason||now-lastSeason&gt;60000){lastSeason=now;if(!inSeason(new Date())){c.remove();layer.remove();return;}}
+    requestAnimationFrame(loop);
     const covered=document.body.classList.contains('instance-active');
-    c.style.visibility=covered?'hidden':'visible';
-    if(document.hidden||covered){lastFrame=0;requestAnimationFrame(loop);return;}
-    const fps=document.documentElement.getAttribute('data-perf')==='lite'?30:45;
-    if(lastFrame&amp;&amp;now-lastFrame&lt;1000/fps&amp;&amp;scrollY===layoutY&amp;&amp;scrollX===layoutX&amp;&amp;lastScroll&lt;=lastFrame){requestAnimationFrame(loop);return;}
+    if(covered!==loop.covered){loop.covered=covered;c.style.visibility=layer.style.visibility=covered?'hidden':'visible';}
+    if(document.hidden||covered){lastFrame=0;return;}
+    // Slower machines draw every second frame: an even rhythm, never an irregular stutter.
+    const lite=weak||root.getAttribute('data-perf')==='lite';
+    if(lite&amp;&amp;(skip=!skip)&amp;&amp;lastFrame)return;
     const dt=lastFrame?Math.min(3,(now-lastFrame)/(1000/60)):1;
-    lastFrame=now;layout(now);
+    lastFrame=now;tick++;
+    if((dirty&amp;&amp;now-lastLayout&gt;200)||(now-lastLayout&gt;4000&amp;&amp;now-lastScroll&gt;300))layout(now);
+    // Where each edge is on screen now: plain arithmetic, no measuring of the page.
+    const offY=baseTop+baseY-scrollY,offX=baseLeft+baseX-scrollX;
+    vis.length=0;
+    for(const l of ledges){l.vt=l.top+offY;if(l.vt&gt;0&amp;&amp;l.vt&lt;h){l.vl=l.left+offX;vis.push(l);}}
     x.clearRect(0,0,w,h);
-    // Clear every decoration away from controls, including the floor snow.
-    x.save();
     if(drg){
       const o=drg.o,r=drg.tp==='m'?o.rb:o.r,ms=drg.tp==='m'?mass(o.rb)+mass(o.rt):mass(o.r),fl=Math.max(.22,.85/Math.pow(ms,.4));
       const nx=o.x+(drg.tx-o.x)*fl,ny=o.y+(drg.ty-o.y)*fl;
@@ -9222,15 +9297,18 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       o.y=Math.min(gy-r+2,Math.max(r,ny));
       if(drg.tp==='b'&amp;&amp;Math.abs(drg.vx)&gt;.1){o.a+=drg.vx/Math.max(4,o.r);if(o.y&gt;=gy-o.r-8&amp;&amp;o.r&lt;18){const rd=Math.ceil(o.r/P);for(let i=-rd;i&lt;=rd;i++){const c2=cl+i;if(pil[c2]&gt;3){const tk=Math.min(pil[c2]-3,Math.abs(drg.vx)*.045);pil[c2]-=tk;o.r=Math.min(18,o.r+tk*.065);}}}}
     }
+    const motion=reduced.matches?.45:1,step=dt*motion;
     for(let i=0;i&lt;flk.length;i++){
       const f=flk[i];
-      const motion=reduced.matches?.45:1;
-      const oldY=f.y;f.y+=f.vy*dt*motion;f.a+=f.freq*dt*motion;f.x+=(Math.sin(f.a)*f.sway+f.vx)*dt*motion;if(f.x&gt;w)f.x=0;if(f.x&lt;0)f.x=w;
-      const cl=Math.max(0,Math.min(cols-1,Math.floor(f.x/P)));
+      const oldY=f.y;f.y+=f.vy*step;f.a+=f.freq*step;f.x+=(Math.sin(f.a)*f.sway+f.vx)*step;if(f.x&gt;w)f.x=0;if(f.x&lt;0)f.x=w;
       if(land(f,oldY,now)){flk[i]=mkF(0);continue;}
-      if(f.y+P&gt;=h-snp(pil[cl])){const cc=Math.floor(f.x/P),sp=(f.t+2)*1.5,gn=(f.t+1)*.35*SPD;for(let j=-Math.ceil(sp);j&lt;=Math.ceil(sp);j++)if(pil[cc+j]!==undefined){const fc=Math.cos(j/sp*1.57);if(fc&gt;0)pil[cc+j]=Math.min(MH,pil[cc+j]+fc*gn);}flk[i]=mkF(0);}
+      const cc=Math.floor(f.x/P),cl=Math.max(0,Math.min(cols-1,cc));
+      if(f.y+P&gt;=h-snp(pil[cl])){const sp=(f.t+2)*1.5,gn=(f.t+1)*.35*SPD;for(let j=-Math.ceil(sp);j&lt;=Math.ceil(sp);j++)if(pil[cc+j]!==undefined){const fc=Math.cos(j/sp*1.57);if(fc&gt;0)pil[cc+j]=Math.min(MH,pil[cc+j]+fc*gn);}flk[i]=mkF(0);}
     }
     for(let i=0;i&lt;cols-1;i++){const d=pil[i]-pil[i+1],md=P*1.5;if(d&gt;md){const tr=(d-md)*.3;pil[i]-=tr;pil[i+1]+=tr;}else if(d&lt;-md){const tr=(-d-md)*.3;pil[i+1]-=tr;pil[i]+=tr;}}
+    // Grown drifts are repainted a few at a time, and only while they are on screen.
+    let budget=2;
+    for(const l of vis){if(l.dirty&amp;&amp;now-l.drawn&gt;500){paint(l,now);if(--budget&lt;1)break;}}
     for(let i=men.length-1;i&gt;=0;i--){
       const m=men[i],cl=Math.max(0,Math.min(cols-1,Math.floor(m.x/P))),gy=snp(h)-snp(pil[cl])-m.rb+2;
       if(!m.i){m.y=gy;m.i=1;}
@@ -9258,28 +9336,10 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       }
       cir(b.x,b.y,b.r,b.a);
     }
-    for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillStyle='#fff';x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}
-    // Draw one shallow, continuous bank, never a row of noisy pixel columns.
-    x.beginPath();x.moveTo(0,h);
-    for(let i=0;i&lt;cols;i++){
-      let sum=0,n=0;for(let j=-6;j&lt;=6;j++){const k=i+j;if(k&gt;=0&amp;&amp;k&lt;cols){sum+=pil[k];n++;}}
-      x.lineTo(i*P,h-Math.min(18,sum/n));
-    }
-    x.lineTo(w,h);x.closePath();
-    const bank=x.createLinearGradient(0,h-18,0,h);bank.addColorStop(0,'#fff');bank.addColorStop(1,'#dcecf7');
-    x.fillStyle=bank;x.fill();
-    drawLedges();uPlw();clearControls();
-    // Falling snow is drawn last, so links cannot erase it.
-    for(const f of flk){
-      const fx=f.x,fy=f.y;x.globalAlpha=f.opacity;x.fillStyle=cs.f1;
-      // A thin blue backing makes white flakes visible on light panels without costly blur.
-      x.fillStyle='rgba(70,125,165,.5)';const edge=f.t===0?3:f.t===1?4:f.t===2?6:10;x.fillRect(fx-1,fy-1,edge+2,edge+2);x.fillStyle=cs.f1;
-      if(f.t===0)x.fillRect(fx,fy,3,3);
-      else if(f.t===1)x.fillRect(fx,fy,P*2,P*2);
-      else if(f.t===2){x.fillRect(fx+P,fy,P,P*3);x.fillRect(fx,fy+P,P*3,P);}
-      else{x.fillRect(fx+P*2,fy,P,P*5);x.fillRect(fx,fy+P*2,P*5,P);x.fillStyle=cs.f2;x.fillRect(fx+P,fy+P,P,P);x.fillRect(fx+P*3,fy+P,P,P);x.fillRect(fx+P,fy+P*3,P,P);x.fillRect(fx+P*3,fy+P*3,P,P);}
-    }
-    x.globalAlpha=1;x.restore();requestAnimationFrame(loop);
+    if(bit.length){x.fillStyle='#fff';for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}}
+    drawFloor();uPlw();
+    // Falling snow is drawn last, so nothing can erase it.
+    for(let i=0;i&lt;flk.length;i++){const f=flk[i];x.drawImage(fs[f.t],Math.round(f.x)-1,Math.round(f.y)-1);}
   }
   requestAnimationFrame(loop);
 })();
