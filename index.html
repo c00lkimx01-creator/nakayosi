@@ -630,9 +630,10 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     // 3) 未ログインなら天気画面を維持し、入場操作でログインへ進む
     // 単体のHTMLを直接開いた場合は、別のログインファイルを必要としない。
     const standaloneMode = location.protocol === 'file:';
+    const serviceRequested = /^\/service\/?$/.test(location.pathname) || new URLSearchParams(location.search).get('service') === '1';
     const loginUrl = standaloneMode ? './login.html' : '/login';
     if (!standaloneMode && location.pathname === '/index.html') {
-      history.replaceState(null, '', '/' + location.search + location.hash);
+      history.replaceState(null, '', (serviceRequested ? '/service' : '/') + location.search + location.hash);
     }
     const returningFromLogin = new URLSearchParams(location.search).get('from') === 'login';
     if (!standaloneMode && (location.search || location.hash)) {
@@ -655,7 +656,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
     const PAGE_TITLES = {
       home:'ホーム', news:'お知らせ', weather:'天気',
       events:'イベント', links:'リンク集', games:'ゲーム', quake:'地震', chats:'チャット',
-      tv:'TV', search:'検索', settings:'設定', terms:'利用規約'
+      tv:'TV', search:'検索', settings:'設定', terms:'利用規約', service:'その他サービス'
     };
     function pageTitle(id){
       var APP_PAGES=[];
@@ -682,10 +683,24 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
         w.showPage = function(id){
           const res = orig.apply(this, arguments);
           updatePageTitle(id);
+          if (!standaloneMode) {
+            const path = id === 'service' ? '/service' : '/';
+            if (location.pathname !== path) history.pushState(null, '', path);
+          }
           return res;
         };
-        orig.call(w, 'home');
-        updatePageTitle('home');
+        const initialPage = serviceRequested ? 'service' : 'home';
+        frame.contentDocument.querySelectorAll('[data-service-prefix]').forEach(link => {
+          link.href = 'https://' + link.dataset.servicePrefix + '.' + location.hostname + '/';
+          link.querySelector('.service-url').textContent = link.href;
+        });
+        orig.call(w, initialPage);
+        updatePageTitle(initialPage);
+        window.addEventListener('popstate', () => {
+          const id = /^\/service\/?$/.test(location.pathname) ? 'service' : 'home';
+          orig.call(w, id);
+          updatePageTitle(id);
+        });
       } catch (err) { console.error('page title', err); }
     }
     let instanceStarted = false;
@@ -703,7 +718,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
         frame.hidden = false;
         requestAnimationFrame(() => frame.classList.add('is-shown'));
         document.body.classList.add('instance-active');
-        updatePageTitle('home');
+        updatePageTitle(serviceRequested ? 'service' : 'home');
       };
       frame.addEventListener('load', () => {
         const innerDocument = frame.contentDocument;
@@ -976,6 +991,7 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
       document.getElementById('siteLogin').hidden = logged;
       const afterWeather = () => { if (isLoggedIn()) showInstance(); else location.href = loginUrl; };
       if (returningFromLogin && logged) { markWxShown(); showInstance(); return; }
+      if (serviceRequested && logged) { showInstance(); return; }
       if (logged && wxShownToday()) { afterWeather(); return; }
       showWeather(afterWeather);
     }
@@ -2668,6 +2684,7 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
     &lt;div class="crumbs"&gt;&lt;span&gt;運営：&lt;/span&gt;2a_exe　&lt;span&gt;｜&lt;/span&gt;　&lt;span&gt;更新：&lt;/span&gt;&lt;span id="today"&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div&gt;　|
       &lt;a href="https://sites.google.com/view/nakayosi-instance/" target="_blank"&gt;公式サイト&lt;/a&gt;　|
+      &lt;a href="/service" target="_top" onclick="if(!event.ctrlKey &amp;amp;&amp;amp; !event.metaKey &amp;amp;&amp;amp; !event.shiftKey &amp;amp;&amp;amp; !event.altKey){event.preventDefault();showPage('service');}"&gt;その他サービス&lt;/a&gt;　|
       &lt;a href="javascript:void(0)" onclick="toggleTheme()"&gt;🌓 表示切替&lt;/a&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -3038,6 +3055,28 @@ html body #nk-chat .nkc-pick:hover{background:rgba(255,255,255,.12)!important}&l
 
 
         &lt;!-- リンク集 --&gt;
+    &lt;style id="service-page-style"&gt;
+      .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:20px}
+      .service-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+      .service-card:hover{border-color:var(--primary);background:var(--surface-2)}
+      .service-card strong{font-size:1.05rem;color:var(--primary)}
+      .service-url{font-size:.82rem;color:var(--text-muted)}
+      @media(max-width:600px){.service-list{grid-template-columns:1fr;padding:14px}}
+      @media(max-width:880px){.topbar-inner{flex-wrap:wrap!important;overflow:visible!important}.topbar-inner &gt; div:last-child{display:block!important}}
+    &lt;/style&gt;
+    &lt;section id="service-page" class="page"&gt;
+      &lt;div class="section"&gt;
+        &lt;div class="section-head"&gt;&lt;h2&gt;その他サービス&lt;/h2&gt;&lt;/div&gt;
+        &lt;div class="service-list"&gt;
+          &lt;a class="service-card" data-service-prefix="chatwork-api" target="_blank" rel="noopener noreferrer"&gt;&lt;strong&gt;Chatwork API ↗&lt;/strong&gt;&lt;span class="service-url"&gt;&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="service-card" data-service-prefix="nk" target="_blank" rel="noopener noreferrer"&gt;&lt;strong&gt;NK.Chatwork ↗&lt;/strong&gt;&lt;span class="service-url"&gt;&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="service-card" href="https://scratch.mit.edu/users/2A_exe/" target="_blank" rel="noopener noreferrer"&gt;&lt;strong&gt;scratch ↗&lt;/strong&gt;&lt;span class="service-url"&gt;https://scratch.mit.edu/users/2A_exe/&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="service-card" href="https://github.com/" target="_blank" rel="noopener noreferrer"&gt;&lt;strong&gt;Github ↗&lt;/strong&gt;&lt;span class="service-url"&gt;https://github.com/&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="service-card" href="https://cloudflare.com/" target="_blank" rel="noopener noreferrer"&gt;&lt;strong&gt;Cloudflare ↗&lt;/strong&gt;&lt;span class="service-url"&gt;https://cloudflare.com/&lt;/span&gt;&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
     &lt;section id="links-page" class="page"&gt;
       &lt;div class="link-hub"&gt;
         &lt;div class="links-main"&gt;
