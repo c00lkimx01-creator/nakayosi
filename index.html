@@ -9040,7 +9040,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
 })();
 &lt;/script&gt;
 &lt;canvas id="snow-canvas" aria-hidden="true"&gt;&lt;/canvas&gt;
-&lt;style&gt;#snow-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;image-rendering:pixelated;contain:strict;}&lt;/style&gt;
+&lt;style&gt;#snow-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;image-rendering:pixelated;contain:strict;filter:none!important;box-shadow:none!important;mix-blend-mode:normal;opacity:1;}&lt;/style&gt;
 &lt;script&gt;
 (function(){
   // Local calendar: late November through the last day of February.
@@ -9051,7 +9051,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   if(window.__pxSnow)return;window.__pxSnow=1;
   const x=c.getContext('2d');if(!x){c.remove();return;}
   const root=document.documentElement,weak=(navigator.hardwareConcurrency||4)&lt;=4;
-  const P=2,LH=16,IH=7,MH=18,SPD=0.7,PH=46;
+  const P=2,LH=16,IH=7,MH=18,SPD=0.7,PLOW_INTERVAL=60000;
   const CNT=Math.min(weak?70:110,Math.max(45,Math.round(innerWidth*innerHeight/(weak?16000:11000))));
   let w=0,h=0,cols=0,flk=[],pil=[],bal=[],men=[],bit=[],cs={},drg=null,plw={on:0,x:0,d:1,v:2.2,f:0},def=0,spr={},fs=[];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -9065,6 +9065,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   const store=new WeakMap();let stuck=new WeakMap();
   let ledges=[],vis=[],dirty=true,lastLayout=-Infinity,lastFrame=0,lastSeason=0,lastScroll=-Infinity;
   let themeKey='',groundDrifts=[],baseTop=0,baseLeft=0,baseY=0,baseX=0,skip=false,tick=0;
+  let nextPlow=performance.now()+PLOW_INTERVAL;
   // Random, sparse drifts. Store the profile on the element, not its screen position.
   function makePile(width){
     const n=Math.ceil(width/P),pile=new Array(n).fill(0),bumps=[];
@@ -9180,12 +9181,12 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     if(color===themeKey)return;themeKey=color;
     const rgb=color.match(/\d+/g);
     const l=rgb&amp;&amp;rgb.length&gt;=3?(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000&gt;200:1;
-    cs=l?{f1:'#fff',f2:'#e4f4ff',p1:'#fff',p2:'#cce4f7',p3:'#7ab8e6',o:'#5c9ece'}:{f1:'#fff',f2:'rgba(200,230,255,.75)',p1:'#fff',p2:'#b8d4e8',p3:'#e1f0fa',o:'#8ec5ed'};spr={};
+    cs=l?{f1:'#cbd2d8',f2:'#b8c2ca',p1:'#d5dbe0',p2:'#bdc7cf',p3:'#a3b0ba',o:'#9caab5'}:{f1:'#cbd2d8',f2:'#b8c2ca',p1:'#d5dbe0',p2:'#bdc7cf',p3:'#a3b0ba',o:'#9caab5'};spr={};
     // One ready-made picture per flake shape: a single draw call per flake.
-    // The thin blue backing keeps white flakes visible on light panels.
+    // Muted opaque pixels, with transparent edges: no glowing blue backing.
     fs=[3,4,6,10].map((e,t)=&gt;{
       const o=document.createElement('canvas');o.width=o.height=e+2;const g=o.getContext('2d');
-      g.fillStyle='rgba(70,125,165,.5)';g.fillRect(0,0,e+2,e+2);g.translate(1,1);g.fillStyle=cs.f1;
+      g.imageSmoothingEnabled=false;g.translate(1,1);g.fillStyle=cs.f1;
       if(t===0)g.fillRect(0,0,3,3);
       else if(t===1)g.fillRect(0,0,P*2,P*2);
       else if(t===2){g.fillRect(P,0,P,P*3);g.fillRect(0,P,P*3,P);}
@@ -9198,7 +9199,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     const pr=Math.max(2,Math.round(r/P)),ai=ang===undefined?-1:Math.round(((ang%6.28)+6.28)%6.28*2),k=pr+'_'+ai;
     if(spr[k])return spr[k];
     const oc=document.createElement('canvas'),sz=(pr*2+1)*P;oc.width=oc.height=sz;const ox=oc.getContext('2d');
-    for(let dy=-pr;dy&lt;=pr;dy++)for(let dx=-pr;dx&lt;=pr;dx++){const d=dx*dx+dy*dy;if(d&lt;=pr*pr){ox.fillStyle=d&gt;(pr-1.1)*(pr-1.1)?cs.o:'#fff';ox.fillRect((pr+dx)*P,(pr+dy)*P,P,P);}}
+    for(let dy=-pr;dy&lt;=pr;dy++)for(let dx=-pr;dx&lt;=pr;dx++){const d=dx*dx+dy*dy;if(d&lt;=pr*pr){ox.fillStyle=d&gt;(pr-1.1)*(pr-1.1)?cs.o:cs.p1;ox.fillRect((pr+dx)*P,(pr+dy)*P,P,P);}}
     if(ai&gt;=0&amp;&amp;pr&gt;=3){const d=Math.max(1,pr-2),a=ai/2;ox.fillStyle=cs.p2;ox.fillRect((pr+Math.round(Math.cos(a)*d))*P,(pr+Math.round(Math.sin(a)*d))*P,P,P);ox.fillRect((pr+Math.round(Math.cos(a+2.2)*d*.7))*P,(pr+Math.round(Math.sin(a+2.2)*d*.7))*P,P,P);}
     return spr[k]=oc;
   }
@@ -9236,10 +9237,24 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   }
   window.addEventListener('mousedown',e=&gt;dn(e.clientX,e.clientY,e.target));window.addEventListener('mousemove',e=&gt;{if(drg){drg.tx=e.clientX;drg.ty=e.clientY;}});window.addEventListener('mouseup',up);
   window.addEventListener('touchstart',e=&gt;{const t=e.touches[0];dn(t.clientX,t.clientY,e.target);},{passive:true});window.addEventListener('touchmove',e=&gt;{if(drg){const t=e.touches[0];drg.tx=t.clientX;drg.ty=t.clientY;}},{passive:true});window.addEventListener('touchend',up);
-  function uPlw(){
-    if(!plw.on){if(tick%90)return;let top=0;for(let i=0;i&lt;cols;i++)if(pil[i]&gt;top)top=pil[i];if(top&gt;=PH){plw.on=1;plw.d=Math.random()&gt;.5?1:-1;plw.x=plw.d===1?-40:w+40;}return;}
-    plw.x+=plw.v*plw.d;plw.f+=.2;const cc=Math.floor(plw.x/P);
-    for(let i=-12;i&lt;=12;i++)if(pil[cc+i]&gt;IH)pil[cc+i]=Math.max(IH,pil[cc+i]-2.5);
+  function offForPlow(){return baseLeft+baseX-scrollX;}
+  function uPlw(now,dt){
+    if(!plw.on){
+      if(now&lt;nextPlow)return;
+      nextPlow=now+PLOW_INTERVAL;
+      plw.on=1;plw.d=Math.random()&gt;.5?1:-1;plw.x=plw.d===1?-40:w+40;
+    }
+    const previousX=plw.x;
+    // Cross even a wide screen in about eight seconds, independent of frame rate.
+    plw.x+=Math.max(plw.v,(w+100)/480)*plw.d*dt;plw.f+=.2*dt;
+    const from=Math.floor((Math.min(previousX,plw.x)-24)/P),to=Math.ceil((Math.max(previousX,plw.x)+24)/P);
+    const cc=Math.floor(plw.x/P);
+    for(let i=Math.max(0,from);i&lt;Math.min(cols,to+1);i++)pil[i]=0;
+    // Sweep the same horizontal strip across all page ledges, including offscreen ones.
+    for(const l of ledges){
+      const left=l.left+offForPlow(),a=Math.max(0,Math.floor((from*P-left)/P)),b=Math.min(l.pile.length,Math.ceil((to*P-left)/P));
+      if(b&gt;a){l.pile.fill(0,a,b);paint(l,now);}
+    }
     men=men.filter(m=&gt;{if(Math.abs(m.x-plw.x)&lt;=24&amp;&amp;(!drg||drg.o!==m)){bits(m.x,m.y-6,12);return 0;}return 1;});
     bal=bal.filter(b=&gt;{if(Math.abs(b.x-plw.x)&lt;=22&amp;&amp;(!drg||drg.o!==b)){bits(b.x,b.y,10);return 0;}return 1;});
     const gc=Math.max(0,Math.min(cols-1,cc)),dx=snp(plw.x)-P*9,dy=snp(h)-snp(pil[gc])-P*11;
@@ -9256,7 +9271,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       x.fillStyle=pass===0?cs.p1:pass===1?cs.p2:cs.p3;
       let s=0,ph=0;
       for(let i=0;i&lt;=cols;i++){
-        const hh=i&lt;cols?Math.max(P,snp(pil[i])):0;
+        const hh=i&lt;cols?Math.max(0,snp(pil[i])):0;
         if(hh!==ph){
           if(ph&gt;0){
             const px=s*P,pw=(i-s)*P;
@@ -9269,7 +9284,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       }
     }
   }
-  const mkF=ry=&gt;({x:Math.random()*w,y:ry?Math.random()*(h-IH):-15-Math.random()*45,t:Math.floor(Math.random()*4),vy:Math.random()*1.6+1.0,vx:Math.random()*.6-.3,a:Math.random()*Math.PI*2,sway:.15+Math.random()*.65,freq:.008+Math.random()*.024});
+  const mkF=ry=&gt;({x:Math.random()*w,y:ry?-15-Math.random()*h:-15-Math.random()*45,t:Math.floor(Math.random()*4),vy:Math.random()*1.6+1.0,vx:Math.random()*.6-.3,a:Math.random()*Math.PI*2,sway:.15+Math.random()*.65,freq:.008+Math.random()*.024});
   for(let i=0;i&lt;CNT;i++)flk.push(mkF(1));
   function loop(now){
     if(!lastSeason||now-lastSeason&gt;60000){lastSeason=now;if(!inSeason(new Date())){c.remove();layer.remove();return;}}
@@ -9300,8 +9315,9 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     const motion=reduced.matches?.45:1,step=dt*motion;
     for(let i=0;i&lt;flk.length;i++){
       const f=flk[i];
-      const oldY=f.y;f.y+=f.vy*step;f.a+=f.freq*step;f.x+=(Math.sin(f.a)*f.sway+f.vx)*step;if(f.x&gt;w)f.x=0;if(f.x&lt;0)f.x=w;
-      if(land(f,oldY,now)){flk[i]=mkF(0);continue;}
+      const oldY=f.y;f.y+=f.vy*step;f.a+=f.freq*step;f.x+=(Math.sin(f.a)*f.sway+f.vx)*step;if(f.x&gt;w+12||f.x&lt;-12){flk[i]=mkF(0);continue;}
+      // Let flakes continue below full-width headers instead of leaving only side snowfall.
+      land(f,oldY,now);
       const cc=Math.floor(f.x/P),cl=Math.max(0,Math.min(cols-1,cc));
       if(f.y+P&gt;=h-snp(pil[cl])){const sp=(f.t+2)*1.5,gn=(f.t+1)*.35*SPD;for(let j=-Math.ceil(sp);j&lt;=Math.ceil(sp);j++)if(pil[cc+j]!==undefined){const fc=Math.cos(j/sp*1.57);if(fc&gt;0)pil[cc+j]=Math.min(MH,pil[cc+j]+fc*gn);}flk[i]=mkF(0);}
     }
@@ -9336,8 +9352,8 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       }
       cir(b.x,b.y,b.r,b.a);
     }
-    if(bit.length){x.fillStyle='#fff';for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}}
-    drawFloor();uPlw();
+    if(bit.length){x.fillStyle=cs.f1;for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}}
+    uPlw(now,dt);drawFloor();
     // Falling snow is drawn last, so nothing can erase it.
     for(let i=0;i&lt;flk.length;i++){const f=flk[i];x.drawImage(fs[f.t],Math.round(f.x)-1,Math.round(f.y)-1);}
   }
