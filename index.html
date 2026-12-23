@@ -9051,7 +9051,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   if(window.__pxSnow)return;window.__pxSnow=1;
   const x=c.getContext('2d');if(!x){c.remove();return;}
   const root=document.documentElement,weak=(navigator.hardwareConcurrency||4)&lt;=4;
-  const P=2,LH=16,IH=7,MH=18,SPD=0.7,PLOW_INTERVAL=60000;
+  const P=2,LH=16,IH=7,MH=18,SPD=0.7,PLOW_INTERVAL=60000,PLOW_HEIGHT=6;
   const CNT=Math.min(weak?70:110,Math.max(45,Math.round(innerWidth*innerHeight/(weak?16000:11000))));
   let w=0,h=0,cols=0,flk=[],pil=[],bal=[],men=[],bit=[],cs={},drg=null,plw={on:0,x:0,d:1,v:2.2,f:0},def=0,spr={},fs=[];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -9317,6 +9317,17 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   window.addEventListener('mousedown',e=&gt;dn(e.clientX,e.clientY,e.target));window.addEventListener('mousemove',e=&gt;{if(drg&amp;&amp;drg.tp!=='ice'){drg.tx=e.clientX;drg.ty=e.clientY;}});window.addEventListener('mouseup',up);
   window.addEventListener('touchstart',e=&gt;{const t=e.touches[0];dn(t.clientX,t.clientY,e.target);},{passive:true});window.addEventListener('touchmove',e=&gt;{if(drg&amp;&amp;drg.tp!=='ice'){const t=e.touches[0];drg.tx=t.clientX;drg.ty=t.clientY;}},{passive:true});window.addEventListener('touchend',up);
   function offForPlow(){return baseLeft+baseX-scrollX;}
+  function growSnow(step){
+    // Fine snowfall settles between the large visible flakes as well, so an
+    // empty edge always builds back up rather than waiting for a rare collision.
+    if(plw.on)return;
+    const amount=.0025*step;
+    for(let i=0;i&lt;cols;i++)pil[i]=Math.min(MH,pil[i]+amount);
+    for(const l of ledges){
+      for(let i=0;i&lt;l.pile.length;i++)if(!l.mask[i])l.pile[i]=Math.min(14,l.pile[i]+amount);
+      l.dirty=true;
+    }
+  }
   function uPlw(now,dt){
     if(!plw.on){
       if(now&lt;nextPlow)return;
@@ -9328,11 +9339,11 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     plw.x+=Math.max(plw.v,(w+100)/480)*plw.d*dt;plw.f+=.2*dt;
     const from=Math.floor((Math.min(previousX,plw.x)-24)/P),to=Math.ceil((Math.max(previousX,plw.x)+24)/P);
     const cc=Math.floor(plw.x/P);
-    for(let i=Math.max(0,from);i&lt;Math.min(cols,to+1);i++)pil[i]=0;
+    for(let i=Math.max(0,from);i&lt;Math.min(cols,to+1);i++)pil[i]=PLOW_HEIGHT;
     // Sweep the same horizontal strip across all page ledges, including offscreen ones.
     for(const l of ledges){
       const left=l.left+offForPlow(),a=Math.max(0,Math.floor((from*P-left)/P)),b=Math.min(l.pile.length,Math.ceil((to*P-left)/P));
-      if(b&gt;a){l.pile.fill(0,a,b);for(const ic of [...ice])if(ic.ledge===l&amp;&amp;ic.attached&amp;&amp;ic.at&gt;=a*P&amp;&amp;ic.at&lt;b*P)removeIce(ic);paint(l,now);}
+      if(b&gt;a){for(let i=a;i&lt;b;i++)l.pile[i]=l.mask[i]?0:PLOW_HEIGHT;for(const ic of [...ice])if(ic.ledge===l&amp;&amp;ic.attached&amp;&amp;ic.at&gt;=a*P&amp;&amp;ic.at&lt;b*P)removeIce(ic);paint(l,now);}
     }
     men=men.filter(m=&gt;{if(Math.abs(m.x-plw.x)&lt;=24&amp;&amp;(!drg||drg.o!==m)){bits(m.x,m.y-6,12);return 0;}return 1;});
     bal=bal.filter(b=&gt;{if(Math.abs(b.x-plw.x)&lt;=22&amp;&amp;(!drg||drg.o!==b)){bits(b.x,b.y,10);return 0;}return 1;});
@@ -9392,6 +9403,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       if(drg.tp==='b'&amp;&amp;Math.abs(drg.vx)&gt;.1){o.a+=drg.vx/Math.max(4,o.r);if(o.y&gt;=gy-o.r-8&amp;&amp;o.r&lt;18){const rd=Math.ceil(o.r/P);for(let i=-rd;i&lt;=rd;i++){const c2=cl+i;if(pil[c2]&gt;3){const tk=Math.min(pil[c2]-3,Math.abs(drg.vx)*.045);pil[c2]-=tk;o.r=Math.min(18,o.r+tk*.065);}}}}
     }
     const motion=reduced.matches?.45:1,step=dt*motion;
+    growSnow(step);
     for(let i=0;i&lt;flk.length;i++){
       const f=flk[i];
       const oldY=f.y;f.y+=f.vy*step;f.a+=f.freq*step;f.x+=(Math.sin(f.a)*f.sway+f.vx)*step;if(f.x&gt;w+12||f.x&lt;-12){flk[i]=mkF(0);continue;}
