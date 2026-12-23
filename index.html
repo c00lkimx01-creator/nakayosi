@@ -9593,15 +9593,37 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     for(let i=0;i&lt;3;i++){const at=head-i*56;carriage(at,i===0);if(i&lt;2)rect(at-6,32,6,2,'#45515b');}
     rect(head+10,14,2,4,'#667783');rect(head+6,12,10,2,'#667783');
   }
+  // One place that advances the train. Time comes from performance.now(), so a
+  // stalled or throttled requestAnimationFrame (common on Chromebooks when the
+  // window is in the background or battery saver is on) cannot freeze the train.
+  let lastDraw=0;
+  function step(now){
+    if(document.hidden){last=0;return;}
+    if(!width)resize();
+    if(!width)return;
+    if(last)distance=(distance+Math.max(0,now-last)*.048)%(width+212);
+    last=now;lastDraw=now;draw();
+  }
   function frame(now){
     raf=0;
-    if(document.hidden){last=0;return;}
-    // Use elapsed time even on low-FPS devices so the train keeps its speed.
-    if(last)distance=(distance+Math.max(0,now-last)*.048)%(width+212);
-    last=now;draw();
-    if(!reduced.matches)raf=requestAnimationFrame(frame);
+    step(now);
+    if(!reduced.matches&amp;&amp;!document.hidden)raf=requestAnimationFrame(frame);
   }
-  function start(){if(raf)cancelAnimationFrame(raf);last=0;resize();draw();if(!document.hidden&amp;&amp;!reduced.matches)raf=requestAnimationFrame(frame);}
+  function start(){
+    if(raf)cancelAnimationFrame(raf);
+    last=0;resize();draw();
+    if(!document.hidden&amp;&amp;!reduced.matches)raf=requestAnimationFrame(frame);
+  }
+  // Watchdog: if frames stop arriving, keep the train moving from a timer.
+  setInterval(function(){
+    if(document.hidden||reduced.matches)return;
+    if(!width){resize();return;}
+    const now=performance.now();
+    if(now-lastDraw&gt;400){
+      step(now);
+      if(!raf)raf=requestAnimationFrame(frame);
+    }
+  },250);
   if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize',resize,{passive:true});
   document.addEventListener('visibilitychange',start);
@@ -9614,6 +9636,13 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
 &lt;/body&gt;
 
 &lt;/html&gt;
+&lt;style id="mobile-fix-v2"&gt;
+@media (max-width:600px){
+  html,body{overflow-x:clip}
+  #mch-fps{display:none!important}
+  html body #nk-chat-open{left:auto!important;right:16px!important;bottom:calc(168px + env(safe-area-inset-bottom,0px))!important}
+}
+&lt;/style&gt;
 </template>
 
 <script>
