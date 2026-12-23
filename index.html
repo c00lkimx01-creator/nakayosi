@@ -9059,13 +9059,14 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   const targets='.site-header,.hero,.card,.news-card,.section,.widget,.link-cat,.service-group,.cw-panel,footer';
   // Settled snow lives in small canvases inside the page, so the browser scrolls it
   // together with the content. Nothing has to chase the scroll position from script.
-  const layer=document.createElement('div');layer.id='snow-ledges';layer.setAttribute('aria-hidden','true');
+  const layer=document.createElement('div');layer.id='snow-ledges';
   layer.style.cssText='position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:9998;';
   document.body.appendChild(layer);
   const store=new WeakMap();let stuck=new WeakMap();
   let ledges=[],vis=[],dirty=true,lastLayout=-Infinity,lastFrame=0,lastSeason=0,lastScroll=-Infinity;
   let themeKey='',groundDrifts=[],baseTop=0,baseLeft=0,baseY=0,baseX=0,skip=false,tick=0;
   let nextPlow=performance.now()+PLOW_INTERVAL;
+  const ice=[],drops=[],water=[];const EDGE_HEIGHT=50;let paintCursor=0;
   // Random, sparse drifts. Store the profile on the element, not its screen position.
   function makePile(width){
     const n=Math.ceil(width/P),pile=new Array(n).fill(0),bumps=[];
@@ -9104,7 +9105,60 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   }
   function paint(l,now){
     l.dirty=false;l.drawn=now;
-    l.g.clearRect(0,0,l.cv.width,LH);drawPile(l.g,l.pile,l.mask,0,LH);
+    l.g.clearRect(0,0,l.cv.width,EDGE_HEIGHT);drawPile(l.g,l.pile,l.mask,0,LH);
+    // A few soft overhangs slowly sag below the snowy edge, never over controls.
+    l.sags=l.sags||Array.from({length:Math.max(1,Math.floor(l.pile.length/70))},(_,i)=&gt;({at:Math.min(l.pile.length-5,12+i*70),phase:Math.random()*6.28}));
+    for(const sag of l.sags){
+      const at=sag.at;if(l.mask[at]||!(l.pile[at]&gt;2))continue;
+      const depth=3+(Math.sin(now/2600+sag.phase)+1)*2;
+      l.g.fillStyle=cs.p1;l.g.fillRect(at*P,LH-2,10,Math.floor(depth));
+      l.g.fillRect(at*P+2,LH+Math.floor(depth)-2,6,2);
+      if(!reduced.matches&amp;&amp;now-(sag.dropped||0)&gt;7000&amp;&amp;depth&gt;6.8&amp;&amp;drops.length&lt;24){
+        sag.dropped=now;drops.push({x:l.left+baseLeft+baseX-scrollX+at*P+5,y:l.top+baseTop+baseY-scrollY+depth,vy:.4,life:60});
+      }
+    }
+    for(const ic of ice)if(ic.ledge===l&amp;&amp;ic.attached){
+      drawIce(l.g,ic.at,LH,ic.len,0);
+      ic.button.style.left=(l.left+ic.at-10)+'px';ic.button.style.top=(l.top-3)+'px';
+    }
+  }
+  function drawIce(g,px,py,len,angle){
+    g.save();g.translate(snp(px),snp(py));g.rotate(angle);
+    for(let y=0;y&lt;len;y+=P){const half=Math.max(1,Math.ceil(5*(1-y/len)));g.fillStyle='#9eafbd';g.fillRect(-half,y,half*2,P);g.fillStyle='#d0dce4';g.fillRect(-half+1,y,Math.max(1,half-1),P);}
+    g.restore();
+  }
+  function removeIce(ic){ic.button.remove();const i=ice.indexOf(ic);if(i&gt;=0)ice.splice(i,1);}
+  function dripIce(ic,now,px,py,angle){
+    if(reduced.matches||px&lt;0||px&gt;w||py&lt;0||py&gt;h)return;
+    if(ic.nextDrip===undefined){ic.dripPeriod=3000+Math.random()*4000;ic.nextDrip=now+ic.dripPeriod;}
+    const tipX=px-Math.sin(angle)*ic.len,tipY=py+Math.cos(angle)*ic.len;
+    const growth=Math.max(0,Math.min(1,1-(ic.nextDrip-now)/ic.dripPeriod));
+    if(growth&gt;.55){x.fillStyle='#89b3c8';x.fillRect(snp(tipX)-1,snp(tipY),P,2+Math.floor(growth*3));}
+    if(now&gt;=ic.nextDrip){
+      if(water.length&lt;32)water.push({x:tipX,y:tipY,originX:tipX,originY:tipY,vy:.5,life:90});
+      ic.dripPeriod=3000+Math.random()*4000;ic.nextDrip=now+ic.dripPeriod;
+    }
+  }
+  function addIce(l,at){
+    if(ice.length&gt;=36||l.mask[Math.floor(at/P)])return;
+    const len=16+Math.floor(Math.random()*15),button=document.createElement('button');
+    button.type='button';button.setAttribute('aria-label','氷柱をつかんで投げる');button.title='氷柱をつかんで投げる';
+    button.style.cssText='position:absolute;width:20px;height:'+(len+8)+'px;padding:0;border:0;background:transparent;box-shadow:none;pointer-events:auto;touch-action:none;cursor:grab;';
+    const ic={ledge:l,at,len,button,attached:true,x:0,y:0,vx:0,vy:0,r:5,a:0};ice.push(ic);layer.appendChild(button);
+    button.addEventListener('pointerdown',e=&gt;{
+      e.preventDefault();e.stopPropagation();button.setPointerCapture(e.pointerId);
+      if(ic.attached){ic.x=l.left+baseLeft+baseX-scrollX+at;ic.y=l.top+baseTop+baseY-scrollY;}
+      ic.attached=false;ic.vx=ic.vy=0;ic.life=600;drg={o:ic,tp:'ice',tx:ic.x,ty:ic.y,vx:0,vy:0,px:e.clientX,py:e.clientY,time:performance.now()};
+      button.style.cursor='grabbing';paint(l,performance.now());
+    });
+    button.addEventListener('pointermove',e=&gt;{
+      if(!drg||drg.o!==ic)return;e.preventDefault();const now=performance.now(),dt=Math.max(8,now-drg.time);
+      drg.vx=Math.max(-22,Math.min(22,(e.clientX-drg.px)*16.67/dt));drg.vy=Math.max(-22,Math.min(22,(e.clientY-drg.py)*16.67/dt));
+      drg.tx+=e.clientX-drg.px;drg.ty+=e.clientY-drg.py;drg.px=e.clientX;drg.py=e.clientY;drg.time=now;
+    });
+    const release=e=&gt;{if(drg&amp;&amp;drg.o===ic){up();button.style.cursor='grab';}if(button.hasPointerCapture(e.pointerId))button.releasePointerCapture(e.pointerId);};
+    button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);
+    button.addEventListener('keydown',e=&gt;{if(e.key==='Enter'||e.key===' '){e.preventDefault();ic.x=l.left+offForPlow()+at;ic.y=l.top+baseTop+baseY-scrollY;ic.attached=false;ic.vx=5;ic.vy=-6;ic.life=600;paint(l,performance.now());}});
   }
   function layout(now){
     dirty=false;lastLayout=now;
@@ -9118,14 +9172,14 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       if(r.width&lt;40||r.height&lt;16||isStuck(el))continue;
       found.push({el,r});
     }
-    const crs=found.length?Array.from(document.querySelectorAll(controls)).filter(el=&gt;!el.matches('.no-snow')).map(el=&gt;el.getBoundingClientRect()).filter(r=&gt;r.width&amp;&amp;r.height&amp;&amp;r.height&lt;100):[];
+    const crs=found.length?Array.from(document.querySelectorAll(controls)).filter(el=&gt;!el.matches('.no-snow')&amp;&amp;!el.closest('#snow-ledges')).map(el=&gt;el.getBoundingClientRect()).filter(r=&gt;r.width&amp;&amp;r.height&amp;&amp;r.height&lt;100):[];
     const next=[];
     for(const {el,r} of found){
       const left=r.left+12,width=Math.max(0,r.width-24),n=Math.ceil(width/P);
       if(n&lt;1)continue;
       let l=store.get(el);
       if(!l){
-        const cv=document.createElement('canvas');cv.height=LH;
+        const cv=document.createElement('canvas');cv.height=EDGE_HEIGHT;cv.setAttribute('aria-hidden','true');
         cv.style.cssText='position:absolute;pointer-events:none;image-rendering:pixelated;';
         l={el,cv,g:cv.getContext('2d'),pile:makePile(width),drawn:0};store.set(el,l);
       }else if(l.pile.length!==n){
@@ -9141,11 +9195,13 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       next.push(l);
     }
     const keep=new Set(next);
-    for(const l of ledges)if(!keep.has(l))l.cv.remove();
+    for(const l of ledges)if(!keep.has(l)){l.cv.remove();for(const ic of [...ice])if(ic.ledge===l)removeIce(ic);}
     for(const l of next){
       if(l.cv.width!==l.pile.length*P)l.cv.width=l.pile.length*P;
       l.cv.style.left=l.left+'px';l.cv.style.top=(l.top-LH)+'px';
       if(l.cv.parentNode!==layer)layer.appendChild(l.cv);
+      for(const ic of [...ice])if(ic.ledge===l&amp;&amp;ic.attached&amp;&amp;(ic.at&gt;=l.width||l.mask[Math.floor(ic.at/P)]))removeIce(ic);
+      if(!l.iceSeeded){l.iceSeeded=true;for(let at=32;at&lt;l.width-16;at+=160)addIce(l,at);}
       paint(l,now);
     }
     ledges=next;
@@ -9231,12 +9287,14 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     if(py&gt;=h-snp(pil[cl])-40&amp;&amp;pil[cl]&gt;=6){const nb={x:px,y:h-snp(pil[cl])-4,r:4,vx:0,vy:0,a:0};bal.push(nb);if(bal.length&gt;10)bal.shift();drg={o:nb,tp:'b',tx:px,ty:py,vx:0,vy:0};}
   }
   function up(){
-    if(!drg)return;const o=drg.o,tp=drg.tp,ms=tp==='m'?mass(o.rb)+mass(o.rt):mass(o.r),pw=1.15/Math.pow(ms,.35);
+    if(!drg)return;
+    if(drg.tp==='ice'){const o=drg.o,stale=performance.now()-drg.time&gt;120;o.vx=stale?0:drg.vx;o.vy=stale?0:drg.vy;drg=null;return;}
+    const o=drg.o,tp=drg.tp,ms=tp==='m'?mass(o.rb)+mass(o.rt):mass(o.r),pw=1.15/Math.pow(ms,.35);
     o.vx=Math.max(-22,Math.min(22,drg.vx*pw));o.vy=Math.max(-22,Math.min(22,drg.vy*pw));drg=null;
     if(tp==='b')for(let i=0;i&lt;bal.length;i++){const q=bal[i];if(q!==o&amp;&amp;Math.abs(o.x-q.x)&lt;Math.max(o.r,q.r)+6&amp;&amp;Math.abs(o.y-q.y)&lt;o.r+q.r+14){const bt=o.y&gt;q.y?o:q,hd=bt===o?q:o;men.push({x:bt.x,y:bt.y,rb:Math.max(7,bt.r),rt:Math.max(5,Math.min(bt.r,hd.r)),s:Math.random()&gt;.5?'#ff5252':'#4caf50',h:Math.random()&gt;.3,vx:o.vx*.3,vy:o.vy*.3,i:1});if(men.length&gt;12)men.shift();bal=bal.filter(v=&gt;v!==o&amp;&amp;v!==q);return;}}
   }
-  window.addEventListener('mousedown',e=&gt;dn(e.clientX,e.clientY,e.target));window.addEventListener('mousemove',e=&gt;{if(drg){drg.tx=e.clientX;drg.ty=e.clientY;}});window.addEventListener('mouseup',up);
-  window.addEventListener('touchstart',e=&gt;{const t=e.touches[0];dn(t.clientX,t.clientY,e.target);},{passive:true});window.addEventListener('touchmove',e=&gt;{if(drg){const t=e.touches[0];drg.tx=t.clientX;drg.ty=t.clientY;}},{passive:true});window.addEventListener('touchend',up);
+  window.addEventListener('mousedown',e=&gt;dn(e.clientX,e.clientY,e.target));window.addEventListener('mousemove',e=&gt;{if(drg&amp;&amp;drg.tp!=='ice'){drg.tx=e.clientX;drg.ty=e.clientY;}});window.addEventListener('mouseup',up);
+  window.addEventListener('touchstart',e=&gt;{const t=e.touches[0];dn(t.clientX,t.clientY,e.target);},{passive:true});window.addEventListener('touchmove',e=&gt;{if(drg&amp;&amp;drg.tp!=='ice'){const t=e.touches[0];drg.tx=t.clientX;drg.ty=t.clientY;}},{passive:true});window.addEventListener('touchend',up);
   function offForPlow(){return baseLeft+baseX-scrollX;}
   function uPlw(now,dt){
     if(!plw.on){
@@ -9253,7 +9311,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     // Sweep the same horizontal strip across all page ledges, including offscreen ones.
     for(const l of ledges){
       const left=l.left+offForPlow(),a=Math.max(0,Math.floor((from*P-left)/P)),b=Math.min(l.pile.length,Math.ceil((to*P-left)/P));
-      if(b&gt;a){l.pile.fill(0,a,b);paint(l,now);}
+      if(b&gt;a){l.pile.fill(0,a,b);for(const ic of [...ice])if(ic.ledge===l&amp;&amp;ic.attached&amp;&amp;ic.at&gt;=a*P&amp;&amp;ic.at&lt;b*P)removeIce(ic);paint(l,now);}
     }
     men=men.filter(m=&gt;{if(Math.abs(m.x-plw.x)&lt;=24&amp;&amp;(!drg||drg.o!==m)){bits(m.x,m.y-6,12);return 0;}return 1;});
     bal=bal.filter(b=&gt;{if(Math.abs(b.x-plw.x)&lt;=22&amp;&amp;(!drg||drg.o!==b)){bits(b.x,b.y,10);return 0;}return 1;});
@@ -9303,7 +9361,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     vis.length=0;
     for(const l of ledges){l.vt=l.top+offY;if(l.vt&gt;0&amp;&amp;l.vt&lt;h){l.vl=l.left+offX;vis.push(l);}}
     x.clearRect(0,0,w,h);
-    if(drg){
+    if(drg&amp;&amp;drg.tp!=='ice'){
       const o=drg.o,r=drg.tp==='m'?o.rb:o.r,ms=drg.tp==='m'?mass(o.rb)+mass(o.rt):mass(o.r),fl=Math.max(.22,.85/Math.pow(ms,.4));
       const nx=o.x+(drg.tx-o.x)*fl,ny=o.y+(drg.ty-o.y)*fl;
       drg.vx=nx-o.x;drg.vy=ny-o.y;o.vx=0;o.vy=0;
@@ -9324,7 +9382,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     for(let i=0;i&lt;cols-1;i++){const d=pil[i]-pil[i+1],md=P*1.5;if(d&gt;md){const tr=(d-md)*.3;pil[i]-=tr;pil[i+1]+=tr;}else if(d&lt;-md){const tr=(-d-md)*.3;pil[i+1]-=tr;pil[i]+=tr;}}
     // Grown drifts are repainted a few at a time, and only while they are on screen.
     let budget=2;
-    for(const l of vis){if(l.dirty&amp;&amp;now-l.drawn&gt;500){paint(l,now);if(--budget&lt;1)break;}}
+    for(let j=0;j&lt;vis.length;j++){const i=(paintCursor+j)%vis.length,l=vis[i];if((l.dirty||!reduced.matches)&amp;&amp;now-l.drawn&gt;500){paint(l,now);if(--budget&lt;1){paintCursor=(i+1)%vis.length;break;}}}
     for(let i=men.length-1;i&gt;=0;i--){
       const m=men[i],cl=Math.max(0,Math.min(cols-1,Math.floor(m.x/P))),gy=snp(h)-snp(pil[cl])-m.rb+2;
       if(!m.i){m.y=gy;m.i=1;}
@@ -9353,6 +9411,17 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       cir(b.x,b.y,b.r,b.a);
     }
     if(bit.length){x.fillStyle=cs.f1;for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}}
+    for(const ic of [...ice]){
+      if(ic.attached){dripIce(ic,now,ic.ledge.left+offForPlow()+ic.at,ic.ledge.top+baseTop+baseY-scrollY,0);continue;}
+      if(drg&amp;&amp;drg.o===ic){ic.x=drg.tx;ic.y=drg.ty;}
+      else{ic.vy+=.28*dt;ic.x+=ic.vx*dt;ic.y+=ic.vy*dt;ic.a+=ic.vx*.012*dt;ic.life-=dt;}
+      if(ic.y+ic.len&gt;=h||ic.x&lt;-50||ic.x&gt;w+50||ic.life&lt;=0){bits(ic.x,Math.min(h-4,ic.y+ic.len),8,3);removeIce(ic);continue;}
+      ic.freeX=ic.x;ic.freeY=ic.y;drawIce(x,ic.x,ic.y,ic.len,ic.a);
+      dripIce(ic,now,ic.x,ic.y,ic.a);
+      ic.button.style.position='fixed';ic.button.style.left=(ic.x-10)+'px';ic.button.style.top=(ic.y-3)+'px';
+    }
+    for(let i=drops.length-1;i&gt;=0;i--){const d=drops[i];d.vy+=.12*step;d.y+=d.vy*step;d.life-=step;x.fillStyle=cs.p2;x.fillRect(snp(d.x),snp(d.y),P,4);if(d.life&lt;=0||d.y&gt;h)drops.splice(i,1);}
+    for(let i=water.length-1;i&gt;=0;i--){const d=water[i];d.vy+=.1*step;d.y+=d.vy*step;d.life-=step;x.fillStyle='#89b3c8';x.fillRect(snp(d.x),snp(d.y),P,4);x.fillStyle='#b9d3df';x.fillRect(snp(d.x),snp(d.y)+2,P,P);if(d.life&lt;=0||d.y&gt;h)water.splice(i,1);}
     uPlw(now,dt);drawFloor();
     // Falling snow is drawn last, so nothing can erase it.
     for(let i=0;i&lt;flk.length;i++){const f=flk[i];x.drawImage(fs[f.t],Math.round(f.x)-1,Math.round(f.y)-1);}
