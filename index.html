@@ -9092,7 +9092,16 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     return v;
   }
   // Pixel columns, merged into runs of equal height so a whole drift costs a few rectangles.
-  function drawPile(g,pile,mask,ox,by){
+  function drawPile(g,pile,mask,ox,by,surface){
+    if(surface){
+      for(let i=0;i&lt;pile.length;i++){
+        if(pile[i]&lt;1||mask[i])continue;
+        const top=by+surface[i],depth=Math.ceil(pile[i]/P)*P;
+        g.fillStyle=cs.p1;g.fillRect(ox+i*P,top-depth,P,depth);
+        g.fillStyle=cs.p3;g.fillRect(ox+i*P,top-depth,P,P);
+      }
+      return;
+    }
     const n=pile.length;
     for(let pass=0;pass&lt;2;pass++){
       g.fillStyle=pass?cs.p3:cs.p1;
@@ -9103,23 +9112,25 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
       }
     }
   }
+  const surfaceAt=(l,at)=&gt;l.surface?.[Math.max(0,Math.min(l.pile.length-1,Math.floor(at/P)))]||0;
   function paint(l,now){
     l.dirty=false;l.drawn=now;
-    l.g.clearRect(0,0,l.cv.width,EDGE_HEIGHT);drawPile(l.g,l.pile,l.mask,0,LH);
+    l.g.clearRect(0,0,l.cv.width,l.cv.height);drawPile(l.g,l.pile,l.mask,0,LH,l.surface);
     // A few soft overhangs slowly sag below the snowy edge, never over controls.
-    l.sags=l.sags||Array.from({length:Math.max(1,Math.floor(l.pile.length/70))},(_,i)=&gt;({at:Math.min(l.pile.length-5,12+i*70),phase:Math.random()*6.28}));
+    l.sags=l.sags||[...new Set([2,l.pile.length-5,...Array.from({length:Math.max(1,Math.floor(l.pile.length/70))},(_,i)=&gt;Math.min(l.pile.length-5,12+i*70))])].filter(at=&gt;at&gt;=0).map(at=&gt;({at,phase:Math.random()*6.28}));
     for(const sag of l.sags){
       const at=sag.at;if(l.mask[at]||!(l.pile[at]&gt;2))continue;
-      const depth=3+(Math.sin(now/2600+sag.phase)+1)*2;
-      l.g.fillStyle=cs.p1;l.g.fillRect(at*P,LH-2,10,Math.floor(depth));
-      l.g.fillRect(at*P+2,LH+Math.floor(depth)-2,6,2);
+      const depth=3+(Math.sin(now/2600+sag.phase)+1)*2,edge=surfaceAt(l,at*P);
+      l.g.fillStyle=cs.p1;
+      for(let j=0;j&lt;5;j++)if(!l.mask[at+j])l.g.fillRect((at+j)*P,LH+surfaceAt(l,(at+j)*P)-2,P,Math.floor(depth));
+      l.g.fillRect(at*P+2,LH+edge+Math.floor(depth)-2,6,2);
       if(!reduced.matches&amp;&amp;now-(sag.dropped||0)&gt;7000&amp;&amp;depth&gt;6.8&amp;&amp;drops.length&lt;24){
-        sag.dropped=now;drops.push({x:l.left+baseLeft+baseX-scrollX+at*P+5,y:l.top+baseTop+baseY-scrollY+depth,vy:.4,life:60});
+        sag.dropped=now;drops.push({x:l.left+baseLeft+baseX-scrollX+at*P+5,y:l.top+baseTop+baseY-scrollY+edge+depth,vy:.4,life:60});
       }
     }
     for(const ic of ice)if(ic.ledge===l&amp;&amp;ic.attached){
-      drawIce(l.g,ic.at,LH,ic.len,0);
-      ic.button.style.left=(l.left+ic.at-10)+'px';ic.button.style.top=(l.top-3)+'px';
+      drawIce(l.g,ic.at,LH+surfaceAt(l,ic.at),ic.len,0);
+      ic.button.style.left=(l.left+ic.at-10)+'px';ic.button.style.top=(l.top+surfaceAt(l,ic.at)-3)+'px';
     }
   }
   function drawIce(g,px,py,len,angle){
@@ -9147,7 +9158,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     const ic={ledge:l,at,len,button,attached:true,x:0,y:0,vx:0,vy:0,r:5,a:0};ice.push(ic);layer.appendChild(button);
     button.addEventListener('pointerdown',e=&gt;{
       e.preventDefault();e.stopPropagation();button.setPointerCapture(e.pointerId);
-      if(ic.attached){ic.x=l.left+baseLeft+baseX-scrollX+at;ic.y=l.top+baseTop+baseY-scrollY;}
+      if(ic.attached){ic.x=l.left+baseLeft+baseX-scrollX+at;ic.y=l.top+surfaceAt(l,at)+baseTop+baseY-scrollY;}
       ic.attached=false;ic.vx=ic.vy=0;ic.life=600;drg={o:ic,tp:'ice',tx:ic.x,ty:ic.y,vx:0,vy:0,px:e.clientX,py:e.clientY,time:performance.now()};
       button.style.cursor='grabbing';paint(l,performance.now());
     });
@@ -9158,7 +9169,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     });
     const release=e=&gt;{if(drg&amp;&amp;drg.o===ic){up();button.style.cursor='grab';}if(button.hasPointerCapture(e.pointerId))button.releasePointerCapture(e.pointerId);};
     button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);
-    button.addEventListener('keydown',e=&gt;{if(e.key==='Enter'||e.key===' '){e.preventDefault();ic.x=l.left+offForPlow()+at;ic.y=l.top+baseTop+baseY-scrollY;ic.attached=false;ic.vx=5;ic.vy=-6;ic.life=600;paint(l,performance.now());}});
+    button.addEventListener('keydown',e=&gt;{if(e.key==='Enter'||e.key===' '){e.preventDefault();ic.x=l.left+offForPlow()+at;ic.y=l.top+surfaceAt(l,at)+baseTop+baseY-scrollY;ic.attached=false;ic.vx=5;ic.vy=-6;ic.life=600;paint(l,performance.now());}});
   }
   function layout(now){
     dirty=false;lastLayout=now;
@@ -9170,11 +9181,16 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     for(const el of els){
       const r=el.getBoundingClientRect();
       if(r.width&lt;40||r.height&lt;16||isStuck(el))continue;
-      found.push({el,r});
+      const style=getComputedStyle(el);
+      const radius=value=&gt;{const v=value.split(/\s+/),dim=(x,size)=&gt;x.endsWith('%')?parseFloat(x)*size/100:parseFloat(x)||0;return {rx:dim(v[0],r.width),ry:dim(v[1]||v[0],r.height)};};
+      const a=radius(style.borderTopLeftRadius),b=radius(style.borderTopRightRadius);
+      const scale=Math.min(1,r.width/Math.max(1,a.rx+b.rx),r.height/Math.max(1,2*a.ry,2*b.ry));
+      for(const v of [a,b]){v.rx*=scale;v.ry*=scale;}
+      found.push({el,r,a,b});
     }
     const crs=found.length?Array.from(document.querySelectorAll(controls)).filter(el=&gt;!el.matches('.no-snow')&amp;&amp;!el.closest('#snow-ledges')).map(el=&gt;el.getBoundingClientRect()).filter(r=&gt;r.width&amp;&amp;r.height&amp;&amp;r.height&lt;100):[];
     const next=[];
-    for(const {el,r} of found){
+    for(const {el,r,a,b} of found){
       const left=r.left+12,width=Math.max(0,r.width-24),n=Math.ceil(width/P);
       if(n&lt;1)continue;
       let l=store.get(el);
@@ -9183,14 +9199,18 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
         cv.style.cssText='position:absolute;pointer-events:none;image-rendering:pixelated;';
         l={el,cv,g:cv.getContext('2d'),pile:makePile(width),drawn:0};store.set(el,l);
       }else if(l.pile.length!==n){
-        const old=l.pile;l.pile=Array.from({length:n},(_,i)=&gt;old[Math.min(old.length-1,Math.floor(i*old.length/n))]||0);
+        l.sags=null;const old=l.pile;l.pile=Array.from({length:n},(_,i)=&gt;old[Math.min(old.length-1,Math.floor(i*old.length/n))]||0);
       }
+      // Follow the real rounded top, including elliptical and percentage radii.
+      const curve=(radius,d)=&gt;radius.rx&gt;0&amp;&amp;d&lt;radius.rx?radius.ry*(1-Math.sqrt(Math.max(0,1-Math.pow((radius.rx-d)/radius.rx,2)))):0;
+      l.surface=Array.from({length:n},(_,i)=&gt;Math.round(Math.max(curve(a,12+i*P+P/2),curve(b,r.width-12-i*P-P/2))/P)*P);
       // Compact controls right on the edge stay free of settled snow.
       const mask=new Uint8Array(n);
       for(const k of crs){
         if(k.bottom&lt;r.top-LH||k.top&gt;r.top+1||k.right&lt;left||k.left&gt;left+width)continue;
         mask.fill(1,Math.max(0,Math.floor((k.left-left)/P)),Math.min(n,Math.ceil((k.right-left)/P)));
       }
+      for(const k of crs)for(let i=0;i&lt;n;i++){const y=r.top+l.surface[i];if(k.bottom&gt;=y-LH&amp;&amp;k.top&lt;=y+12&amp;&amp;k.right&gt;=left+i*P&amp;&amp;k.left&lt;=left+(i+1)*P)mask[i]=1;}
       l.mask=mask;l.left=left-base.left;l.top=r.top-base.top;l.width=width;
       next.push(l);
     }
@@ -9198,6 +9218,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     for(const l of ledges)if(!keep.has(l)){l.cv.remove();for(const ic of [...ice])if(ic.ledge===l)removeIce(ic);}
     for(const l of next){
       if(l.cv.width!==l.pile.length*P)l.cv.width=l.pile.length*P;
+      const height=EDGE_HEIGHT+Math.max(0,...l.surface);if(l.cv.height!==height)l.cv.height=height;
       l.cv.style.left=l.left+'px';l.cv.style.top=(l.top-LH)+'px';
       if(l.cv.parentNode!==layer)layer.appendChild(l.cv);
       for(const ic of [...ice])if(ic.ledge===l&amp;&amp;ic.attached&amp;&amp;(ic.at&gt;=l.width||l.mask[Math.floor(ic.at/P)]))removeIce(ic);
@@ -9212,7 +9233,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     for(const l of vis){
       const i=Math.floor((f.x-l.vl)/P);
       if(i&lt;0||i&gt;=l.pile.length||l.mask[i])continue;
-      const top=l.vt-l.pile[i];
+      const top=l.vt+l.surface[i]-l.pile[i];
       if(oldY+P&lt;=top&amp;&amp;f.y+P&gt;=top){
         for(let j=-3;j&lt;=3;j++)if(l.pile[i+j]!==undefined)l.pile[i+j]=Math.min(14,l.pile[i+j]+(4-Math.abs(j))*.22);
         l.dirty=true;return true;
@@ -9412,7 +9433,7 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
     }
     if(bit.length){x.fillStyle=cs.f1;for(let i=bit.length-1;i&gt;=0;i--){const pt=bit[i];pt.vy+=.35;pt.x+=pt.vx;pt.y+=pt.vy;pt.l--;x.fillRect(snp(pt.x),snp(pt.y),P,P);if(pt.l&lt;=0||pt.y&gt;h)bit.splice(i,1);}}
     for(const ic of [...ice]){
-      if(ic.attached){dripIce(ic,now,ic.ledge.left+offForPlow()+ic.at,ic.ledge.top+baseTop+baseY-scrollY,0);continue;}
+      if(ic.attached){dripIce(ic,now,ic.ledge.left+offForPlow()+ic.at,ic.ledge.top+surfaceAt(ic.ledge,ic.at)+baseTop+baseY-scrollY,0);continue;}
       if(drg&amp;&amp;drg.o===ic){ic.x=drg.tx;ic.y=drg.ty;}
       else{ic.vy+=.28*dt;ic.x+=ic.vx*dt;ic.y+=ic.vy*dt;ic.a+=ic.vx*.012*dt;ic.life-=dt;}
       if(ic.y+ic.len&gt;=h||ic.x&lt;-50||ic.x&gt;w+50||ic.life&lt;=0){bits(ic.x,Math.min(h-4,ic.y+ic.len),8,3);removeIce(ic);continue;}
