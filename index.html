@@ -1008,7 +1008,8 @@ html[data-perf=lite] *,html[data-perf=lite] *::before,html[data-perf=lite] *::af
 &lt;link href="https://fonts.cdnfonts.com/css/minecraft-3" rel="stylesheet"&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap" rel="stylesheet"&gt;
 &lt;style id="minecraft-font-option"&gt;
-html body[data-minecraft-font],html body[data-minecraft-font] :is(*,#minecraft-font-selected):not(svg):not(path):not(code):not(pre):not(kbd){font-family:'Minecraft','DotGothic16','Noto Sans JP','Noto Color Emoji',sans-serif!important;-webkit-font-smoothing:none}
+html:root body[data-site-font],html:root body[data-site-font] :is(*,#site-font-selected):not(svg):not(path){font-family:var(--site-font-family)!important}
+html:root body[data-minecraft-font],html:root body[data-minecraft-font] :is(*,#site-font-selected):not(svg):not(path){-webkit-font-smoothing:none}
 &lt;/style&gt;
 &lt;link rel="icon" href="https://translate.google.com/favicon.ico"&gt;
 &lt;title&gt;Geogle訳翻&lt;/title&gt;
@@ -4323,7 +4324,10 @@ function applySiteFont(f){
   const minecraft = f.startsWith("'Minecraft'");
   if(minecraft) f = "'Minecraft','DotGothic16','Noto Sans JP','Noto Color Emoji',sans-serif";
   document.body.style.fontFamily = f;
+  document.body.style.setProperty('--site-font-family', f);
+  document.body.setAttribute('data-site-font', '');
   document.body.toggleAttribute('data-minecraft-font', minecraft);
+  try{if(parent!==window &amp;&amp; typeof parent.applyPortalFont==='function')parent.applyPortalFont(f);}catch(e){}
   return f;
 }
 function changeFont(f){
@@ -9483,6 +9487,30 @@ html body nav.gnav .nav-settings:focus-visible,.nav-search:focus-within{outline:
   var st = document.createElement('style');
   st.textContent = 'html.chromeos{-webkit-tap-highlight-color:transparent}html.chromeos body{overscroll-behavior-y:contain}';
   document.head.appendChild(st);
+})();
+</script>
+<script>
+(function(){
+  const source=document.getElementById('instanceSource');
+  if(!source)return;
+  const doc=new DOMParser().parseFromString(source.content.textContent,'text/html');
+  const fontStyle=doc.getElementById('minecraft-font-option');
+  if(fontStyle)document.head.appendChild(fontStyle.cloneNode(true));
+  const fontUrls=new Set(Array.from(doc.querySelectorAll('link[rel="stylesheet"]')).map(link=>link.href).filter(url=>url.startsWith('https://fonts.')));
+  for(const style of doc.querySelectorAll('style')){
+    for(const match of style.textContent.matchAll(/@import url\('([^']+)'\)/g))if(match[1].startsWith('https://fonts.'))fontUrls.add(match[1]);
+  }
+  for(const href of fontUrls){const link=document.createElement('link');link.rel='stylesheet';link.href=href;document.head.appendChild(link);}
+  window.applyPortalFont=function(f){
+    if(typeof f!=='string'||!f)return;
+    const minecraft=f.startsWith("'Minecraft'");
+    if(minecraft)f="'Minecraft','DotGothic16','Noto Sans JP','Noto Color Emoji',sans-serif";
+    document.body.style.setProperty('--site-font-family',f);
+    document.body.setAttribute('data-site-font','');
+    document.body.toggleAttribute('data-minecraft-font',minecraft);
+  };
+  try{const settings=JSON.parse(localStorage.getItem('nakayosi_settings_v1')||'{}');window.applyPortalFont(settings.font);}catch(e){}
+  window.addEventListener('storage',e=>{if(e.key==='nakayosi_settings_v1'){try{window.applyPortalFont(JSON.parse(e.newValue||'{}').font);}catch(err){}}});
 })();
 </script>
 <style id="tag-image-polish">
