@@ -6,6 +6,8 @@
 <script>
 if (location.pathname === '/login' || location.pathname === '/login/') {
   location.replace('/login.html');
+} else if (/^\/service\/?$/.test(location.pathname)) {
+  location.replace('/index.html?service=1');
 } else {
   location.replace('/');
 }
